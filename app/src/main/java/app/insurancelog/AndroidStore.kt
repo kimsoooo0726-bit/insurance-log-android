@@ -3,21 +3,48 @@ package app.insurancelog
 import android.content.Context
 import android.content.SharedPreferences
 import android.webkit.JavascriptInterface
-import org.json.JSONArray
-import org.json.JSONObject
 
 /**
  * WebView <-> Android bridge. The web app keeps all of its data as key/value strings
  * (todos, customers, policies, logs, theme settings) and this class stores them in
  * SharedPreferences("ins_log_store", MODE_PRIVATE) so nothing depends on WebView cache.
  *
+ * v1.1 changes:
+ *  - keys()/getAllJson() build the JSON text by hand (no org.json dependency) and can
+ *    never throw into the WebView bridge.
+ *  - setItem()/removeItem() return whether the synchronous commit() succeeded, so the
+ *    page can self-check storage at startup.
+ *  - ping() lets the page verify the bridge is alive before trusting it.
+ *
  * No network access is involved anywhere: the app has no INTERNET permission.
  */
 class AndroidStore(private val activity: MainActivity) {
 
     private fun prefs(): SharedPreferences? = runCatching {
-        activity.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        val ctx = activity.applicationContext ?: activity
+        ctx.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
     }.getOrNull()
+
+    private fun quote(s: String): String {
+        val sb = StringBuilder(s.length + 2)
+        sb.append('"')
+        for (ch in s) {
+            when (ch) {
+                '"' -> sb.append("\\\"")
+                '\\' -> sb.append("\\\\")
+                '\n' -> sb.append("\\n")
+                '\r' -> sb.append("\\r")
+                '\t' -> sb.append("\\t")
+                else -> if (ch < ' ') sb.append(String.format("\\u%04x", ch.code)) else sb.append(ch)
+            }
+        }
+        sb.append('"')
+        return sb.toString()
+    }
+
+    /** 브리지가 살아 있는지(저장소 파일을 열 수 있는지) 확인한다. */
+    @JavascriptInterface
+    fun ping(): Boolean = prefs() != null
 
     @JavascriptInterface
     fun getItem(key: String?): String? {
@@ -25,33 +52,41 @@ class AndroidStore(private val activity: MainActivity) {
         return runCatching { prefs()?.getString(key, null) }.getOrNull()
     }
 
+    /** 저장 성공 여부를 돌려준다(commit 동기 저장). */
     @JavascriptInterface
-    fun setItem(key: String?, value: String?) {
-        if (key == null) return
-        runCatching {
-            val p = prefs() ?: return@runCatching
+    fun setItem(key: String?, value: String?): Boolean {
+        if (key == null) return false
+        return runCatching {
+            val p = prefs() ?: return@runCatching false
             val ed = p.edit()
             if (value == null) ed.remove(key) else ed.putString(key, value)
             ed.commit()
-        }
+        }.getOrDefault(false)
     }
 
     @JavascriptInterface
-    fun removeItem(key: String?) {
-        if (key == null) return
-        runCatching { prefs()?.edit()?.remove(key)?.commit() }
+    fun removeItem(key: String?): Boolean {
+        if (key == null) return false
+        return runCatching {
+            val p = prefs() ?: return@runCatching false
+            p.edit().remove(key).commit()
+        }.getOrDefault(false)
     }
 
     /** 모든 저장 키를 JSON 배열 문자열로 돌려준다. 예: ["todo_t1","theme_accent"] */
     @JavascriptInterface
     fun keys(): String {
         return runCatching {
-            val arr = JSONArray()
-            val all = prefs()?.all
-            if (all != null) {
-                for (k in all.keys) arr.put(k)
+            val all = prefs()?.all ?: return@runCatching "[]"
+            val sb = StringBuilder("[")
+            var first = true
+            for (k in all.keys) {
+                if (!first) sb.append(',')
+                first = false
+                sb.append(quote(k))
             }
-            arr.toString()
+            sb.append(']')
+            sb.toString()
         }.getOrDefault("[]")
     }
 
@@ -59,14 +94,17 @@ class AndroidStore(private val activity: MainActivity) {
     @JavascriptInterface
     fun getAllJson(): String {
         return runCatching {
-            val obj = JSONObject()
-            val all = prefs()?.all
-            if (all != null) {
-                for ((k, v) in all) {
-                    if (v is String) obj.put(k, v)
-                }
+            val all = prefs()?.all ?: return@runCatching "{}"
+            val sb = StringBuilder("{")
+            var first = true
+            for ((k, v) in all) {
+                if (v !is String) continue
+                if (!first) sb.append(',')
+                first = false
+                sb.append(quote(k)).append(':').append(quote(v))
             }
-            obj.toString()
+            sb.append('}')
+            sb.toString()
         }.getOrDefault("{}")
     }
 
