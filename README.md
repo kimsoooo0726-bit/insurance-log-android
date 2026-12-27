@@ -2,7 +2,24 @@
 
 **고객님 약속·다시 전화를 까먹지 않기 위한 되새김질 앱** — 할일 · 캘린더 · 고객 상담 관리 ·
 내 보험 · 예상 보험금 계산을 한 앱에 합친 **오프라인 안드로이드 단독 앱**입니다.
-(`app.insurancelog`, v1.3, `minSdk 29`, `targetSdk 35`, `compileSdk 35`)
+(`app.insurancelog`, v1.4, `minSdk 29`, `targetSdk 35`, `compileSdk 35`)
+
+## v1.4 변경 사항 (귀여운 글씨체 8종)
+
+1. **글씨체 8종 (완전 오프라인 번들, 전부 OFL)** — `⚙ 설정`의 글씨체 영역을 **2열 미리보기 카드**로 바꿨습니다.
+   카드 자체가 자기 글씨체로 그려져(`나눔스퀘어라운드` / `가나다 · 둥근체`처럼) 누르기 전에도 한눈에 비교됩니다.
+   - 기존 3종: `round` 나눔스퀘어라운드(기본, Regular/Bold) · `hand` Poor Story · `system` 폰 기본 글꼴
+   - v1.4 추가 5종 (Google Fonts OFL 1.1, TTF→WOFF2):
+     - `gowun` **고운돋움** (Gowun Dodum) — 감성·단정, WOFF2 445KB, 한글 11,172자 전체
+     - `jua` **배민 주아** (Jua) — 동글통통 귀여움, WOFF2 369KB, 한글 2,367자 + 라틴
+     - `gamja` **감자꽃** (Gamja Flower) — 몽글몽글 손글씨, WOFF2 908KB, 한글 11,172자 전체
+     - `gaegu` **개구체** (Gaegu Regular) — 연필 다이어리 손글씨, WOFF2 291KB, 한글 2,350자 + 라틴
+     - `melody` **하이멜로디** (Hi Melody) — 얇고 아기자기한 다이어리 글씨, WOFF2 879KB, 한글 11,172자 전체
+   - Jua·Gaegu는 상용 한글 2,350자 남짓만 들어 있어 그 밖의 드문 글자와 `·`, `…`, `—`, `「」` 같은 일부 문장부호는
+     글꼴 스택의 다음 순위인 나눔스퀘어라운드로 자연스럽게 대체됩니다(빈 네모 없음).
+   - 추가 5종 WOFF2 합계 2.76MB (전체 8종 3.62MB). 라이선스 원문은 `assets/fonts/OFL-*.txt`.
+   - 선택 값은 `theme_font`에 영구 저장되고 누르는 즉시 앱 전체에 적용됩니다. 알 수 없는 값이 저장돼 있으면 `round`로 복원합니다.
+2. **나머지는 v1.3 그대로** — 물감 배경(`bg_pastel.jpg`), 펄 글라스 카드, 스티커 두들 아이콘 32종, 포인트 컬러 6종 + 직접 고르기, 배경 3종, 5개 탭, `ins_index` 저장 안전장치, 권한 0개(완전 오프라인).
 
 ## v1.3 변경 사항 (물감 배경 · 글라스 카드 · 글씨체 · 스티커 아이콘)
 
@@ -65,7 +82,7 @@
 - `app/src/main/java/app/insurancelog/CrashLog.kt` — 마지막 크래시 기록.
 - `app/src/main/assets/index.html` — 모든 HTML/CSS/JS·SVG 아이콘 스프라이트가 인라인으로 들어 있는 화면 (외부 CDN·스크립트 없음).
 - `app/src/main/assets/bg_pastel.jpg` — 물감 배경 사진(1080×1920, q86, 195KB).
-- `app/src/main/assets/fonts/` — 번들 글씨체: `NanumSquareRoundR.woff2`, `NanumSquareRoundB.woff2`, `PoorStory-Regular.woff2` + 라이선스 `OFL-NanumSquareRound.txt`, `OFL-PoorStory.txt`.
+- `app/src/main/assets/fonts/` — 번들 글씨체: `NanumSquareRoundR.woff2`, `NanumSquareRoundB.woff2`, `PoorStory-Regular.woff2`, `GowunDodum-Regular.woff2`, `Jua-Regular.woff2`, `GamjaFlower-Regular.woff2`, `Gaegu-Regular.woff2`, `HiMelody-Regular.woff2` + 라이선스 `OFL-NanumSquareRound.txt`, `OFL-PoorStory.txt`, `OFL-GowunDodum.txt`, `OFL-Jua.txt`, `OFL-GamjaFlower.txt`, `OFL-Gaegu.txt`, `OFL-HiMelody.txt`.
 - `MainActivity`는 `https://appassets.androidplatform.net/assets/...` 요청을 `shouldInterceptRequest`로 assets 파일로 직접 응답합니다(네트워크 연결 없음).
 
 ## 첫 실행 예시 데이터

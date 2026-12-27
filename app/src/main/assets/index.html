@@ -22,6 +22,32 @@
   src: url('fonts/PoorStory-Regular.woff2') format('woff2');
   font-weight: 400; font-style: normal; font-display: swap;
 }
+/* ---- v1.4 추가 귀여운 글씨체 5종 (전부 Google Fonts OFL) ---- */
+@font-face {
+  font-family: 'InsGowun';
+  src: url('fonts/GowunDodum-Regular.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'InsJua';
+  src: url('fonts/Jua-Regular.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'InsGamja';
+  src: url('fonts/GamjaFlower-Regular.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'InsGaegu';
+  src: url('fonts/Gaegu-Regular.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'InsMelody';
+  src: url('fonts/HiMelody-Regular.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
 
 :root {
   /* ---- 물감 배경 + 펄 화이트 글라스 기본 테마 (v1.3) ---- */
@@ -78,11 +104,21 @@
 
   --font-round: 'InsRound', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
   --font-hand: 'InsHand', 'InsRound', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+  --font-gowun: 'InsGowun', 'InsRound', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+  --font-jua: 'InsJua', 'InsRound', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+  --font-gamja: 'InsGamja', 'InsRound', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+  --font-gaegu: 'InsGaegu', 'InsRound', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+  --font-melody: 'InsMelody', 'InsRound', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
   --font-system: system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
   --font-app: var(--font-round);
 }
 :root[data-font="round"] { --font-app: var(--font-round); }
 :root[data-font="hand"] { --font-app: var(--font-hand); }
+:root[data-font="gowun"] { --font-app: var(--font-gowun); }
+:root[data-font="jua"] { --font-app: var(--font-jua); }
+:root[data-font="gamja"] { --font-app: var(--font-gamja); }
+:root[data-font="gaegu"] { --font-app: var(--font-gaegu); }
+:root[data-font="melody"] { --font-app: var(--font-melody); }
 :root[data-font="system"] { --font-app: var(--font-system); }
 
 /* ---- 깔끔 화이트 모드 ---- */
@@ -546,6 +582,29 @@ body::after {
   font-size: 16px; font-weight: 700; color: var(--text); line-height: 1.55;
 }
 .font-preview .sub { display: block; margin-top: 4px; font-size: 12.5px; font-weight: 400; color: var(--quiet); }
+/* v1.4: 글씨체 8종 2열 미리보기 카드 — 카드 자체가 자기 글씨체로 그려진다 */
+.font-count {
+  display: inline-flex; align-items: center; margin-left: 6px; padding: 2px 8px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent-ink); font-size: 11px; font-weight: 800; vertical-align: middle;
+}
+.font-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.font-card {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px;
+  min-height: 62px; padding: 9px 10px 8px; border: 1.5px solid var(--edge); border-radius: var(--radius-in);
+  background: var(--fill); color: var(--text); font-weight: 400; cursor: pointer; text-align: left;
+  transition: transform 120ms ease-out, box-shadow 150ms ease-out, background 150ms ease-out;
+}
+.font-card:active { transform: scale(.97); }
+.font-card.active { background: var(--accent-soft); box-shadow: inset 0 0 0 2.5px var(--doodle); }
+.font-card .fc-sample {
+  display: block; width: 100%; font-size: clamp(13px, 4.1vw, 17px); font-weight: 700; line-height: 1.25; letter-spacing: -0.02em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.font-card .fc-name {
+  display: block; width: 100%; font-size: 11px; font-weight: 800; color: var(--quiet); line-height: 1.3;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.01em;
+}
+.font-card.active .fc-name { color: var(--accent-ink); }
 
 /* ---------- 시트 공통 ---------- */
 .scrim {
@@ -1163,12 +1222,11 @@ body::after {
     </div>
     <p class="caption" style="margin:0 0 16px">「물감 배경」은 파스텔 물감 사진 위에 반투명 글라스 카드를 올린 기본 화면이에요.</p>
 
-    <div class="set-label">글씨체</div>
-    <div class="seg" id="fontSeg" role="tablist">
-      <button class="seg-btn" type="button" data-font="round">둥근체</button>
-      <button class="seg-btn" type="button" data-font="hand">손글씨</button>
-      <button class="seg-btn" type="button" data-font="system">시스템</button>
+    <div class="set-label">글씨체 <span class="font-count" id="fontCount">8가지</span></div>
+    <div class="font-grid" id="fontGrid" role="radiogroup" aria-label="글씨체">
+      <!-- FONT_MODES 8종을 JS가 자기 글씨체 카드로 그린다 -->
     </div>
+    <p class="caption" style="margin:6px 0 0">카드를 누르면 앱 전체에 바로 적용되고 저장돼요. 카드 자체가 그 글씨체로 그려져 있어요!</p>
     <div class="font-preview" id="fontPreview">고객님 약속·전화, 잊지 않기!<span class="sub">둥근체 · 나눔스퀘어라운드 (기본)</span></div>
 
     <div class="set-label" style="margin-top:16px">포인트 컬러</div>
@@ -1454,10 +1512,17 @@ body::after {
     { key: 'white', name: '깔끔 화이트' },
     { key: 'dark', name: '다크' }
   ];
+  /* v1.4: 글씨체 8종 — sample(카드 큰 글씨: 폰트 이름) / sub(카드 작은 글씨: 가나다 미리보기 + 느낌)
+     카드 자체가 자기 글씨체(var(--font-KEY))로 그려져 누르기 전에도 한눈에 비교된다. */
   var FONT_MODES = [
-    { key: 'round', name: '둥근체', desc: '둥근체 · 나눔스퀘어라운드 (기본)' },
-    { key: 'hand', name: '손글씨', desc: '손글씨 · Poor Story' },
-    { key: 'system', name: '시스템', desc: '시스템 기본 글꼴' }
+    { key: 'round',  name: '둥근체',     sample: '나눔스퀘어라운드', sub: '가나다 · 둥근체',       desc: '둥근체 · 나눔스퀘어라운드 (기본)' },
+    { key: 'gowun',  name: '고운돋움',   sample: '고운돋움',         sub: '가나다 · 감성 돋움',    desc: '고운돋움 · Gowun Dodum' },
+    { key: 'jua',    name: '주아',       sample: '배민 주아',        sub: '가나다 · 동글통통',     desc: '배민 주아 · Jua' },
+    { key: 'gamja',  name: '감자꽃',     sample: '감자꽃',           sub: '가나다 · 몽글 손글씨',  desc: '감자꽃 · Gamja Flower' },
+    { key: 'gaegu',  name: '개구체',     sample: '개구체',           sub: '가나다 · 연필 일기',    desc: '개구체 · Gaegu' },
+    { key: 'melody', name: '하이멜로디', sample: '하이멜로디',       sub: '가나다 · 아기자기',     desc: '하이멜로디 · Hi Melody' },
+    { key: 'hand',   name: '손글씨',     sample: 'Poor Story',       sub: '가나다 · 손글씨',       desc: '손글씨 · Poor Story' },
+    { key: 'system', name: '시스템',     sample: '폰 기본 글꼴',     sub: '가나다 · 폰 기본',      desc: '시스템 기본 글꼴' }
   ];
   var themeAccent = '';
   var themeBg = 'paint';
@@ -1554,7 +1619,9 @@ body::after {
     if (bg !== 'paint' && bg !== 'white' && bg !== 'dark') bg = 'paint';
     themeBg = bg;
     var f = storeGet('theme_font') || 'round';
-    if (f !== 'round' && f !== 'hand' && f !== 'system') f = 'round';
+    var knownFont = false;
+    for (var fi = 0; fi < FONT_MODES.length; fi++) if (FONT_MODES[fi].key === f) { knownFont = true; break; }
+    if (!knownFont) f = 'round';
     themeFont = f;
     themeAccent = normalizeHex(storeGet('theme_accent') || '');
   }
@@ -1602,7 +1669,9 @@ body::after {
   }
 
   function setThemeFont(font) {
-    themeFont = (font === 'hand' || font === 'system') ? font : 'round';
+    var known = false;
+    for (var i = 0; i < FONT_MODES.length; i++) if (FONT_MODES[i].key === font) { known = true; break; }
+    themeFont = known ? font : 'round';
     storeSet('theme_font', themeFont);
     applyTheme();
     renderSettingsSheet();
@@ -1646,12 +1715,26 @@ body::after {
         b.classList.toggle('active', b.getAttribute('data-bg') === themeBg);
       });
     }
-    var fontSeg = document.getElementById('fontSeg');
-    if (fontSeg) {
-      fontSeg.querySelectorAll('[data-font]').forEach(function (b) {
-        b.classList.toggle('active', b.getAttribute('data-font') === themeFont);
+    var fontGrid = document.getElementById('fontGrid');
+    if (fontGrid) {
+      fontGrid.innerHTML = FONT_MODES.map(function (m) {
+        var active = (m.key === themeFont);
+        return '<button class="font-card' + (active ? ' active' : '') + '" type="button" role="radio" aria-checked="' + (active ? 'true' : 'false') + '"'
+          + ' data-font="' + m.key + '" aria-label="' + esc(m.name) + ' 글씨체" style="font-family: var(--font-' + m.key + ')">'
+          + '<span class="fc-sample">' + esc(m.sample) + '</span>'
+          + '<span class="fc-name">' + esc(m.sub) + '</span>'
+          + '</button>';
+      }).join('');
+      fontGrid.querySelectorAll('[data-font]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var font = b.getAttribute('data-font');
+          setThemeFont(font);
+          showToast(fontModeMeta(themeFont).name + ' 글씨체로 바꿨어요');
+        });
       });
     }
+    var fontCount = document.getElementById('fontCount');
+    if (fontCount) fontCount.textContent = FONT_MODES.length + '가지';
     var fp = document.getElementById('fontPreview');
     if (fp) {
       fp.innerHTML = '고객님 약속·전화, 잊지 않기!<span class="sub">' + esc(fontModeMeta(themeFont).desc) + '</span>';
@@ -3219,13 +3302,6 @@ body::after {
       setThemeBg(bg);
       var nm = bg === 'white' ? '깔끔 화이트' : (bg === 'dark' ? '다크' : '물감 배경');
       showToast(nm + '으로 바꿨어요');
-    });
-  });
-  document.querySelectorAll('#fontSeg [data-font]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var font = b.getAttribute('data-font');
-      setThemeFont(font);
-      showToast(fontModeMeta(themeFont).name + ' 글씨체로 바꿨어요');
     });
   });
   (function () {
