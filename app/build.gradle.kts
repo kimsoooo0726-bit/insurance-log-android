@@ -1,14 +1,15 @@
+import java.io.File
+
 plugins { id("com.android.application"); id("org.jetbrains.kotlin.android") }
 
 // 고정 서명 키: KEYSTORE_PATH / KEYSTORE_PASS / KEY_ALIAS 환경변수가 모두 있고
 // 키스토어 파일이 실제로 존재할 때만 고정 PKCS12 키로 서명한다.
 // 하나라도 없으면 기존 기본 디버그 서명으로 폴백하므로 시크릿 등록 전에도 빌드는 깨지지 않는다.
-val fixedStorePath: String? = System.getenv("KEYSTORE_PATH")?.takeIf { it.isNotBlank() }
+val fixedStoreFile: File? = System.getenv("KEYSTORE_PATH")?.takeIf { it.isNotBlank() }?.let { File(it) }
 val fixedStorePass: String? = System.getenv("KEYSTORE_PASS")?.takeIf { it.isNotBlank() }
 val fixedKeyAlias: String? = System.getenv("KEY_ALIAS")?.takeIf { it.isNotBlank() }
 val hasFixedKeystore: Boolean =
-    fixedStorePath != null && fixedStorePass != null && fixedKeyAlias != null &&
-        java.io.File(fixedStorePath!!).isFile
+    fixedStoreFile?.isFile == true && fixedStorePass != null && fixedKeyAlias != null
 
 android {
     namespace = "app.insurancelog"
@@ -17,7 +18,7 @@ android {
     signingConfigs {
         if (hasFixedKeystore) {
             create("fixed") {
-                storeFile = java.io.File(fixedStorePath!!)
+                storeFile = fixedStoreFile
                 storePassword = fixedStorePass
                 keyAlias = fixedKeyAlias
                 keyPassword = fixedStorePass
