@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 파란 라운드 사각형 배경 -->
+    <path
+        android:fillColor="#1D4ED8"
+        android:pathData="M24,4 h60 a20,20 0 0,1 20,20 v60 a20,20 0 0,1 -20,20 h-60 a20,20 0 0,1 -20,-20 v-60 a20,20 0 0,1 20,-20 z" />
+    <!-- 흰색 클립보드 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M36,28 h36 a6,6 0 0,1 6,6 v44 a6,6 0 0,1 -6,6 h-36 a6,6 0 0,1 -6,-6 v-44 a6,6 0 0,1 6,-6 z" />
+    <!-- 클립 -->
+    <path
+        android:fillColor="#BFDBFE"
+        android:pathData="M44,20 h20 a4,4 0 0,1 4,4 v6 a4,4 0 0,1 -4,4 h-20 a4,4 0 0,1 -4,-4 v-6 a4,4 0 0,1 4,-4 z" />
+    <!-- 체크 줄 -->
+    <path
+        android:fillColor="#2563EB"
+        android:pathData="M40,46 h28 v5 h-28 z" />
+    <path
+        android:fillColor="#2563EB"
+        android:pathData="M40,56 h28 v5 h-28 z" />
+    <path
+        android:fillColor="#2563EB"
+        android:pathData="M40,66 h16 v5 h-16 z" />
+</vector>
