@@ -26,6 +26,7 @@ import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 import java.io.ByteArrayInputStream
+import java.io.ByteArrayOutputStream
 
 /**
  * 보험 영업일지 — 단일 WebView 앱.
@@ -40,6 +41,7 @@ class MainActivity : Activity() {
 
     private var webView: WebView? = null
     private var failedToBuild = false
+    private var awaitingJsonPick = false
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -225,6 +227,66 @@ class MainActivity : Activity() {
         runCatching { startActivity(chooser) }.onFailure { showToast("공유 화면을 열지 못했어요") }
     }
 
+    /**
+     * v1.5: 통화요약 일정 JSON을 안드로이드 기본 파일 선택기(ACTION_OPEN_DOCUMENT)로 고른다.
+     * INTERNET 권한 없이도 시스템 파일 선택기(드라이브 등)에서 한 파일을 받아 읽을 수 있고,
+     * 별도 저장소 권한도 필요 없다(선택한 파일 1건에만 임시 접근).
+     * 읽은 내용은 window.__onPickedJson(문자열)으로 웹 페이지에 넘긴다.
+     */
+    fun openJsonPicker() {
+        if (awaitingJsonPick) return
+        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = "*/*"
+            putExtra(
+                Intent.EXTRA_MIME_TYPES,
+                arrayOf("application/json", "text/plain", "application/octet-stream")
+            )
+        }
+        runCatching {
+            awaitingJsonPick = true
+            startActivityForResult(intent, REQ_PICK_JSON)
+        }.onFailure {
+            awaitingJsonPick = false
+            showToast("파일 선택 화면을 열지 못했어요")
+        }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != REQ_PICK_JSON) return
+        awaitingJsonPick = false
+        if (resultCode != RESULT_OK) return
+        val uri: Uri = data?.data ?: return
+        deliverPickedJson(uri)
+    }
+
+    private fun deliverPickedJson(uri: Uri) {
+        val text: String? = runCatching {
+            val input = contentResolver.openInputStream(uri) ?: throw IllegalStateException("empty")
+            input.use { ins ->
+                val out = ByteArrayOutputStream()
+                val buf = ByteArray(8192)
+                var total = 0
+                while (true) {
+                    val n = ins.read(buf)
+                    if (n < 0) break
+                    total += n
+                    if (total > MAX_JSON_BYTES) throw IllegalStateException("too large")
+                    out.write(buf, 0, n)
+                }
+                String(out.toByteArray(), Charsets.UTF_8).removePrefix("\uFEFF")
+            }
+        }.getOrNull()
+        if (text == null) {
+            showToast("파일을 읽지 못했어요")
+            return
+        }
+        val js = "(function(){try{if(window.__onPickedJson)window.__onPickedJson(" +
+            org.json.JSONObject.quote(text) + ");return 'ok';}catch(e){return 'err';}})()"
+        webView?.post { runCatching { webView?.evaluateJavascript(js, null) } }
+    }
+
     @Suppress("DEPRECATION")
     override fun onBackPressed() {
         val wv = webView
@@ -277,6 +339,8 @@ class MainActivity : Activity() {
         private const val ASSET_PREFIX = "https://appassets.androidplatform.net/assets/"
         private const val BACK_JS =
             "(function(){try{return !!(window.__handleBack&&window.__handleBack());}catch(e){return false;}})()"
+        private const val REQ_PICK_JSON = 4105
+        private const val MAX_JSON_BYTES = 2 * 1024 * 1024
         private val BG_LIGHT = Color.parseColor("#DCE9F9")
         private val BG_DARK = Color.parseColor("#151C2C")
         private val TEXT_LIGHT_MODE = Color.parseColor("#273047")

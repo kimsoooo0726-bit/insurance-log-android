@@ -2,7 +2,23 @@
 
 **고객님 약속·다시 전화를 까먹지 않기 위한 되새김질 앱** — 할일 · 캘린더 · 고객 상담 관리 ·
 내 보험 · 예상 보험금 계산을 한 앱에 합친 **오프라인 안드로이드 단독 앱**입니다.
-(`app.insurancelog`, v1.4, `minSdk 29`, `targetSdk 35`, `compileSdk 35`)
+(`app.insurancelog`, v1.5, `minSdk 29`, `targetSdk 35`, `compileSdk 35`)
+
+## v1.5 변경 사항 (얇고 큰 하단 탭 아이콘 · 통화요약 일정 가져오기)
+
+1. **하단 탭 아이콘 5종을 얇고 · 크게 · 더 둥글게** — 모양(집 · 하트 달력 · 사람 2명 · 체크 클립보드 · 하트 방패)은 그대로 두고
+   선을 차분한 다크 슬레이트 `#353D52` · `stroke-width 1.45`(round cap/join)로 얇게, 채움은 맑은 파스텔로 다듬었습니다.
+   - 집 지붕·문, 달력·클립보드 모서리(`rx` 확대), 사람 머리·어깨 곡선, 방패의 하트형 곡선을 모두 동글동글하게 다시 그렸습니다.
+   - 렌더 크기 27px → **30px**, 탭 바 높이도 조금 키워 시원하게 보이게 했습니다.
+   - 활성 탭은 굵은 1.8px 파란 테두리 대신 **1.5px 파스텔 테두리 + 은은한 반투명 알약 배경**(`--accent-pastel`, `--accent-wash`)으로 다듬었고,
+     숫자 배지는 아이콘 오른쪽 위로 살짝 올려 가림을 줄였습니다.
+   - 상단 로고·백업·설정, 할일 카드의 전화·약속·카톡·메모 아이콘도 같은 `#353D52` 톤 · 1.5~1.55 얇은 선으로 맞췄습니다.
+2. **통화요약 일정 원탭 가져오기 (병합 · 기존 데이터 유지)** — `오늘` 탭 요약 카드 아래와 `내 보험 → 백업` 탭에 `통화요약 일정 가져오기` 버튼을 추가했습니다.
+   - 버튼을 누르면 안드로이드 기본 파일 선택기(`ACTION_OPEN_DOCUMENT`)가 열려, Google 드라이브의 `보험영업일지-일정.json`을 한 번에 고를 수 있습니다
+     (`AndroidStore.pickJsonFile()` → `MainActivity.openJsonPicker()`, 별도 권한 없음 · `INTERNET` 여전히 0개).
+   - `{ "version": 1, "todos": [...], "customers": [...] }` 형식과 앱 백업 JSON(`data`의 `todo_*`·`cr_c_*` 키 맵), 평면 키 맵을 모두 인식합니다.
+   - 같은 `id` 이거나 같은 제목+날짜(고객은 같은 이름)인 항목은 건너뛰고, 새 항목만 더합니다. 가져온 뒤 `새 일정 N건 · 고객 N명을 추가했어요!` 토스트와 함께 화면을 바로 갱신합니다.
+3. 나머지는 v1.4 그대로 — 물감 배경, 펄 글라스 카드, 글씨체 8종 2열 미리보기, 포인트 컬러 6종, `ins_index` 저장 안전장치, `shouldInterceptRequest`, 고정 서명 `signingConfigs`, 5개 탭.
 
 ## v1.4 변경 사항 (귀여운 글씨체 8종)
 
@@ -78,7 +94,7 @@
 ## 구성
 
 - `app/src/main/java/app/insurancelog/MainActivity.kt` — WebView 한 장을 띄우고 상태바·내비게이션 바·키보드 여백(WindowInsets)을 잡아 주는 Activity. `onCreate` 전체를 `runCatching`으로 보호하고, 실패하면 오류 내용을 텍스트로 보여 줍니다. v1.3부터 asset을 가상 https 주소로 직접 돌려줍니다.
-- `app/src/main/java/app/insurancelog/AndroidStore.kt` — `@JavascriptInterface` 브리지. `SharedPreferences("ins_log_store")`에 할일·고객·보험·지급기록·테마 설정을 저장합니다. (`ping`, `getAllJson`, `keys`, `setItem` 성공 여부 반환)
+- `app/src/main/java/app/insurancelog/AndroidStore.kt` — `@JavascriptInterface` 브리지. `SharedPreferences("ins_log_store")`에 할일·고객·보험·지급기록·테마 설정을 저장합니다. (`ping`, `getAllJson`, `keys`, `setItem` 성공 여부 반환, v1.5 `pickJsonFile` 파일 선택기)
 - `app/src/main/java/app/insurancelog/CrashLog.kt` — 마지막 크래시 기록.
 - `app/src/main/assets/index.html` — 모든 HTML/CSS/JS·SVG 아이콘 스프라이트가 인라인으로 들어 있는 화면 (외부 CDN·스크립트 없음).
 - `app/src/main/assets/bg_pastel.jpg` — 물감 배경 사진(1080×1920, q86, 195KB).

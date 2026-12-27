@@ -14,7 +14,7 @@ val hasFixedKeystore: Boolean =
 android {
     namespace = "app.insurancelog"
     compileSdk = 35
-    defaultConfig { applicationId = "app.insurancelog"; minSdk = 29; targetSdk = 35; versionCode = 5; versionName = "1.4" }
+    defaultConfig { applicationId = "app.insurancelog"; minSdk = 29; targetSdk = 35; versionCode = 6; versionName = "1.5" }
     signingConfigs {
         if (hasFixedKeystore) {
             create("fixed") {

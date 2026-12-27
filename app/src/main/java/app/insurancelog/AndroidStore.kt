@@ -108,6 +108,15 @@ class AndroidStore(private val activity: MainActivity) {
         }.getOrDefault("{}")
     }
 
+    /** v1.5: 통화요약 일정 JSON을 고를 수 있게 안드로이드 기본 파일 선택기를 연다.
+     *  결과는 MainActivity가 읽어 window.__onPickedJson(text)로 웹 페이지에 전달한다. */
+    @JavascriptInterface
+    fun pickJsonFile() {
+        activity.runOnUiThread {
+            runCatching { activity.openJsonPicker() }
+        }
+    }
+
     /** JSON 백업 등 긴 글을 공유 시트(카톡·노트·드라이브 등)로 내보낸다. */
     @JavascriptInterface
     fun shareText(title: String?, text: String?) {

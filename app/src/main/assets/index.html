@@ -76,6 +76,8 @@
   --on-accent: #1F2937;
   --accent-soft: rgba(124,179,240,0.34);
   --accent-ink: #245A96;
+  --accent-pastel: #A9CCF5;
+  --accent-wash: rgba(124,179,240,0.16);
   --key: #7CB3F0;
   --on-key: #1F2937;
 
@@ -142,6 +144,8 @@
   --scrim: rgba(42,62,104,0.30);
   --accent-soft: rgba(124,179,240,0.18);
   --accent-ink: #245A96;
+  --accent-pastel: #A9CCF5;
+  --accent-wash: rgba(124,179,240,0.13);
   --shadow-card: 0 4px 14px rgb(64 102 168 / .10);
   --shadow-float: 0 16px 38px rgb(30 52 100 / .22);
 }
@@ -167,6 +171,8 @@
   --scrim: rgba(4,8,18,0.56);
   --accent-soft: rgba(124,179,240,0.26);
   --accent-ink: #A9CCF5;
+  --accent-pastel: #6E9AD8;
+  --accent-wash: rgba(124,179,240,0.20);
   --ok: #8EE3A2;   --ok-bg: rgb(110 201 127 / .18);
   --warn: #FFD97A; --warn-bg: rgb(248 201 103 / .16);
   --bad: #FF9B9B;  --bad-bg: rgb(235 99 97 / .22);
@@ -238,7 +244,7 @@ body::after {
 .top-btn:active { transform: scale(.96); }
 
 /* ---------- 레이아웃 ---------- */
-.wrap { max-width: 720px; margin: 0 auto; padding: 10px 16px calc(100px + env(safe-area-inset-bottom)); }
+.wrap { max-width: 720px; margin: 0 auto; padding: 10px 16px calc(112px + env(safe-area-inset-bottom)); }
 .card {
   background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card);
   padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow-card);
@@ -623,7 +629,7 @@ body::after {
 
 /* ---------- 토스트 ---------- */
 .toast {
-  position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  position: fixed; left: 50%; bottom: calc(104px + env(safe-area-inset-bottom)); transform: translateX(-50%);
   max-width: 88vw; text-align: center; background: var(--accent); color: var(--on-accent);
   border: 2px solid var(--doodle);
   padding: 11px 18px; border-radius: 999px; font-size: 14px; font-weight: 800; box-shadow: var(--shadow-float);
@@ -631,31 +637,57 @@ body::after {
 }
 .toast.show { opacity: 1; }
 
-/* ---------- 하단 탭 바 ---------- */
+/* ---------- 하단 탭 바 (v1.5: 큼직하고 둥근 아이콘 30px · 얇은 파스텔 활성 알약) ---------- */
 .tabbar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
   background: var(--tabbar-bg); border-top: 1px solid var(--line);
   -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
-  padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 20px rgb(64 102 168 / .12);
+  padding: 8px 4px calc(8px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 20px rgb(64 102 168 / .12);
 }
 .tbtn {
-  display: flex; align-items: center; justify-content: center; min-height: 58px; border: 0; background: transparent;
+  display: flex; align-items: center; justify-content: center; min-height: 66px; border: 0; background: transparent;
   color: var(--quiet); font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; padding: 0;
 }
 .tbtn-pill {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  min-width: 60px; padding: 4px 8px 5px; border-radius: 18px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  min-width: 64px; padding: 5px 9px 6px; border-radius: 20px;
   transition: background 150ms ease-out, color 150ms ease-out, box-shadow 150ms ease-out;
 }
 .tbtn-ico { position: relative; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
-.tbtn-ico .di { width: 27px; height: 27px; }
+.tbtn-ico .di { width: 30px; height: 30px; filter: drop-shadow(0 1px 1px rgb(53 61 82 / .10)); }
 .tbtn.active { color: var(--accent-ink); }
-.tbtn.active .tbtn-pill { background: var(--accent-soft); box-shadow: inset 0 0 0 1.8px var(--accent); }
+.tbtn.active .tbtn-pill { background: var(--accent-wash); box-shadow: inset 0 0 0 1.5px var(--accent-pastel); }
 .tbtn.active .tbtn-lb { font-weight: 800; }
 .tbadge {
-  position: absolute; top: -6px; right: -15px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px;
+  position: absolute; top: -8px; right: -13px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px;
   background: var(--bad); color: #FFFFFF; font-size: 10px; font-weight: 800; line-height: 17px; text-align: center;
   box-shadow: 0 0 0 2px var(--card-strong);
+}
+
+/* ---------- 통화요약 일정 가져오기 (v1.5) ---------- */
+.import-card {
+  width: 100%; display: flex; align-items: center; gap: 11px; text-align: left;
+  padding: 11px 13px; margin: 0 0 14px; border-radius: 22px;
+  border: 1.5px dashed var(--accent-pastel); background: var(--card-strong);
+  color: var(--text); font-family: inherit; cursor: pointer; box-shadow: var(--shadow-card);
+  transition: transform 120ms ease-out, background 150ms ease-out;
+}
+.import-card:active { transform: scale(.98); background: var(--accent-wash); }
+.import-card-ico {
+  flex: 0 0 auto; width: 40px; height: 40px; border-radius: 15px; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--accent-wash); border: 1.5px solid var(--accent-pastel);
+}
+.import-card-ico .di { width: 23px; height: 23px; }
+.import-card-txt { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 1px; }
+.import-card-txt b { font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.35; }
+.import-card-txt span { font-size: 11.5px; color: var(--quiet); line-height: 1.4; }
+.import-card-go {
+  flex: 0 0 auto; font-size: 11.5px; font-weight: 800; color: var(--accent-ink);
+  padding: 6px 10px; border-radius: 999px; background: var(--accent-wash); white-space: nowrap;
+}
+.import-mini-btn {
+  margin-top: 10px; border-style: dashed; border-color: var(--accent-pastel);
+  background: var(--accent-wash); color: var(--accent-ink);
 }
 @media (min-width: 700px) {
   .wrap { padding: 10px 24px 110px; }
@@ -665,39 +697,39 @@ body::after {
 <body>
 
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-  <!-- 스티커 두들 아이콘: 도톰한 검정 잉크 외곽선(#1E1E22, 2.4) + 맑은 파스텔/팝 채움 -->
-  <symbol id="i-logo" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5" fill="#7CB3F0"/><rect x="7.1" y="6.6" width="9.8" height="11" rx="2.9" fill="#FFFFFF" stroke-width="2.2"/><path d="M12 15.4c-1.5-1.1-2.7-2.2-2.7-3.7 0-1 .8-1.7 1.7-1.65.5.05.9.35 1 .8.1-.45.5-.75 1-.8.9-.05 1.7.65 1.7 1.65 0 1.5-1.2 2.6-2.7 3.7z" fill="#F5A6BC" stroke-width="1.6"/>
+  <!-- v1.5 아이콘: 차분한 다크 슬레이트 선(#353D52) · 하단 탭은 1.45 얇고 둥글게, 나머지는 1.5~1.55 -->
+  <symbol id="i-logo" viewBox="0 0 24 24" stroke="#353D52" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5.4" fill="#8FC1F5"/><rect x="7.1" y="6.6" width="9.8" height="11" rx="3.2" fill="#FFFFFF" stroke-width="1.5"/><path d="M12 15.4c-1.5-1.1-2.7-2.2-2.7-3.7 0-1 .8-1.7 1.7-1.65.5.05.9.35 1 .8.1-.45.5-.75 1-.8.9-.05 1.7.65 1.7 1.65 0 1.5-1.2 2.6-2.7 3.7z" fill="#F8AFC2" stroke-width="1.3"/>
   </symbol>
   <symbol id="i-heart" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
     <path d="M12 20.5C8.2 17.7 3.5 14.3 3.7 9.3 3.8 6.4 6 4.3 8.6 4.4c1.7.1 2.9 1.05 3.4 2.35.5-1.3 1.7-2.25 3.4-2.35 2.6-.1 4.8 2 4.9 4.9.2 5-4.5 8.4-8.3 11.2z" fill="#F5A6BC" stroke-width="2.6"/><path d="M8.0 9.6c.4-1 1.4-1.4 2.3-.9" fill="none" stroke="#FFFFFF" stroke-width="2"/>
   </symbol>
-  <symbol id="i-home" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M5 10.8h14v7a2.8 2.8 0 0 1-2.8 2.8H7.8A2.8 2.8 0 0 1 5 17.8z" fill="#FFFFFF"/><path d="M2.8 11.9 11.15 4.2a1.2 1.2 0 0 1 1.7 0l8.35 7.7z" fill="#EB6361"/><rect x="10.1" y="14.1" width="3.8" height="6.5" rx="1.3" fill="#F8C967" stroke-width="2.2"/>
+  <symbol id="i-home" viewBox="0 0 24 24" stroke="#353D52" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="5.4" y="10.6" width="13.2" height="9.6" rx="4.2" fill="#FFFFFF"/><path d="M3.0 11.2C2.4 11.2 2.1 10.5 2.5 10.0L10.1 3.9C11.2 3.0 12.8 3.0 13.9 3.9L21.5 10.0C21.9 10.5 21.6 11.2 21.0 11.2Z" fill="#F4A6A0"/><rect x="9.7" y="14.1" width="4.6" height="6.1" rx="2.3" fill="#FAD484" stroke-width="1.4"/>
   </symbol>
-  <symbol id="i-calendar" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="3.2" y="4.9" width="17.6" height="16.1" rx="4" fill="#FFFFFF"/><path d="M3.2 8.9a4 4 0 0 1 4-4h9.6a4 4 0 0 1 4 4v1.5H3.2z" fill="#7CB3F0"/><path d="M8 3.2v3.4M16 3.2v3.4" fill="none" stroke-width="2.4"/><path d="M12 17.8c-1.8-1.25-3.2-2.5-3.1-4.25.05-1.05.8-1.8 1.75-1.75.5.05.95.35 1.35.85.4-.5.85-.8 1.35-.85.95-.05 1.7.7 1.75 1.75.1 1.75-1.3 3-3.1 4.25z" fill="#F5A6BC" stroke-width="1.7"/>
+  <symbol id="i-calendar" viewBox="0 0 24 24" stroke="#353D52" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3.0" y="4.6" width="18" height="16.8" rx="5.4" fill="#FFFFFF"/><path d="M3.0 10.0A5.4 5.4 0 0 1 8.4 4.6H15.6A5.4 5.4 0 0 1 21.0 10.0A1.9 1.9 0 0 1 19.1 11.9H4.9A1.9 1.9 0 0 1 3.0 10.0Z" fill="#9BC5F5"/><path d="M8.2 2.9v2.8M15.8 2.9v2.8" fill="none" stroke-width="1.6"/><path d="M12 20.1C11.7 19.9 8.9 18.0 8.6 16.3C8.3 14.6 9.45 13.5 10.85 13.55C11.45 13.58 11.8 13.9 12 14.35C12.2 13.9 12.55 13.58 13.15 13.55C14.55 13.5 15.7 14.6 15.4 16.3C15.1 18.0 12.3 19.9 12 20.1Z" fill="#F8AFC2" stroke-width="1.4"/>
   </symbol>
-  <symbol id="i-people" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="16.3" cy="8.7" r="3" fill="#FFD2B0"/><path d="M13.5 20c.3-3.3 2.1-5.2 4.6-5.2 1.9 0 3.4 1 4.1 3l.3 2.2z" fill="#BFA8EC"/><circle cx="9.2" cy="8.2" r="3.7" fill="#FFD2B0"/><path d="M2.7 20.3c.4-4.1 3-6.3 6.5-6.3s6.1 2.2 6.5 6.3z" fill="#7CB3F0"/>
+  <symbol id="i-people" viewBox="0 0 24 24" stroke="#353D52" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="16.3" cy="9.4" r="3.0" fill="#FFD9C4"/><path d="M13.8 20.0c0-2.8 1.75-4.8 4.4-4.8s4.4 2.0 4.4 4.8c0 .45-.35 .8-.8 .8h-7.2c-.45 0-.8-.35-.8-.8z" fill="#CDBDF2"/><circle cx="9.2" cy="8.2" r="3.8" fill="#FFD9C4"/><path d="M3.0 20.0c0-3.9 2.7-6.4 6.2-6.4s6.2 2.5 6.2 6.4c0 .55-.45 1-1 1H4.0c-.55 0-1-.45-1-1z" fill="#9BC5F5"/>
   </symbol>
-  <symbol id="i-todo" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="4.4" y="4.3" width="15.2" height="16.5" rx="3.8" fill="#FFFFFF"/><rect x="8.1" y="2.5" width="7.8" height="4.5" rx="2.1" fill="#F8C967"/><path d="M7.9 11.1l1.5 1.5 2.6-2.7" fill="none" stroke-width="2.2"/><path d="M7.9 16.1l1.5 1.5 2.6-2.7" fill="none" stroke-width="2.2"/><path d="M13.9 11.7h2.8M13.9 16.7h2.8" fill="none" stroke-width="2.2"/>
+  <symbol id="i-todo" viewBox="0 0 24 24" stroke="#353D52" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4.0" y="4.6" width="16" height="16.4" rx="5.6" fill="#FFFFFF"/><rect x="8.0" y="2.6" width="8" height="4.9" rx="2.45" fill="#FAD484"/><path d="M8.0 11.5c.65 .55 1.25 1.25 1.75 2.0 1.0 -1.5 2.15 -2.75 3.4 -3.7" fill="none" stroke-width="1.4"/><path d="M8.0 16.4c.65 .55 1.25 1.25 1.75 2.0 1.0 -1.5 2.15 -2.75 3.4 -3.7" fill="none" stroke-width="1.4"/><path d="M14.6 11.6h2.6M14.6 16.5h2.6" fill="none" stroke-width="1.4"/>
   </symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12 3.1c2 1.6 4.4 2.4 6.95 2.6.55.05.95.5.95 1.05v5.2c0 4.75-3.1 8.05-7.9 9.55-4.8-1.5-7.9-4.8-7.9-9.55v-5.2c0-.55.4-1 .95-1.05C7.6 5.5 10 4.7 12 3.1z" fill="#7CB3F0"/><path d="M8.5 11.9l2.5 2.5 4.5-4.7" fill="none" stroke="#FFFFFF" stroke-width="2.9"/>
+  <symbol id="i-shield" viewBox="0 0 24 24" stroke="#353D52" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 4.7C11.0 3.8 9.5 3.4 7.9 3.7C5.5 4.1 3.5 6.0 3.5 8.8C3.5 13.7 7.0 18.1 11.4 20.6C11.8 20.85 12.2 20.85 12.6 20.6C17.0 18.1 20.5 13.7 20.5 8.8C20.5 6.0 18.5 4.1 16.1 3.7C14.5 3.4 13.0 3.8 12 4.7Z" fill="#8FC1F5"/><path d="M8.7 12.0C9.55 12.75 10.3 13.65 10.9 14.55C12.05 12.75 13.45 11.15 15.2 9.8" fill="none" stroke="#FFFFFF" stroke-width="1.65"/>
   </symbol>
-  <symbol id="i-phone" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M7.2 3.4h2.4c.78 0 1.45.53 1.64 1.28l.76 3.1c.19.76-.07 1.57-.66 2.09l-1.36 1.2c1.2 2.44 3 4.25 5.45 5.45l1.2-1.36c.52-.59 1.33-.85 2.09-.66l3.1.76c.75.19 1.28.86 1.28 1.64v2.4c0 1.02-.86 1.83-1.88 1.73C11.1 20.36 3.64 12.9 2.9 5.28 2.8 4.26 3.62 3.4 4.64 3.4z" fill="#6EC97F"/>
+  <symbol id="i-phone" viewBox="0 0 24 24" stroke="#353D52" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7.2 3.4h2.4c.78 0 1.45.53 1.64 1.28l.76 3.1c.19.76-.07 1.57-.66 2.09l-1.36 1.2c1.2 2.44 3 4.25 5.45 5.45l1.2-1.36c.52-.59 1.33-.85 2.09-.66l3.1.76c.75.19 1.28.86 1.28 1.64v2.4c0 1.02-.86 1.83-1.88 1.73C11.1 20.36 3.64 12.9 2.9 5.28 2.8 4.26 3.62 3.4 4.64 3.4z" fill="#8FD6A0"/>
   </symbol>
-  <symbol id="i-visit" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="2.8" y="5.4" width="18.4" height="14" rx="3.8" fill="#F5A6BC"/><path d="M4.9 8.4l6.1 4.2c.6.4 1.4.4 2 0l6.1-4.2" fill="none" stroke-width="2.2"/><path d="M12 18.2c-1.35-1-2.55-1.95-2.5-3.3.03-.85.63-1.5 1.4-1.45.4.03.78.28 1.1.7.32-.42.7-.67 1.1-.7.77-.05 1.37.6 1.4 1.45.05 1.35-1.15 2.3-2.5 3.3z" fill="#FFFFFF" stroke-width="1.6"/>
+  <symbol id="i-visit" viewBox="0 0 24 24" stroke="#353D52" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2.8" y="5.4" width="18.4" height="14" rx="4.4" fill="#F8B9CB"/><path d="M4.9 8.4l6.1 4.2c.6.4 1.4.4 2 0l6.1-4.2" fill="none" stroke-width="1.5"/><path d="M12 18.2c-1.35-1-2.55-1.95-2.5-3.3.03-.85.63-1.5 1.4-1.45.4.03.78.28 1.1.7.32-.42.7-.67 1.1-.7.77-.05 1.37.6 1.4 1.45.05 1.35-1.15 2.3-2.5 3.3z" fill="#FFFFFF" stroke-width="1.3"/>
   </symbol>
-  <symbol id="i-kakao" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12 3.6c-5.2 0-9 3.2-9 7.1 0 2.3 1.4 4.3 3.6 5.6l-.8 3.5c-.11.5.4.9.9.6l3.9-2.5c.45.07.93.1 1.4.1 5.2 0 9-3.2 9-7.1S17.2 3.6 12 3.6z" fill="#F8C967"/><circle cx="8.1" cy="10.8" r="1.3" fill="#1E1E22" stroke="none"/><circle cx="12" cy="10.8" r="1.3" fill="#1E1E22" stroke="none"/><circle cx="15.9" cy="10.8" r="1.3" fill="#1E1E22" stroke="none"/>
+  <symbol id="i-kakao" viewBox="0 0 24 24" stroke="#353D52" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3.6c-5.2 0-9 3.2-9 7.1 0 2.3 1.4 4.3 3.6 5.6l-.8 3.5c-.11.5.4.9.9.6l3.9-2.5c.45.07.93.1 1.4.1 5.2 0 9-3.2 9-7.1S17.2 3.6 12 3.6z" fill="#FAD484"/><circle cx="8.1" cy="10.8" r="1.3" fill="#353D52" stroke="none"/><circle cx="12" cy="10.8" r="1.3" fill="#353D52" stroke="none"/><circle cx="15.9" cy="10.8" r="1.3" fill="#353D52" stroke="none"/>
   </symbol>
-  <symbol id="i-memo" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M4.2 5.4a2.4 2.4 0 0 1 2.4-2.4h10.8a2.4 2.4 0 0 1 2.4 2.4v8.4l-5.6 5.8H6.6a2.4 2.4 0 0 1-2.4-2.4z" fill="#7CB3F0"/><path d="M19.8 13.8l-5.6 5.8v-4.4a1.4 1.4 0 0 1 1.4-1.4z" fill="#B7D6F7" stroke-width="2.2"/><path d="M7.7 8.1h8.4M7.7 11.9h5.6" fill="none" stroke-width="2.2"/>
+  <symbol id="i-memo" viewBox="0 0 24 24" stroke="#353D52" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4.2 5.4a2.4 2.4 0 0 1 2.4-2.4h10.8a2.4 2.4 0 0 1 2.4 2.4v8.4l-5.6 5.8H6.6a2.4 2.4 0 0 1-2.4-2.4z" fill="#9BC5F5"/><path d="M19.8 13.8l-5.6 5.8v-4.4a1.4 1.4 0 0 1 1.4-1.4z" fill="#C5DDF8" stroke-width="1.5"/><path d="M7.7 8.1h8.4M7.7 11.9h5.6" fill="none" stroke-width="1.45"/>
   </symbol>
   <symbol id="i-pencil" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
     <path d="M4 20l1.15-4.2L15.4 5.5a2.05 2.05 0 0 1 2.9 0l.45.45a2.05 2.05 0 0 1 0 2.9L8.45 19.1 4 20z" fill="#F8C967"/><path d="M13.9 7.0l3.3 3.3" fill="none" stroke-width="2.2"/><path d="M4 20l1.15-4.2 3.25 3.25z" fill="#FFFFFF" stroke-width="2.2"/>
@@ -708,11 +740,11 @@ body::after {
   <symbol id="i-sprout" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
     <path d="M12 20.7v-7.4" fill="none" stroke-width="2.6"/><path d="M12 12.8c0-4.4 3-7 7.6-7 0 4.4-3 7-7.6 7z" fill="#6EC97F"/><path d="M12 14.6c0-3.5-2.4-5.6-6.3-5.6 0 3.5 2.4 5.6 6.3 5.6z" fill="#A7E3B5"/>
   </symbol>
-  <symbol id="i-folder" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="8.4" y="3.1" width="9.6" height="5.2" rx="1.5" fill="#FFFFFF"/><path d="M3.2 8.1a2.6 2.6 0 0 1 2.6-2.6h3.6c.76 0 1.46.36 1.9.96l.95 1.24h6.05a2.6 2.6 0 0 1 2.6 2.6v7.2a2.6 2.6 0 0 1-2.6 2.6H5.8a2.6 2.6 0 0 1-2.6-2.6z" fill="#F8C967"/><path d="M12 18.5c-1.6-1.1-2.9-2.25-2.85-3.85.03-1 .78-1.7 1.6-1.65.45.03.9.3 1.25.75.35-.45.8-.72 1.25-.75.82-.05 1.57.65 1.6 1.65.05 1.6-1.25 2.75-2.85 3.85z" fill="#F5A6BC" stroke-width="1.6"/>
+  <symbol id="i-folder" viewBox="0 0 24 24" stroke="#353D52" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="8.4" y="3.1" width="9.6" height="5.2" rx="1.9" fill="#FFFFFF" stroke-width="1.5"/><path d="M3.2 8.1a2.6 2.6 0 0 1 2.6-2.6h3.6c.76 0 1.46.36 1.9.96l.95 1.24h6.05a2.6 2.6 0 0 1 2.6 2.6v7.2a2.6 2.6 0 0 1-2.6 2.6H5.8a2.6 2.6 0 0 1-2.6-2.6z" fill="#F8D17A"/><path d="M12 18.5c-1.6-1.1-2.9-2.25-2.85-3.85.03-1 .78-1.7 1.6-1.65.45.03.9.3 1.25.75.35-.45.8-.72 1.25-.75.82-.05 1.57.65 1.6 1.65.05 1.6-1.25 2.75-2.85 3.85z" fill="#F8AFC2" stroke-width="1.3"/>
   </symbol>
-  <symbol id="i-gear" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M10.16 5.35 L10.51 2.62 L13.49 2.62 L13.84 5.35 L15.40 5.99 L17.58 4.31 L19.69 6.42 L18.01 8.60 L18.65 10.16 L21.38 10.51 L21.38 13.49 L18.65 13.84 L18.01 15.40 L19.69 17.58 L17.58 19.69 L15.40 18.01 L13.84 18.65 L13.49 21.38 L10.51 21.38 L10.16 18.65 L8.60 18.01 L6.42 19.69 L4.31 17.58 L5.99 15.40 L5.35 13.84 L2.62 13.49 L2.62 10.51 L5.35 10.16 L5.99 8.60 L4.31 6.42 L6.42 4.31 L8.60 5.99 Z" fill="#BFA8EC"/><circle cx="12" cy="12" r="2.9" fill="#FFFFFF" stroke-width="2.2"/>
+  <symbol id="i-gear" viewBox="0 0 24 24" stroke="#353D52" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10.16 5.35 L10.51 2.62 L13.49 2.62 L13.84 5.35 L15.40 5.99 L17.58 4.31 L19.69 6.42 L18.01 8.60 L18.65 10.16 L21.38 10.51 L21.38 13.49 L18.65 13.84 L18.01 15.40 L19.69 17.58 L17.58 19.69 L15.40 18.01 L13.84 18.65 L13.49 21.38 L10.51 21.38 L10.16 18.65 L8.60 18.01 L6.42 19.69 L4.31 17.58 L5.99 15.40 L5.35 13.84 L2.62 13.49 L2.62 10.51 L5.35 10.16 L5.99 8.60 L4.31 6.42 L6.42 4.31 L8.60 5.99 Z" fill="#CDBDF2"/><circle cx="12" cy="12" r="2.9" fill="#FFFFFF" stroke-width="1.45"/>
   </symbol>
   <symbol id="i-alert" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
     <path d="M12 4.3c.75 0 1.45.4 1.85 1.05l6.4 11.3c.8 1.45-.25 3.25-1.9 3.25H5.65c-1.65 0-2.7-1.8-1.9-3.25l6.4-11.3c.4-.65 1.1-1.05 1.85-1.05z" fill="#F8C967"/><path d="M12 9.4v4.4" fill="none" stroke-width="2.6"/><circle cx="12" cy="16.7" r="1.35" fill="#1E1E22" stroke="none"/>
@@ -797,6 +829,12 @@ body::after {
         <div class="tstat"><div class="tstat-ico"><svg class="di" aria-hidden="true"><use href="#i-clock"></use></svg></div><div class="tstat-k">다가오는 일정</div><div class="tstat-v"><span id="sumUpcoming">0</span>건</div></div>
       </div>
     </div>
+
+    <button class="import-card" id="todayImportBtn" type="button" aria-label="통화요약 일정 가져오기">
+      <span class="import-card-ico" aria-hidden="true"><svg class="di" aria-hidden="true"><use href="#i-calendar"></use></svg></span>
+      <span class="import-card-txt"><b>통화요약 일정 가져오기</b><span>저녁 8시 통화요약에서 뽑은 약속을 한 번에 담아요</span></span>
+      <span class="import-card-go">파일 고르기</span>
+    </button>
 
     <div class="card quick-card">
       <div class="card-head"><h2 class="card-title"><svg class="di" aria-hidden="true"><use href="#i-pencil"></use></svg>원탭 기록</h2><span class="caption">누르면 바로 저장돼요</span></div>
@@ -1027,6 +1065,8 @@ body::after {
           <button class="btn primary" id="exportBtn" type="button">JSON 내보내기</button>
           <button class="btn" id="restoreBtn" type="button">백업 복원</button>
         </div>
+        <button class="btn full import-mini-btn" id="backupImportBtn" type="button"><svg class="di sm" aria-hidden="true"><use href="#i-calendar"></use></svg>통화요약 일정 가져오기 (병합)</button>
+        <p class="caption" style="margin:8px 0 0">통화요약 일정 JSON이나 내보낸 백업 JSON을 골라, <b>기존 데이터는 그대로 두고</b> 새 일정·고객만 더해요.</p>
         <div class="caption" id="backupInfo" style="margin-top:10px"></div>
       </div>
 
@@ -1037,9 +1077,9 @@ body::after {
 
       <div class="card">
         <h2 class="card-title" style="margin-bottom:4px"><svg class="di" aria-hidden="true"><use href="#i-palette"></use></svg>배경 · 색 · 글씨체</h2>
-        <p class="caption" style="margin:0 0 12px">물감 배경·깔끔 화이트·다크, 포인트 컬러 6종, 글씨체 3종을 언제든 바꿀 수 있어요.</p>
+        <p class="caption" style="margin:0 0 12px">물감 배경·깔끔 화이트·다크, 포인트 컬러 6종, 글씨체 8종을 언제든 바꿀 수 있어요.</p>
         <button class="btn full" id="settingsBtn2" type="button"><svg class="di sm" aria-hidden="true"><use href="#i-gear"></use></svg>테마 설정 열기</button>
-        <p class="caption" style="margin:12px 0 0;text-align:center">보험 영업일지 1.3 · 인터넷 권한 없음 · 완전 오프라인</p>
+        <p class="caption" style="margin:12px 0 0;text-align:center">보험 영업일지 1.5 · 인터넷 권한 없음 · 완전 오프라인</p>
       </div>
     </div>
   </section>
@@ -1264,6 +1304,7 @@ body::after {
 </div>
 
 <div class="toast" id="toast"></div>
+<input type="file" id="jsonFileInput" accept=".json,application/json,text/plain" style="display:none" aria-hidden="true" tabindex="-1">
 
 <script>
 (function () {
@@ -1653,6 +1694,10 @@ body::after {
     de.style.setProperty('--accent-soft', 'rgba(' + ac.r + ',' + ac.g + ',' + ac.b + ',' + alpha + ')');
     de.style.setProperty('--accent-soft-solid', softHex);
     de.style.setProperty('--accent-ink', ink);
+    var pastelHex = mixHex(accent, '#FFFFFF', dark ? 0.42 : 0.60);
+    var washAlpha = dark ? 0.20 : (themeBg === 'white' ? 0.13 : 0.16);
+    de.style.setProperty('--accent-pastel', pastelHex);
+    de.style.setProperty('--accent-wash', 'rgba(' + ac.r + ',' + ac.g + ',' + ac.b + ',' + washAlpha + ')');
     de.style.setProperty('--key', accent);
     de.style.setProperty('--on-key', onAccent);
 
@@ -3219,6 +3264,212 @@ body::after {
     });
   }
 
+  /* ============================================================
+     통화요약 일정 가져오기 (v1.5 · JSON 병합 · 기존 데이터 유지)
+     - 인식 형식 1: { "version": 1, "todos": [...], "customers": [...] }
+     - 인식 형식 2: 앱 백업 JSON { app, schema, data: { todo_xxx: {...}, cr_c_xxx: {...} } }
+     - 인식 형식 3: { todo_xxx: {...}, cr_c_xxx: {...} } 평면 키-값 맵 (값은 객체/JSON 문자열 모두)
+     - 같은 id 이거나 같은 제목+날짜(고객은 같은 이름)면 건너뛰고, 새 항목만 더한다.
+     ============================================================ */
+  function normImportDate(v) {
+    var str = String(v === null || v === undefined ? '' : v).trim();
+    var m = str.match(/(20\d{2})[-./](\d{1,2})[-./](\d{1,2})/);
+    if (!m) return '';
+    return m[1] + '-' + String(m[2]).padStart(2, '0') + '-' + String(m[3]).padStart(2, '0');
+  }
+
+  function normImportTime(v) {
+    var m = String(v === null || v === undefined ? '' : v).match(/(\d{1,2}):(\d{2})/);
+    if (!m) return '';
+    var h = Number(m[1]);
+    if (h > 23) return '';
+    return String(h).padStart(2, '0') + ':' + m[2];
+  }
+
+  function normImportCat(v) {
+    var c = String(v || '').toLowerCase();
+    if (c === 'call' || c === 'visit' || c === 'kakao' || c === 'memo') return c;
+    if (c.indexOf('전화') >= 0 || c.indexOf('재통화') >= 0) return 'call';
+    if (c.indexOf('약속') >= 0 || c.indexOf('방문') >= 0 || c.indexOf('상담') >= 0) return 'visit';
+    if (c.indexOf('카톡') >= 0 || c.indexOf('문자') >= 0) return 'kakao';
+    return 'memo';
+  }
+
+  function todoDedupeKey(t) {
+    return String(t.text || '').replace(/\s+/g, ' ').trim() + '|' + (todoDateOf(t) || '');
+  }
+
+  function custDedupeKey(c) {
+    return String(c.name || '').replace(/\s+/g, ' ').trim();
+  }
+
+  function unwrapImportEntry(item) {
+    if (item && typeof item === 'object' && Object.prototype.hasOwnProperty.call(item, '__raw')) {
+      var raw = item.__raw;
+      if (typeof raw === 'string') raw = tryJson(raw);
+      if (!raw || typeof raw !== 'object') return null;
+      if (!raw.id) {
+        var copy = {};
+        for (var k in raw) { if (Object.prototype.hasOwnProperty.call(raw, k)) copy[k] = raw[k]; }
+        copy.id = item.__keyId;
+        return copy;
+      }
+      return raw;
+    }
+    if (typeof item === 'string') return tryJson(item);
+    return item;
+  }
+
+  function normalizeImportedTodo(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    var text = String(raw.text || raw.title || '').replace(/\s+/g, ' ').trim();
+    if (!text) return null;
+    var id = String(raw.id || '').trim() || ('imp' + Date.now() + '_' + Math.random().toString(36).slice(2, 6));
+    var date = normImportDate(raw.date) || inferTodoDate({ date: raw.date, due: raw.due, text: text });
+    var time = normImportTime(raw.time) || normImportTime(raw.due);
+    var obj = {
+      id: id,
+      text: text,
+      cat: normImportCat(raw.cat),
+      date: date,
+      time: time,
+      due: raw.due ? String(raw.due) : '',
+      note: raw.note ? String(raw.note) : '',
+      customerId: raw.customerId ? String(raw.customerId) : '',
+      customerName: raw.customerName ? String(raw.customerName) : '',
+      source: raw.source ? String(raw.source) : '통화요약',
+      sample: false,
+      done: !!raw.done,
+      createdAt: Number(raw.createdAt) || Date.now()
+    };
+    if (raw.doneAt) obj.doneAt = Number(raw.doneAt) || 0;
+    return obj;
+  }
+
+  function normalizeImportedCustomer(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    var name = String(raw.name || raw.title || '').replace(/\s+/g, ' ').trim();
+    if (!name) return null;
+    var id = String(raw.id || '').trim() || ('cimp' + Date.now() + '_' + Math.random().toString(36).slice(2, 6));
+    var stage = String(raw.stage || '').trim();
+    if (STAGES.indexOf(stage) < 0) stage = '상담 예정';
+    return {
+      id: id,
+      name: name,
+      stage: stage,
+      next: raw.next ? String(raw.next) : '',
+      note: raw.note ? String(raw.note) : '',
+      lastContact: raw.lastContact ? String(raw.lastContact) : '',
+      ts: Number(raw.ts) || Date.now(),
+      sample: false
+    };
+  }
+
+  function extractImportLists(obj) {
+    var todos = [], customers = [];
+    if (!obj || typeof obj !== 'object') return { todos: todos, customers: customers };
+    if (Array.isArray(obj.todos)) todos = todos.concat(obj.todos);
+    if (Array.isArray(obj.customers)) customers = customers.concat(obj.customers);
+    if (obj.data && typeof obj.data === 'object' && !Array.isArray(obj.data)) {
+      if (Array.isArray(obj.data.todos)) todos = todos.concat(obj.data.todos);
+      if (Array.isArray(obj.data.customers)) customers = customers.concat(obj.data.customers);
+      Object.keys(obj.data).forEach(function (k) {
+        if (k.indexOf('todo_') === 0) todos.push({ __keyId: k.slice(5), __raw: obj.data[k] });
+        else if (k.indexOf('cr_c_') === 0) customers.push({ __keyId: k.slice(5), __raw: obj.data[k] });
+      });
+    }
+    Object.keys(obj).forEach(function (k) {
+      if (k.indexOf('todo_') === 0) todos.push({ __keyId: k.slice(5), __raw: obj[k] });
+      else if (k.indexOf('cr_c_') === 0) customers.push({ __keyId: k.slice(5), __raw: obj[k] });
+    });
+    return { todos: todos, customers: customers };
+  }
+
+  function mergeScheduleData(obj) {
+    var lists = extractImportLists(obj);
+    if (!lists.todos.length && !lists.customers.length) return { ok: false, reason: 'empty' };
+
+    var seenTodoIds = {}, seenTodoKeys = {};
+    loadTodos().forEach(function (t) {
+      seenTodoIds[String(t.id)] = 1;
+      seenTodoKeys[todoDedupeKey(t)] = 1;
+    });
+    var seenCustIds = {}, seenCustNames = {};
+    loadCustomers().forEach(function (c) {
+      seenCustIds[String(c.id)] = 1;
+      if (custDedupeKey(c)) seenCustNames[custDedupeKey(c)] = 1;
+    });
+
+    var addedTodos = 0, addedCusts = 0, skipped = 0;
+    lists.todos.forEach(function (item) {
+      var t = normalizeImportedTodo(unwrapImportEntry(item));
+      if (!t) { skipped++; return; }
+      var key = todoDedupeKey(t);
+      if (seenTodoIds[t.id] || seenTodoKeys[key]) { skipped++; return; }
+      saveTodo(t);
+      seenTodoIds[t.id] = 1;
+      seenTodoKeys[key] = 1;
+      addedTodos++;
+    });
+    lists.customers.forEach(function (item) {
+      var c = normalizeImportedCustomer(unwrapImportEntry(item));
+      if (!c) { skipped++; return; }
+      var ckey = custDedupeKey(c);
+      if (seenCustIds[c.id] || (ckey && seenCustNames[ckey])) { skipped++; return; }
+      storeSet('cr_c_' + c.id, JSON.stringify(c));
+      seenCustIds[c.id] = 1;
+      if (ckey) seenCustNames[ckey] = 1;
+      addedCusts++;
+    });
+
+    if (addedTodos || addedCusts) {
+      storeSet('ins_seeded', '1');
+      storeSet('todo_seeded', '1');
+      storeSet('cr_seeded', '1');
+      storeSet('seed_v11_done', '1');
+      refreshAll();
+    }
+    return { ok: true, addedTodos: addedTodos, addedCusts: addedCusts, skipped: skipped };
+  }
+
+  function importScheduleJson(text) {
+    var raw = String(text === null || text === undefined ? '' : text).replace(/^\uFEFF/, '').trim();
+    if (!raw) { showToast('가져올 JSON 내용이 비어 있어요'); return false; }
+    var obj = tryJson(raw);
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) {
+      showToast('일정 JSON 형식이 아니에요');
+      return false;
+    }
+    var res = mergeScheduleData(obj);
+    if (!res.ok) {
+      showToast('가져올 일정·고객이 없어요');
+      return false;
+    }
+    if (res.addedTodos || res.addedCusts) {
+      showToast('새 일정 ' + res.addedTodos + '건 · 고객 ' + res.addedCusts + '명을 추가했어요!');
+    } else {
+      showToast('새로 추가할 일정이 없어요 (이미 모두 들어 있어요)');
+    }
+    return true;
+  }
+
+  function pickScheduleFile() {
+    if (androidStore && typeof androidStore.pickJsonFile === 'function') {
+      try { androidStore.pickJsonFile(); return; } catch (e) {}
+    }
+    var inp = document.getElementById('jsonFileInput');
+    if (inp) {
+      try { inp.value = ''; } catch (e2) {}
+      inp.click();
+    } else {
+      showToast('파일 선택을 열 수 없어요');
+    }
+  }
+
+  window.__onPickedJson = function (text) {
+    try { importScheduleJson(text); } catch (e) { showToast('일정을 읽지 못했어요'); }
+  };
+
   function renderBackupInfo() {
     var el = document.getElementById('backupInfo');
     if (!el) return;
@@ -3571,6 +3822,26 @@ body::after {
   document.getElementById('shareExportBtn').addEventListener('click', shareExportText);
   document.getElementById('copyExportBtn').addEventListener('click', copyExportText);
   document.getElementById('doRestoreBtn').addEventListener('click', doRestore);
+  // v1.5: 통화요약 일정 가져오기 (오늘 탭 카드 + 백업 탭 버튼 + 숨은 파일 입력)
+  document.getElementById('todayImportBtn').addEventListener('click', pickScheduleFile);
+  document.getElementById('backupImportBtn').addEventListener('click', pickScheduleFile);
+  var jsonFileInput = document.getElementById('jsonFileInput');
+  if (jsonFileInput) {
+    jsonFileInput.addEventListener('change', function () {
+      var f = jsonFileInput.files && jsonFileInput.files[0];
+      if (!f) return;
+      if (f.size && f.size > 2 * 1024 * 1024) { showToast('파일이 너무 커요 (2MB 이하)'); jsonFileInput.value = ''; return; }
+      if (typeof f.text === 'function') {
+        f.text().then(function (t) { importScheduleJson(t); }).catch(function () { showToast('파일을 읽지 못했어요'); });
+      } else if (typeof FileReader !== 'undefined') {
+        var fr = new FileReader();
+        fr.onload = function () { importScheduleJson(String(fr.result || '')); };
+        fr.onerror = function () { showToast('파일을 읽지 못했어요'); };
+        fr.readAsText(f);
+      }
+      jsonFileInput.value = '';
+    });
+  }
 
   // 시트 바깥(어두운 배경) 탭하면 닫기
   document.querySelectorAll('.scrim').forEach(function (scrim) {
