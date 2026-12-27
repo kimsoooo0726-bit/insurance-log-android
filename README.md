@@ -2,7 +2,28 @@
 
 **고객님 약속·다시 전화를 까먹지 않기 위한 되새김질 앱** — 할일 · 캘린더 · 고객 상담 관리 ·
 내 보험 · 예상 보험금 계산을 한 앱에 합친 **오프라인 안드로이드 단독 앱**입니다.
-(`app.insurancelog`, v1.2, `minSdk 29`, `targetSdk 35`, `compileSdk 35`)
+(`app.insurancelog`, v1.3, `minSdk 29`, `targetSdk 35`, `compileSdk 35`)
+
+## v1.3 변경 사항 (물감 배경 · 글라스 카드 · 글씨체 · 스티커 아이콘)
+
+1. **물감 배경 + 펄 화이트 글라스 카드** — 누런 크림바탕(`#FFF8E7`)을 완전히 없앴습니다.
+   - 기본 배경은 몽글몽글한 파스텔 물감 사진(`app/src/main/assets/bg_pastel.jpg`, 1080×1920, JPEG q86, 개인정보 0)입니다. 워터마크가 있던 모서리는 살짝 확대해 잘라냈습니다.
+   - 그 위에 카드·되새김질 항목·빈 상태·상단 바·하단 탭·설정 시트를 **반투명 펄 화이트 글라스**(`rgba(255,255,255,0.82)` 근처 + `backdrop-filter: blur(14px)` + `1px solid rgba(255,255,255,0.9)`)로 올렸습니다.
+   - 글씨는 쿨 슬레이트(`#273047`), 보조 글씨는 `#596582`, 카드 그림자는 푸른 회색 계열로 바꿨습니다.
+   - `⚙ 설정`의 **배경 선택**: `물감 배경`(기본) / `깔끔 화이트`(쿨 화이트 `#F2F6FC`) / `다크`(슬레이트 블루 `#151C2C`·카드 `#222C42`). 시스템 다크 모드 설정과 무관하게 고른 배경을 유지합니다.
+   - `theme_ver = v13`으로 한 번 올려, v1.2까지 남아 있던 밀크 핑크·따뜻한 색 설정(`theme_accent`, `theme_mode`)을 비우고 새 물감 배경 + 베이비블루 글라스 테마가 바로 적용됩니다.
+2. **포인트 컬러 6종 개편** — 물감 배경과 어울리는 맑은 색으로 바꿨습니다: 베이비블루 `#7CB3F0`(기본) · 블러시핑크 `#F2A7BE` · 라일락 `#B79CE3` · 프레시민트 `#73C99E` · 코랄 `#EE857D` · 버터 `#F2C96B` + `<input type="color">` 직접 고르기. 대비(WCAG 상대휘도)를 계산해 글자색을 자동 조정합니다.
+   - 유형 색도 함께 변경: 전화=프레시그린, 약속=소프트핑크, 카톡=버터, 메모=스카이블루.
+3. **글씨체 3종 (완전 오프라인 번들 폰트)** — `app/src/main/assets/fonts/`에 OFL 한글 폰트를 넣고 `⚙ 설정`에서 골라 즉시 적용합니다.
+   - `둥근체`(기본) — **나눔스퀘어라운드**(NanumSquareRound Regular/Bold, NAVER, OFL 1.1, WOFF2 478KB, 한글 11,172자).
+   - `손글씨` — **Poor Story**(YoonDesign, OFL 1.1, TTF→WOFF2 420KB, 한글 11,172자).
+   - `시스템` — 폰 기본 글꼴.
+   - 선택 값은 `theme_font`(`round`/`hand`/`system`)로 저장되고, 설정 시트의 글씨체 미리보기 상자가 즉시 바뀝니다.
+4. **두꺼운 라인 스티커 아이콘으로 전면 재작화** — 얇고 흐릿한 갈색 선(`#5C5044`, 1.8px)을 없애고, **도톰한 검정 잉크 외곽선(`#1E1E22`, stroke 2.4~2.9, round cap/join) + 맑은 파스텔/팝 단색 채움**(스카이블루 `#7CB3F0`, 버터 `#F8C967`, 코랄 `#EB6361`, 프레시그린 `#6EC97F`, 소프트핑크 `#F5A6BC`, 라일락 `#BFA8EC`, 순백 `#FFFFFF`)의 스티커 두들 스타일로 32개 심볼을 모두 다시 그렸습니다.
+   - 하단 탭 5개(오늘·캘린더·고객·할일·내 보험), 상단(백업·설정), 원탭 기록 유형(전화·약속·카톡·메모), 되새김질·빈 상태·통계·설정 아이콘 전부.
+   - 안드로이드 런처 아이콘(`ic_launcher.xml`)도 물감 블롭 배경 + 도톰한 잉크 외곽선 수첩·분홍 하트로 새로 그렸습니다.
+5. **WebView 자산 로딩 방식 개선 (여전히 완전 오프라인)** — `file:///android_asset` 대신 앱 안의 가상 주소(`https://appassets.androidplatform.net/assets/...`)를 `shouldInterceptRequest`로 직접 돌려줍니다(androidx 없이 같은 방식 구현). 같은 출처가 되어 번들 글꼴·배경 사진이 WebView의 `file://` CORS 제한에 걸리지 않습니다. `INTERNET` 권한은 여전히 0개입니다.
+6. **기능·저장 구조 유지** — 탭 순서(`오늘 → 캘린더 → 고객 → 할일 → 내 보험`)와 기능, `ins_index` 이중 저장, JSON 백업/복원, `CrashLog`, `WindowInsets`, 뒤로가기 그대로.
 
 ## v1.2 변경 사항 (밀크 파스텔 · 손그림 두들 아이콘)
 
@@ -39,10 +60,13 @@
 
 ## 구성
 
-- `app/src/main/java/app/insurancelog/MainActivity.kt` — WebView 한 장을 띄우고 상태바·내비게이션 바·키보드 여백(WindowInsets)을 잡아 주는 Activity. `onCreate` 전체를 `runCatching`으로 보호하고, 실패하면 오류 내용을 텍스트로 보여 줍니다.
+- `app/src/main/java/app/insurancelog/MainActivity.kt` — WebView 한 장을 띄우고 상태바·내비게이션 바·키보드 여백(WindowInsets)을 잡아 주는 Activity. `onCreate` 전체를 `runCatching`으로 보호하고, 실패하면 오류 내용을 텍스트로 보여 줍니다. v1.3부터 asset을 가상 https 주소로 직접 돌려줍니다.
 - `app/src/main/java/app/insurancelog/AndroidStore.kt` — `@JavascriptInterface` 브리지. `SharedPreferences("ins_log_store")`에 할일·고객·보험·지급기록·테마 설정을 저장합니다. (`ping`, `getAllJson`, `keys`, `setItem` 성공 여부 반환)
 - `app/src/main/java/app/insurancelog/CrashLog.kt` — 마지막 크래시 기록.
-- `app/src/main/assets/index.html` — 모든 HTML/CSS/JS가 인라인으로 들어 있는 화면 (외부 CDN·폰트·스크립트 없음).
+- `app/src/main/assets/index.html` — 모든 HTML/CSS/JS·SVG 아이콘 스프라이트가 인라인으로 들어 있는 화면 (외부 CDN·스크립트 없음).
+- `app/src/main/assets/bg_pastel.jpg` — 물감 배경 사진(1080×1920, q86, 195KB).
+- `app/src/main/assets/fonts/` — 번들 글씨체: `NanumSquareRoundR.woff2`, `NanumSquareRoundB.woff2`, `PoorStory-Regular.woff2` + 라이선스 `OFL-NanumSquareRound.txt`, `OFL-PoorStory.txt`.
+- `MainActivity`는 `https://appassets.androidplatform.net/assets/...` 요청을 `shouldInterceptRequest`로 assets 파일로 직접 응답합니다(네트워크 연결 없음).
 
 ## 첫 실행 예시 데이터
 

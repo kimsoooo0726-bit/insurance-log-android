@@ -6,183 +6,235 @@
 <meta name="color-scheme" content="light dark">
 <title>보험 영업일지</title>
 <style>
+/* ---------- 번들 글씨체 (완전 오프라인 · OFL) ---------- */
+@font-face {
+  font-family: 'InsRound';
+  src: url('fonts/NanumSquareRoundR.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'InsRound';
+  src: url('fonts/NanumSquareRoundB.woff2') format('woff2');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'InsHand';
+  src: url('fonts/PoorStory-Regular.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+
 :root {
-  /* ---- 밀크 파스텔 기본 팔레트 (재그 · camrawing 색표) ---- */
-  --ground: #FFF8E7;
-  --card: #FFFDF9;
-  --fill: #FFF3DA;
-  --fill-press: #FFE7C2;
-  --line: #EFE4D1;
-  --text: #53473C;
-  --quiet: #8D7E70;
-  --faint: #B9AB9B;
-  --doodle: #5C5044;
-  --doodle-soft: #CDBFAE;
+  /* ---- 물감 배경 + 펄 화이트 글라스 기본 테마 (v1.3) ---- */
+  --ink: #1E1E22;
+  --ground: #DCE9F9;
+  --card: rgba(255,255,255,0.82);
+  --card-strong: rgba(255,255,255,0.93);
+  --fill: rgba(255,255,255,0.58);
+  --fill-press: rgba(255,255,255,0.84);
+  --tile: rgba(255,255,255,0.56);
+  --line: rgba(255,255,255,0.9);
+  --edge: rgba(118,152,212,0.30);
+  --text: #273047;
+  --quiet: #596582;
+  --faint: #8A96B3;
+  --doodle: #1E1E22;
+  --doodle-soft: #C9D5E9;
+  --topbar-bg: rgba(255,255,255,0.66);
+  --tabbar-bg: rgba(255,255,255,0.76);
+  --sheet-bg: rgba(255,255,255,0.9);
+  --scrim: rgba(42,62,104,0.34);
+  --glass-blur: blur(14px);
 
-  /* 포인트 컬러(테마) — JS가 즉시 덮어씀. 기본은 밀크 핑크 */
-  --accent: #F2C6D3;
-  --on-accent: #4E3A2E;
-  --accent-soft: #FDF4F3;
-  --accent-ink: #7E4C5E;
-  --key: #F2C6D3;
-  --on-key: #4E3A2E;
+  /* 포인트 컬러(테마) — JS가 즉시 덮어씀. 기본은 베이비 블루 */
+  --accent: #7CB3F0;
+  --on-accent: #1F2937;
+  --accent-soft: rgba(124,179,240,0.34);
+  --accent-ink: #245A96;
+  --key: #7CB3F0;
+  --on-key: #1F2937;
 
-  --ok: #3F8752;
-  --ok-bg: #E6F5DF;
-  --warn: #8A6812;
-  --warn-bg: #FFF7D1;
-  --bad: #B95757;
-  --bad-bg: #FFE8E5;
-  --info: #3B6F9E;
-  --info-bg: #E6F3FB;
+  --ok: #1E7A43;   --ok-bg: rgba(110,201,127,0.26);
+  --warn: #7A5A06; --warn-bg: rgba(248,201,103,0.36);
+  --bad: #B8343A;  --bad-bg: rgba(235,99,97,0.20);
+  --info: #1B5A9E; --info-bg: rgba(124,179,240,0.26);
 
-  /* 유형 색 (전화·약속·카톡·메모) — camrawing 맑은 밀크 파스텔 */
-  --c-call: #F0A277;   --c-call-bg: #FFEBDD;   --c-call-ink: #8A4E2E;
-  --c-visit: #E88383;  --c-visit-bg: #FFE4E4;  --c-visit-ink: #963B3B;
-  --c-kakao: #E4BE45;  --c-kakao-bg: #FFF7C9;  --c-kakao-ink: #78630F;
-  --c-memo: #8AB4D6;   --c-memo-bg: #E9F4FC;   --c-memo-ink: #3C6484;
+  /* 유형 색 (전화·약속·카톡·메모) — 물감 배경과 어울리는 맑은 파스텔 팝 */
+  --c-call: #6EC97F;  --c-call-bg: rgba(110,201,127,0.24);  --c-call-ink: #1B6B33;
+  --c-visit: #F5A6BC; --c-visit-bg: rgba(245,166,188,0.28); --c-visit-ink: #A03058;
+  --c-kakao: #F8C967; --c-kakao-bg: rgba(248,201,103,0.32); --c-kakao-ink: #775300;
+  --c-memo: #7CB3F0;  --c-memo-bg: rgba(124,179,240,0.26);  --c-memo-ink: #1A549A;
 
   /* 보험 담보 색 */
-  --c-silson: #E88383;
-  --c-cancer: #B99BB9;
-  --c-diag: #79C2B2;
-  --c-surg: #F0B37E;
-  --c-hosp: #8AB4D6;
+  --c-silson: #EB6361;
+  --c-cancer: #BFA8EC;
+  --c-diag: #73C99E;
+  --c-surg: #F2B266;
+  --c-hosp: #7CB3F0;
 
-  --radius-card: 24px;
+  --radius-card: 26px;
   --radius-in: 16px;
-  --shadow-card: 0 4px 14px rgb(196 165 120 / .14);
-  --shadow-float: 0 12px 30px rgb(120 95 70 / .22);
+  --shadow-card: 0 8px 22px rgb(64 102 168 / .15);
+  --shadow-float: 0 16px 38px rgb(30 52 100 / .30);
+
+  --font-round: 'InsRound', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+  --font-hand: 'InsHand', 'InsRound', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+  --font-system: system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --font-app: var(--font-round);
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --ground: #241D1B;
-    --card: #302722;
-    --fill: #3C312B;
-    --fill-press: #4A3C34;
-    --line: #4E4037;
-    --text: #FBF2E6;
-    --quiet: #D0BFB0;
-    --faint: #9B8A7C;
-    --doodle-soft: #6E5E51;
-    --ok: #9BE0A8;
-    --ok-bg: rgb(149 219 140 / .16);
-    --warn: #FFE38A;
-    --warn-bg: rgb(255 243 148 / .14);
-    --bad: #FFA9A9;
-    --bad-bg: rgb(237 133 133 / .18);
-    --info: #A8D4F5;
-    --info-bg: rgb(191 224 238 / .16);
-    --c-call: #FFC8A8;  --c-call-bg: rgb(255 200 168 / .16);  --c-call-ink: #FFD6BC;
-    --c-visit: #FFA8A8; --c-visit-bg: rgb(237 133 133 / .18); --c-visit-ink: #FFC2C2;
-    --c-kakao: #FFE38A; --c-kakao-bg: rgb(255 243 148 / .14); --c-kakao-ink: #FFE9A3;
-    --c-memo: #A8CFEA;  --c-memo-bg: rgb(138 180 214 / .16);  --c-memo-ink: #C9E2F4;
-    --c-silson: #FFA8A8;
-    --c-cancer: #D6BCE0;
-    --c-diag: #93D8C9;
-    --c-surg: #FFC796;
-    --c-hosp: #A8CFEA;
-    --shadow-card: 0 4px 14px rgb(0 0 0 / .24);
-    --shadow-float: 0 14px 32px rgb(0 0 0 / .50);
-  }
-  :root:not([data-theme="light"]) .di { filter: drop-shadow(0 0 1.4px rgb(255 248 231 / .24)); }
+:root[data-font="round"] { --font-app: var(--font-round); }
+:root[data-font="hand"] { --font-app: var(--font-hand); }
+:root[data-font="system"] { --font-app: var(--font-system); }
+
+/* ---- 깔끔 화이트 모드 ---- */
+:root[data-bg="white"] {
+  --ground: #F2F6FC;
+  --card: #FFFFFF;
+  --card-strong: #FFFFFF;
+  --fill: #EDF2FB;
+  --fill-press: #DFE8F7;
+  --tile: #F4F8FE;
+  --line: #DCE5F3;
+  --edge: #D2DDF0;
+  --text: #273047;
+  --quiet: #596582;
+  --faint: #8A96B3;
+  --doodle: #1E1E22;
+  --doodle-soft: #C9D5E9;
+  --topbar-bg: rgba(255,255,255,0.92);
+  --tabbar-bg: rgba(255,255,255,0.95);
+  --sheet-bg: #FFFFFF;
+  --scrim: rgba(42,62,104,0.30);
+  --accent-soft: rgba(124,179,240,0.18);
+  --accent-ink: #245A96;
+  --shadow-card: 0 4px 14px rgb(64 102 168 / .10);
+  --shadow-float: 0 16px 38px rgb(30 52 100 / .22);
 }
-:root[data-theme="dark"] {
-  --ground: #241D1B;
-  --card: #302722;
-  --fill: #3C312B;
-  --fill-press: #4A3C34;
-  --line: #4E4037;
-  --text: #FBF2E6;
-  --quiet: #D0BFB0;
-  --faint: #9B8A7C;
-  --doodle-soft: #6E5E51;
-  --ok: #9BE0A8;
-  --ok-bg: rgb(149 219 140 / .16);
-  --warn: #FFE38A;
-  --warn-bg: rgb(255 243 148 / .14);
-  --bad: #FFA9A9;
-  --bad-bg: rgb(237 133 133 / .18);
-  --info: #A8D4F5;
-  --info-bg: rgb(191 224 238 / .16);
-  --c-call: #FFC8A8;  --c-call-bg: rgb(255 200 168 / .16);  --c-call-ink: #FFD6BC;
-  --c-visit: #FFA8A8; --c-visit-bg: rgb(237 133 133 / .18); --c-visit-ink: #FFC2C2;
-  --c-kakao: #FFE38A; --c-kakao-bg: rgb(255 243 148 / .14); --c-kakao-ink: #FFE9A3;
-  --c-memo: #A8CFEA;  --c-memo-bg: rgb(138 180 214 / .16);  --c-memo-ink: #C9E2F4;
-  --c-silson: #FFA8A8;
-  --c-cancer: #D6BCE0;
-  --c-diag: #93D8C9;
-  --c-surg: #FFC796;
-  --c-hosp: #A8CFEA;
-  --shadow-card: 0 4px 14px rgb(0 0 0 / .24);
-  --shadow-float: 0 14px 32px rgb(0 0 0 / .50);
+
+/* ---- 다크 모드 (쿨 슬레이트 블루) ---- */
+:root[data-bg="dark"] {
+  --ground: #151C2C;
+  --card: #222C42;
+  --card-strong: #28334C;
+  --fill: #2C3850;
+  --fill-press: #384766;
+  --tile: rgba(255,255,255,0.06);
+  --line: #3A4967;
+  --edge: #44547A;
+  --text: #EEF3FC;
+  --quiet: #B5C2DB;
+  --faint: #7F8EAD;
+  --doodle: #EEF3FC;
+  --doodle-soft: #5A6A8C;
+  --topbar-bg: rgba(21,28,44,0.86);
+  --tabbar-bg: rgba(24,32,50,0.88);
+  --sheet-bg: #212B41;
+  --scrim: rgba(4,8,18,0.56);
+  --accent-soft: rgba(124,179,240,0.26);
+  --accent-ink: #A9CCF5;
+  --ok: #8EE3A2;   --ok-bg: rgb(110 201 127 / .18);
+  --warn: #FFD97A; --warn-bg: rgb(248 201 103 / .16);
+  --bad: #FF9B9B;  --bad-bg: rgb(235 99 97 / .22);
+  --info: #9CCBFF; --info-bg: rgb(124 179 240 / .20);
+  --c-call: #8ADB9A;  --c-call-bg: rgb(110 201 127 / .20);  --c-call-ink: #A9EAB6;
+  --c-visit: #F8B9CB; --c-visit-bg: rgb(245 166 188 / .20); --c-visit-ink: #FBC7D6;
+  --c-kakao: #F9D57F; --c-kakao-bg: rgb(248 201 103 / .18); --c-kakao-ink: #FBE1A1;
+  --c-memo: #9CC8F5;  --c-memo-bg: rgb(124 179 240 / .20);  --c-memo-ink: #BFDBFB;
+  --c-silson: #FF9A98;
+  --c-cancer: #D7C4F5;
+  --c-diag: #93DDB7;
+  --c-surg: #F8C68C;
+  --c-hosp: #9CC8F5;
+  --shadow-card: 0 6px 18px rgb(0 0 0 / .30);
+  --shadow-float: 0 16px 38px rgb(0 0 0 / .55);
 }
-:root[data-theme="dark"] .di { filter: drop-shadow(0 0 1.4px rgb(255 248 231 / .24)); }
+
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html { -webkit-text-size-adjust: 100%; }
-html, body { margin: 0; padding: 0; background: var(--ground); color: var(--text); }
+html { -webkit-text-size-adjust: 100%; background: var(--ground); }
+html, body { margin: 0; padding: 0; }
 body {
-  font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  position: relative; min-height: 100vh;
+  background: transparent; color: var(--text);
+  font-family: var(--font-app);
   font-variant-numeric: tabular-nums;
   word-break: keep-all;
   overflow-wrap: break-word;
-  line-height: 1.45;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
-.di { width: 20px; height: 20px; flex: 0 0 auto; display: inline-block; vertical-align: -0.18em; filter: drop-shadow(0 1px 1.2px rgb(120 95 70 / .16)); }
+button, input, select, textarea { font-family: inherit; }
+
+/* 물감 배경 사진 (고정 레이어) — 깔끔 화이트·다크 모드에선 숨김 */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background: #DCE9F9 url("bg_pastel.jpg") center / cover no-repeat;
+}
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgb(255 255 255 / .06) 0%, rgb(255 255 255 / .12) 50%, rgb(255 255 255 / .20) 100%);
+}
+:root[data-bg="white"] body::before, :root[data-bg="white"] body::after,
+:root[data-bg="dark"] body::before, :root[data-bg="dark"] body::after { display: none; }
+
+.di { width: 20px; height: 20px; flex: 0 0 auto; display: inline-block; vertical-align: -0.18em; filter: drop-shadow(0 1px 1px rgb(30 30 34 / .14)); }
 .di.sm { width: 16px; height: 16px; }
 .di.lg { width: 26px; height: 26px; }
+:root[data-bg="dark"] .di { filter: drop-shadow(0 0 1.2px rgb(255 255 255 / .80)) drop-shadow(0 0 2.6px rgb(255 255 255 / .40)); }
 .hidden { display: none !important; }
 
 /* ---------- 상단 바 ---------- */
-.topbar { position: sticky; top: 0; z-index: 80; background: var(--ground); padding: 10px 0 6px; }
+.topbar {
+  position: sticky; top: 0; z-index: 80; background: var(--topbar-bg);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line); padding: 10px 0 8px;
+}
 .topbar-in { max-width: 720px; margin: 0 auto; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .brand { min-width: 0; }
-.brand h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; display: flex; align-items: center; gap: 6px; }
-.brand h1 .di { width: 26px; height: 26px; }
+.brand h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; display: flex; align-items: center; gap: 7px; }
+.brand h1 .di { width: 28px; height: 28px; }
 .brand .date { font-size: 12px; color: var(--quiet); }
 .top-actions { display: flex; gap: 6px; flex: 0 0 auto; }
 .top-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 4px;
   min-height: 40px; padding: 0 11px; border: 1.5px solid var(--line); border-radius: 14px;
-  background: var(--card); color: var(--text); font-family: inherit; font-size: 13px; font-weight: 700;
-  cursor: pointer; transition: transform 120ms ease-out; box-shadow: 0 2px 6px rgb(196 165 120 / .12);
+  background: var(--card-strong); color: var(--text); font-family: inherit; font-size: 13px; font-weight: 700;
+  cursor: pointer; transition: transform 120ms ease-out; box-shadow: 0 2px 8px rgb(64 102 168 / .12);
 }
 .top-btn:active { transform: scale(.96); }
 
 /* ---------- 레이아웃 ---------- */
-.wrap { max-width: 720px; margin: 0 auto; padding: 8px 16px calc(96px + env(safe-area-inset-bottom)); }
+.wrap { max-width: 720px; margin: 0 auto; padding: 10px 16px calc(100px + env(safe-area-inset-bottom)); }
 .card {
   background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card);
   padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow-card);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
 }
 .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .card-title { font-size: 16px; font-weight: 800; margin: 0; letter-spacing: -0.01em; display: flex; align-items: center; gap: 6px; }
 .caption { font-size: 12.5px; color: var(--quiet); }
 .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 18px 4px 8px; }
 .sec-title { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; display: flex; align-items: center; gap: 6px; }
-.sec-title .di { width: 20px; height: 20px; }
+.sec-title .di { width: 21px; height: 21px; }
 
 /* ---------- 오늘 요약 카드 ---------- */
 .today-card {
   position: relative; overflow: hidden;
   background:
-    radial-gradient(circle at 88% 12%, rgb(255 255 255 / .55) 0 46px, transparent 47px),
-    radial-gradient(circle at 98% 78%, rgb(255 255 255 / .35) 0 28px, transparent 29px),
-    linear-gradient(135deg, var(--accent-soft) 0%, var(--card) 92%);
-  border: 1.5px solid var(--line);
-  border-radius: 26px; padding: 18px 16px 16px; margin-bottom: 14px; box-shadow: var(--shadow-card);
+    radial-gradient(circle at 90% 10%, rgb(255 255 255 / .62) 0 30px, transparent 31px),
+    radial-gradient(circle at 99% 84%, rgb(255 255 255 / .40) 0 22px, transparent 23px),
+    linear-gradient(135deg, var(--accent-soft) 0%, var(--card) 56%, var(--card-strong) 100%);
+  border: 1px solid var(--line);
+  border-radius: 28px; padding: 18px 16px 16px; margin-bottom: 14px; box-shadow: var(--shadow-card);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
 }
 .today-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .today-kicker { font-size: 13px; font-weight: 800; color: var(--accent-ink); letter-spacing: -0.01em; display: flex; align-items: center; gap: 5px; }
 .today-big { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; margin-top: 2px; }
-.today-doodle { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; }
-.today-doodle .di { width: 62px; height: 62px; }
+.today-doodle { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; transform: rotate(-6deg); }
+.today-doodle .di { width: 60px; height: 60px; }
 .today-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
-.tstat { background: rgb(255 255 255 / .72); border: 1px solid var(--line); border-radius: 18px; padding: 10px 8px 9px; text-align: center; }
-:root[data-theme="dark"] .tstat { background: rgb(255 255 255 / .07); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tstat { background: rgb(255 255 255 / .07); } }
+.tstat { background: var(--tile); border: 1px solid var(--line); border-radius: 18px; padding: 10px 8px 9px; text-align: center; }
 .tstat-ico { display: flex; justify-content: center; line-height: 1; }
-.tstat-ico .di { width: 26px; height: 26px; }
+.tstat-ico .di { width: 28px; height: 28px; }
 .tstat-k { font-size: 11.5px; color: var(--quiet); font-weight: 700; margin-top: 3px; }
 .tstat-v { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; margin-top: 1px; color: var(--accent-ink); }
 
@@ -190,7 +242,7 @@ body {
 .quick-card { padding: 16px; }
 .type-chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 12px 0 10px; }
 .tchip {
-  min-height: 44px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--fill); color: var(--quiet);
+  min-height: 46px; border-radius: 15px; border: 1.5px solid var(--edge); background: var(--fill); color: var(--quiet);
   font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; padding: 0 4px;
   display: inline-flex; align-items: center; justify-content: center; gap: 4px;
   transition: transform 120ms ease-out, background 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out;
@@ -199,14 +251,14 @@ body {
 .tchip.active { background: var(--accent); border-color: var(--doodle); color: var(--on-accent); font-weight: 800; }
 .q-input {
   appearance: none; -webkit-appearance: none; width: 100%; min-height: 46px; padding: 10px 14px;
-  border: 1.5px solid var(--line); border-radius: var(--radius-in); background: var(--fill); color: var(--text);
+  border: 1.5px solid var(--edge); border-radius: var(--radius-in); background: var(--fill); color: var(--text);
   font-family: inherit; font-size: 15px; outline: none; margin-bottom: 8px;
 }
-.q-input:focus, .q-date:focus, .q-time:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.q-input:focus, .q-date:focus, .q-time:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .q-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
 .q-date, .q-time {
   appearance: none; -webkit-appearance: none; min-width: 0; min-height: 44px; padding: 8px 10px;
-  border: 1.5px solid var(--line); border-radius: var(--radius-in); background: var(--fill); color: var(--text);
+  border: 1.5px solid var(--edge); border-radius: var(--radius-in); background: var(--fill); color: var(--text);
   font-family: inherit; font-size: 13.5px; outline: none;
 }
 .q-date { flex: 1.35 1 110px; }
@@ -214,8 +266,8 @@ body {
 .q-quick { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
 .q-quick .caption { margin-right: 2px; }
 .qchip {
-  flex: 0 0 auto; min-height: 40px; padding: 0 12px; border-radius: 13px; border: 1.5px solid var(--line);
-  background: var(--card); color: var(--accent-ink); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+  flex: 0 0 auto; min-height: 40px; padding: 0 12px; border-radius: 13px; border: 1.5px solid var(--edge);
+  background: var(--fill); color: var(--accent-ink); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
   transition: transform 120ms ease-out;
 }
 .qchip:active { transform: scale(.96); }
@@ -224,37 +276,37 @@ body {
 /* ---------- 버튼 & 필드 ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  min-height: 44px; padding: 0 14px; border-radius: var(--radius-in); border: 1.5px solid var(--line);
+  min-height: 44px; padding: 0 14px; border-radius: var(--radius-in); border: 1.5px solid var(--edge);
   background: var(--fill); color: var(--text); font-family: inherit; font-size: 14px; font-weight: 700;
   cursor: pointer; transition: transform 120ms ease-out;
 }
-.btn.primary { background: var(--accent); color: var(--on-accent); border: 1.8px solid var(--doodle); box-shadow: 0 3px 0 rgb(92 80 68 / .12); }
-.btn.danger { background: var(--bad-bg); color: var(--bad); border-color: rgb(185 87 87 / .30); }
+.btn.primary { background: var(--accent); color: var(--on-accent); border: 2px solid var(--doodle); box-shadow: 0 3px 0 rgb(30 30 34 / .14); }
+.btn.danger { background: var(--bad-bg); color: var(--bad); border-color: rgb(235 99 97 / .45); }
 .btn.full { width: 100%; }
 .btn:active { transform: scale(.97); }
 .mini-btn {
-  min-height: 36px; padding: 0 11px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--card);
+  min-height: 36px; padding: 0 11px; border-radius: 12px; border: 1.5px solid var(--edge); background: var(--card-strong);
   color: var(--accent-ink); font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
 }
 .mini-btn:active { transform: scale(.96); }
 .icon-btn {
-  width: 42px; height: 42px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card);
+  width: 42px; height: 42px; border-radius: 999px; border: 1.5px solid var(--edge); background: var(--card-strong);
   color: var(--text); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
   font-size: 17px; font-weight: 800; font-family: inherit; padding: 0;
 }
-.icon-btn .di { width: 16px; height: 16px; }
-.icon-btn:active { background: var(--fill); }
+.icon-btn .di { width: 17px; height: 17px; }
+.icon-btn:active { background: var(--fill-press); }
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; min-width: 0; }
 .field label { font-size: 13px; font-weight: 700; color: var(--quiet); }
 .field input, .field select, .field textarea, .crm-search input, .cal-add input, .cal-add select, .todo-add input, .todo-add select {
   appearance: none; -webkit-appearance: none; width: 100%; min-width: 0; min-height: 44px; padding: 10px 12px;
-  border: 1.5px solid var(--line); border-radius: var(--radius-in); background: var(--fill); color: var(--text);
+  border: 1.5px solid var(--edge); border-radius: var(--radius-in); background: var(--fill); color: var(--text);
   font-family: inherit; font-size: 15px; outline: none;
 }
-.field textarea { min-height: 68px; resize: vertical; line-height: 1.4; }
+.field textarea { min-height: 68px; resize: vertical; line-height: 1.45; }
 .field input:focus, .field select:focus, .field textarea:focus, .crm-search input:focus,
-.cal-add input:focus, .cal-add select:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.cal-add input:focus, .cal-add select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 
 /* ---------- 태그 ---------- */
 .tag {
@@ -276,19 +328,20 @@ body {
 /* ---------- 되새김질 / 일정 카드 ---------- */
 .rv-item {
   display: flex; align-items: center; gap: 12px; padding: 12px 13px; margin-bottom: 10px;
-  background: var(--card); border: 1.5px solid var(--line); border-radius: 20px; box-shadow: var(--shadow-card);
+  background: var(--card); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow-card);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
   cursor: pointer; transition: transform 120ms ease-out;
 }
 .rv-item:active { transform: scale(.99); }
-.rv-item.overdue { border-color: #E88383; background: linear-gradient(135deg, var(--bad-bg) 0%, var(--card) 78%); }
-.rv-item.today { border-color: var(--accent); background: linear-gradient(135deg, var(--accent-soft) 0%, var(--card) 80%); }
+.rv-item.overdue { border-color: #EB6361; background: linear-gradient(135deg, var(--bad-bg) 0%, var(--card) 82%); }
+.rv-item.today { border-color: var(--accent); background: linear-gradient(135deg, var(--accent-soft) 0%, var(--card) 82%); }
 .rv-item.upcome { border-color: var(--line); }
 .rv-emoji {
   flex: 0 0 auto; width: 46px; height: 46px; border-radius: 16px; display: flex; align-items: center; justify-content: center;
-  background: var(--fill); border: 1.5px solid var(--line);
+  background: var(--fill); border: 1.5px solid var(--edge);
 }
 .rv-emoji .di { width: 28px; height: 28px; }
-.rv-item.overdue .rv-emoji { background: #FFE4E4; border-color: #E88383; }
+.rv-item.overdue .rv-emoji { background: rgba(235,99,97,0.18); border-color: #EB6361; }
 .rv-item.today .rv-emoji { background: var(--accent-soft); border-color: var(--accent); }
 .rv-main { flex: 1; min-width: 0; }
 .rv-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 2px; }
@@ -297,11 +350,11 @@ body {
 .rv-item.today .rv-badge { background: var(--accent); color: var(--on-accent); }
 .rv-item.upcome .rv-badge { background: var(--fill); color: var(--quiet); }
 .rv-when { font-size: 11.5px; color: var(--quiet); font-weight: 700; }
-.rv-title { font-size: 15px; font-weight: 800; line-height: 1.35; letter-spacing: -0.01em; }
+.rv-title { font-size: 15px; font-weight: 800; line-height: 1.4; letter-spacing: -0.01em; }
 .rv-note { font-size: 12.5px; color: var(--quiet); margin-top: 2px; }
 .rv-check {
   flex: 0 0 auto; width: 44px; height: 44px; border-radius: 999px; border: 2px solid var(--doodle);
-  background: var(--card); color: var(--doodle); display: inline-flex; align-items: center; justify-content: center;
+  background: var(--card-strong); color: var(--doodle); display: inline-flex; align-items: center; justify-content: center;
   cursor: pointer; transition: transform 120ms ease-out, background 150ms ease-out;
 }
 .rv-check .di { width: 22px; height: 22px; }
@@ -314,24 +367,28 @@ body {
 .rv-del:active { background: var(--fill); }
 .rv-done .rv-title { color: var(--faint); text-decoration: line-through; }
 .rv-done .rv-emoji { opacity: .55; }
-#todoListWrap .rv-item, #calDayList .rv-item { background: var(--fill); border-color: var(--line); box-shadow: none; }
+#todoListWrap .rv-item, #calDayList .rv-item {
+  background: var(--fill); border-color: var(--edge); box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
 #todoListWrap .rv-item:last-child, #calDayList .rv-item:last-child { margin-bottom: 0; }
 
 .empty-cute {
   text-align: center; padding: 26px 14px; color: var(--quiet); font-size: 14px;
-  background: var(--card); border: 1.5px dashed var(--line); border-radius: 22px; margin-bottom: 12px;
+  background: var(--card); border: 1.5px dashed var(--edge); border-radius: 22px; margin-bottom: 12px;
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
 }
 .empty-cute .big { display: flex; justify-content: center; margin-bottom: 8px; }
 .empty-cute .big .di { width: 50px; height: 50px; }
 
 .sample-note {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  background: var(--fill); border: 1.5px dashed var(--line); border-radius: 18px; padding: 10px 14px;
+  background: var(--fill); border: 1.5px dashed var(--edge); border-radius: 18px; padding: 10px 14px;
   font-size: 12.5px; color: var(--quiet); margin-top: 6px;
 }
 .sample-note button {
-  min-height: 36px; padding: 0 12px; border-radius: 12px; border: 0; background: var(--card); color: var(--accent-ink);
-  font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap; border: 1.5px solid var(--line);
+  min-height: 36px; padding: 0 12px; border-radius: 12px; border: 1.5px solid var(--edge); background: var(--card-strong); color: var(--accent-ink);
+  font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
 }
 .warn-banner {
   background: var(--warn-bg); color: var(--warn); border: 1.5px solid var(--warn); border-radius: 18px;
@@ -384,8 +441,8 @@ body {
 .cust-row .k { flex: 0 0 72px; color: var(--quiet); font-size: 12px; font-weight: 800; padding-top: 2px; }
 .cust-quick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
 .cust-quick .btn { min-height: 42px; font-size: 13px; padding: 0 8px; }
-.cust-quick .btn.call-btn { background: var(--c-call-bg); color: var(--c-call-ink); }
-.cust-quick .btn.visit-btn { background: var(--accent-soft); color: var(--accent-ink); }
+.cust-quick .btn.call-btn { background: var(--c-call-bg); color: var(--c-call-ink); border-color: var(--c-call); }
+.cust-quick .btn.visit-btn { background: var(--c-visit-bg); color: var(--c-visit-ink); border-color: var(--c-visit); }
 .cust-actions { display: flex; gap: 8px; margin-top: 8px; }
 .cust-actions .btn { flex: 1; min-height: 40px; font-size: 13px; }
 
@@ -393,42 +450,40 @@ body {
 .filters { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px 0; }
 .filters::-webkit-scrollbar { display: none; }
 .fchip {
-  flex: 0 0 auto; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--line);
-  background: var(--card); color: var(--quiet); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+  flex: 0 0 auto; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--edge);
+  background: var(--fill); color: var(--quiet); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center; gap: 4px;
   transition: transform 120ms ease-out, background 150ms ease-out, color 150ms ease-out;
 }
 .fchip.active { background: var(--accent); border-color: var(--doodle); color: var(--on-accent); font-weight: 800; }
 .fchip:active { transform: scale(.97); }
-.seg { display: flex; background: var(--fill); border: 1.5px solid var(--line); border-radius: 18px; padding: 4px; gap: 4px; margin-bottom: 14px; }
+.seg { display: flex; background: var(--fill); border: 1.5px solid var(--edge); border-radius: 18px; padding: 4px; gap: 4px; margin-bottom: 14px; }
 .seg-btn {
   flex: 1; min-height: 40px; border: 0; border-radius: 14px; background: transparent; color: var(--quiet);
   font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
   transition: background 150ms ease-out, color 150ms ease-out;
 }
-.seg-btn.active { background: var(--accent-soft); color: var(--accent-ink); font-weight: 800; box-shadow: inset 0 0 0 1.5px var(--accent); }
+.seg-btn.active { background: var(--accent); color: var(--on-accent); font-weight: 800; box-shadow: inset 0 0 0 1.5px var(--doodle); }
 
 /* ---------- 내 보험 ---------- */
 .ins-top {
-  background: linear-gradient(135deg, var(--accent-soft) 0%, var(--card) 94%);
-  border: 1.5px solid var(--line); border-radius: 26px;
+  background: linear-gradient(135deg, var(--accent-soft) 0%, var(--card) 88%);
+  border: 1px solid var(--line); border-radius: 26px;
 }
 .ins-top-kicker { font-size: 13px; font-weight: 800; color: var(--accent-ink); display: flex; align-items: center; gap: 5px; }
 .ins-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0 14px; }
-.istat { background: rgb(255 255 255 / .72); border: 1px solid var(--line); border-radius: 18px; padding: 10px 8px; text-align: center; }
-:root[data-theme="dark"] .istat { background: rgb(255 255 255 / .07); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .istat { background: rgb(255 255 255 / .07); } }
+.istat { background: var(--tile); border: 1px solid var(--line); border-radius: 18px; padding: 10px 8px; text-align: center; }
 .istat-k { font-size: 11.5px; color: var(--quiet); font-weight: 700; }
 .istat-v { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; margin-top: 2px; color: var(--accent-ink); }
 .ins-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 
 .sample-bar {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  background: var(--fill); border: 1.5px dashed var(--line); border-radius: var(--radius-in);
+  background: var(--fill); border: 1.5px dashed var(--edge); border-radius: var(--radius-in);
   padding: 10px 14px; margin-bottom: 12px; font-size: 12.5px; color: var(--quiet);
 }
 .sample-bar button {
-  min-height: 36px; padding: 0 12px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--card);
+  min-height: 36px; padding: 0 12px; border-radius: 12px; border: 1.5px solid var(--edge); background: var(--card-strong);
   color: var(--accent-ink); font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
 }
 .cat-head {
@@ -454,7 +509,7 @@ body {
 .pol-actions { display: flex; gap: 8px; margin-top: 12px; }
 .cov-edit { background: var(--fill); border-radius: var(--radius-in); padding: 12px; margin-bottom: 8px; }
 .cov-edit .field { margin-bottom: 8px; }
-.cov-edit .field input, .cov-edit .field select { background: var(--card); }
+.cov-edit .field input, .cov-edit .field select { background: var(--card-strong); }
 
 /* ---------- 보험금 계산 ---------- */
 .calc-total {
@@ -469,42 +524,49 @@ body {
 .set-label { font-size: 13px; font-weight: 800; color: var(--quiet); margin: 4px 0 8px; }
 .swatches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .swatch {
-  display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 9px 4px 8px; border: 0;
+  display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 9px 4px 8px; border: 1.5px solid var(--edge);
   border-radius: 16px; background: var(--fill); color: var(--text); font-family: inherit; font-size: 12px; font-weight: 800;
   cursor: pointer; transition: transform 120ms ease-out;
 }
 .swatch:active { transform: scale(.96); }
 .swatch.active { box-shadow: inset 0 0 0 2.5px var(--doodle); background: var(--accent-soft); }
-.swatch-chip { width: 32px; height: 32px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px rgb(92 80 68 / .22); }
+.swatch-chip { width: 34px; height: 34px; border-radius: 999px; box-shadow: inset 0 0 0 2px var(--doodle); }
 .accent-custom { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 0 4px; }
 .custom-color {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: var(--radius-in);
-  background: var(--fill); border: 1.5px solid var(--line); font-size: 14px; font-weight: 800; cursor: pointer;
+  background: var(--fill); border: 1.5px solid var(--edge); font-size: 14px; font-weight: 800; cursor: pointer;
 }
 .custom-color input[type="color"] { width: 30px; height: 30px; padding: 0; border: 0; border-radius: 8px; background: transparent; cursor: pointer; }
 .preview-row { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
 .preview-row .btn { flex: 1; }
 .sheet-actions { display: flex; gap: 8px; margin-top: 14px; }
+.font-preview {
+  margin: 10px 0 4px; padding: 12px 14px; border-radius: var(--radius-in);
+  background: var(--fill); border: 1.5px dashed var(--edge);
+  font-size: 16px; font-weight: 700; color: var(--text); line-height: 1.55;
+}
+.font-preview .sub { display: block; margin-top: 4px; font-size: 12.5px; font-weight: 400; color: var(--quiet); }
 
 /* ---------- 시트 공통 ---------- */
 .scrim {
-  position: fixed; inset: 0; background: rgb(92 80 68 / .38); display: none; align-items: flex-end; justify-content: center;
+  position: fixed; inset: 0; background: var(--scrim); display: none; align-items: flex-end; justify-content: center;
   z-index: 100; padding: 12px;
 }
 .scrim.open { display: flex; }
 .sheet {
-  width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto; background: var(--card); border-radius: 26px;
+  width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto; background: var(--sheet-bg); border-radius: 28px;
   padding: 20px; padding-bottom: calc(20px + env(safe-area-inset-bottom)); box-shadow: var(--shadow-float);
-  -webkit-overflow-scrolling: touch; border: 1.5px solid var(--line);
+  -webkit-overflow-scrolling: touch; border: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
 }
 .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 10px; }
 .sheet-title { font-size: 18px; font-weight: 800; margin: 0; }
 
 /* ---------- 토스트 ---------- */
 .toast {
-  position: fixed; left: 50%; bottom: calc(90px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); transform: translateX(-50%);
   max-width: 88vw; text-align: center; background: var(--accent); color: var(--on-accent);
-  border: 1.8px solid var(--doodle);
+  border: 2px solid var(--doodle);
   padding: 11px 18px; border-radius: 999px; font-size: 14px; font-weight: 800; box-shadow: var(--shadow-float);
   z-index: 200; opacity: 0; pointer-events: none; transition: opacity 160ms ease-out;
 }
@@ -513,8 +575,9 @@ body {
 /* ---------- 하단 탭 바 ---------- */
 .tabbar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
-  background: var(--card); border-top: 1.5px solid var(--line);
-  padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); box-shadow: 0 -4px 16px rgb(196 165 120 / .14);
+  background: var(--tabbar-bg); border-top: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 20px rgb(64 102 168 / .12);
 }
 .tbtn {
   display: flex; align-items: center; justify-content: center; min-height: 58px; border: 0; background: transparent;
@@ -528,180 +591,117 @@ body {
 .tbtn-ico { position: relative; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
 .tbtn-ico .di { width: 27px; height: 27px; }
 .tbtn.active { color: var(--accent-ink); }
-.tbtn.active .tbtn-pill { background: var(--accent-soft); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.tbtn.active .tbtn-pill { background: var(--accent-soft); box-shadow: inset 0 0 0 1.8px var(--accent); }
 .tbtn.active .tbtn-lb { font-weight: 800; }
 .tbadge {
   position: absolute; top: -6px; right: -15px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px;
   background: var(--bad); color: #FFFFFF; font-size: 10px; font-weight: 800; line-height: 17px; text-align: center;
-  box-shadow: 0 0 0 2px var(--card);
+  box-shadow: 0 0 0 2px var(--card-strong);
 }
 @media (min-width: 700px) {
-  .wrap { padding: 8px 24px 110px; }
+  .wrap { padding: 10px 24px 110px; }
 }
 </style>
 </head>
 <body>
 
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-  <!-- 손그림 두들 아이콘: 코코아 외곽선(#5C5044, 1.8) + 밀크 파스텔 채움 -->
-  <symbol id="i-logo" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="3.8" y="3.6" width="16.4" height="16.8" rx="4" fill="#F2C6D3"/>
-    <rect x="6.4" y="6.2" width="11.2" height="11.6" rx="2.6" fill="#FFFDF9" stroke-width="1.3"/>
-    <path d="M12 15.6c-1.6-1.1-3-2.3-3-3.9 0-1 .8-1.8 1.7-1.7.6.1 1 .4 1.3.9.3-.5.7-.8 1.3-.9 1-.1 1.7.7 1.7 1.7 0 1.6-1.4 2.8-3 3.9z" fill="#F3A7B3" stroke-width="1.3"/>
+  <!-- 스티커 두들 아이콘: 도톰한 검정 잉크 외곽선(#1E1E22, 2.4) + 맑은 파스텔/팝 채움 -->
+  <symbol id="i-logo" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5" fill="#7CB3F0"/><rect x="7.1" y="6.6" width="9.8" height="11" rx="2.9" fill="#FFFFFF" stroke-width="2.2"/><path d="M12 15.4c-1.5-1.1-2.7-2.2-2.7-3.7 0-1 .8-1.7 1.7-1.65.5.05.9.35 1 .8.1-.45.5-.75 1-.8.9-.05 1.7.65 1.7 1.65 0 1.5-1.2 2.6-2.7 3.7z" fill="#F5A6BC" stroke-width="1.6"/>
   </symbol>
-  <symbol id="i-heart" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12 20.2C8.4 17.6 3.6 14.2 3.8 9.3 3.9 6.5 6 4.5 8.5 4.6c1.7.1 2.9 1.1 3.5 2.4.6-1.3 1.8-2.3 3.5-2.4 2.5-.1 4.6 1.9 4.7 4.7.2 4.9-4.6 8.3-8.2 10.9z" fill="#F3A7B3"/>
-    <path d="M8.6 9.2c.5-.7 1.3-.7 1.8-.2" fill="none" stroke-width="1.4"/>
+  <symbol id="i-heart" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 20.5C8.2 17.7 3.5 14.3 3.7 9.3 3.8 6.4 6 4.3 8.6 4.4c1.7.1 2.9 1.05 3.4 2.35.5-1.3 1.7-2.25 3.4-2.35 2.6-.1 4.8 2 4.9 4.9.2 5-4.5 8.4-8.3 11.2z" fill="#F5A6BC" stroke-width="2.6"/><path d="M8.0 9.6c.4-1 1.4-1.4 2.3-.9" fill="none" stroke="#FFFFFF" stroke-width="2"/>
   </symbol>
-  <symbol id="i-home" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M3.2 11.4L11.3 4.2c.4-.4 1-.4 1.4 0l8.1 7.2-1.7 1.6L12 6.9 4.9 13z" fill="#F2C6D3"/>
-    <path d="M5.6 11.8v7a1.9 1.9 0 0 0 1.9 1.9h9a1.9 1.9 0 0 0 1.9-1.9v-7" fill="#FFF3CC"/>
-    <path d="M10.1 20.7v-4.5a1.5 1.5 0 0 1 1.5-1.5h.8a1.5 1.5 0 0 1 1.5 1.5v4.5z" fill="#FFC8A8"/>
+  <symbol id="i-home" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 10.8h14v7a2.8 2.8 0 0 1-2.8 2.8H7.8A2.8 2.8 0 0 1 5 17.8z" fill="#FFFFFF"/><path d="M2.8 11.9 11.15 4.2a1.2 1.2 0 0 1 1.7 0l8.35 7.7z" fill="#EB6361"/><rect x="10.1" y="14.1" width="3.8" height="6.5" rx="1.3" fill="#F8C967" stroke-width="2.2"/>
   </symbol>
-  <symbol id="i-calendar" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="3.2" y="5" width="17.6" height="15.8" rx="3.4" fill="#FFFDF9"/>
-    <path d="M3.2 8.4a3.4 3.4 0 0 1 3.4-3.4h11.2a3.4 3.4 0 0 1 3.4 3.4v1.8H3.2z" fill="#C4E0C8"/>
-    <path d="M8 3.4v3.2M16 3.4v3.2" fill="none" stroke-width="2"/>
-    <path d="M8.3 14.7l2.6 2.6 4.8-5.1" fill="none" stroke-width="2"/>
+  <symbol id="i-calendar" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3.2" y="4.9" width="17.6" height="16.1" rx="4" fill="#FFFFFF"/><path d="M3.2 8.9a4 4 0 0 1 4-4h9.6a4 4 0 0 1 4 4v1.5H3.2z" fill="#7CB3F0"/><path d="M8 3.2v3.4M16 3.2v3.4" fill="none" stroke-width="2.4"/><path d="M12 17.8c-1.8-1.25-3.2-2.5-3.1-4.25.05-1.05.8-1.8 1.75-1.75.5.05.95.35 1.35.85.4-.5.85-.8 1.35-.85.95-.05 1.7.7 1.75 1.75.1 1.75-1.3 3-3.1 4.25z" fill="#F5A6BC" stroke-width="1.7"/>
   </symbol>
-  <symbol id="i-people" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="16.4" cy="9.4" r="2.9" fill="#BFE0EE"/>
-    <path d="M14.4 19.8c.4-2.8 2.3-4.5 4.7-4.5 1.6 0 2.9.9 3.5 2.7l.3 1.8z" fill="#D8EEF8"/>
-    <circle cx="9" cy="8.6" r="3.7" fill="#FFC8A8"/>
-    <path d="M2.8 19.8c.4-3.9 3-6 6.2-6s5.8 2.1 6.2 6z" fill="#FFE3D1"/>
+  <symbol id="i-people" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="16.3" cy="8.7" r="3" fill="#FFD2B0"/><path d="M13.5 20c.3-3.3 2.1-5.2 4.6-5.2 1.9 0 3.4 1 4.1 3l.3 2.2z" fill="#BFA8EC"/><circle cx="9.2" cy="8.2" r="3.7" fill="#FFD2B0"/><path d="M2.7 20.3c.4-4.1 3-6.3 6.5-6.3s6.1 2.2 6.5 6.3z" fill="#7CB3F0"/>
   </symbol>
-  <symbol id="i-todo" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="4.2" y="4.4" width="15.6" height="16.4" rx="3.8" fill="#FFFDF9"/>
-    <path d="M8.3 3.2h7.4a1.7 1.7 0 0 1 1.7 1.7v1.3a1.7 1.7 0 0 1-1.7 1.7H8.3a1.7 1.7 0 0 1-1.7-1.7V4.9a1.7 1.7 0 0 1 1.7-1.7z" fill="#B8E0D2"/>
-    <path d="M7.8 11.4l1.4 1.4 2.4-2.5" fill="none" stroke-width="1.8"/>
-    <path d="M13.6 11.9h3.1" fill="none" stroke-width="1.6"/>
-    <path d="M7.8 16.1l1.4 1.4 2.4-2.5" fill="none" stroke-width="1.8"/>
-    <path d="M13.6 16.6h3.1" fill="none" stroke-width="1.6"/>
+  <symbol id="i-todo" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4.4" y="4.3" width="15.2" height="16.5" rx="3.8" fill="#FFFFFF"/><rect x="8.1" y="2.5" width="7.8" height="4.5" rx="2.1" fill="#F8C967"/><path d="M7.9 11.1l1.5 1.5 2.6-2.7" fill="none" stroke-width="2.2"/><path d="M7.9 16.1l1.5 1.5 2.6-2.7" fill="none" stroke-width="2.2"/><path d="M13.9 11.7h2.8M13.9 16.7h2.8" fill="none" stroke-width="2.2"/>
   </symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12 3.3c2 1.7 4.6 2.5 7.2 2.7v5.5c0 4.6-3 7.8-7.2 9.4-4.2-1.6-7.2-4.8-7.2-9.4V6c2.6-.2 5.2-1 7.2-2.7z" fill="#C3DFFF"/>
-    <path d="M8.9 12.1l2.3 2.3 4-4.3" fill="none" stroke-width="2"/>
+  <symbol id="i-shield" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3.1c2 1.6 4.4 2.4 6.95 2.6.55.05.95.5.95 1.05v5.2c0 4.75-3.1 8.05-7.9 9.55-4.8-1.5-7.9-4.8-7.9-9.55v-5.2c0-.55.4-1 .95-1.05C7.6 5.5 10 4.7 12 3.1z" fill="#7CB3F0"/><path d="M8.5 11.9l2.5 2.5 4.5-4.7" fill="none" stroke="#FFFFFF" stroke-width="2.9"/>
   </symbol>
-  <symbol id="i-phone" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M7.2 3.5h2.4c.76 0 1.42.52 1.6 1.26l.74 3.05c.18.75-.07 1.54-.65 2.05l-1.33 1.17c1.18 2.4 2.95 4.17 5.35 5.35l1.17-1.33c.51-.58 1.3-.83 2.05-.65l3.05.74c.74.18 1.26.84 1.26 1.6v2.4c0 1-.85 1.79-1.84 1.7C11.1 20.15 3.85 12.9 3.1 5.34 3.01 4.35 3.8 3.5 4.8 3.5z" fill="#FFC8A8"/>
+  <symbol id="i-phone" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7.2 3.4h2.4c.78 0 1.45.53 1.64 1.28l.76 3.1c.19.76-.07 1.57-.66 2.09l-1.36 1.2c1.2 2.44 3 4.25 5.45 5.45l1.2-1.36c.52-.59 1.33-.85 2.09-.66l3.1.76c.75.19 1.28.86 1.28 1.64v2.4c0 1.02-.86 1.83-1.88 1.73C11.1 20.36 3.64 12.9 2.9 5.28 2.8 4.26 3.62 3.4 4.64 3.4z" fill="#6EC97F"/>
   </symbol>
-  <symbol id="i-visit" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="3" y="5.8" width="18" height="13.6" rx="3.4" fill="#FFF3CC"/>
-    <path d="M4.4 8.4l6.9 4.7c.4.3 1 .3 1.4 0l6.9-4.7" fill="none" stroke-width="1.7"/>
-    <path d="M12 18.3c-1.6-1.1-3.1-2.4-3.1-4 0-1 .8-1.8 1.7-1.7.6.1 1.1.4 1.4.9.3-.5.8-.8 1.4-.9.9-.1 1.7.7 1.7 1.7 0 1.6-1.5 2.9-3.1 4z" fill="#F3A7B3" stroke-width="1.4"/>
+  <symbol id="i-visit" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2.8" y="5.4" width="18.4" height="14" rx="3.8" fill="#F5A6BC"/><path d="M4.9 8.4l6.1 4.2c.6.4 1.4.4 2 0l6.1-4.2" fill="none" stroke-width="2.2"/><path d="M12 18.2c-1.35-1-2.55-1.95-2.5-3.3.03-.85.63-1.5 1.4-1.45.4.03.78.28 1.1.7.32-.42.7-.67 1.1-.7.77-.05 1.37.6 1.4 1.45.05 1.35-1.15 2.3-2.5 3.3z" fill="#FFFFFF" stroke-width="1.6"/>
   </symbol>
-  <symbol id="i-kakao" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12 4.1c-5 0-8.6 3-8.6 6.8 0 2.1 1.2 4 3.1 5.2l-.8 3.2c-.1.5.4.8.8.5l3.6-2.2c.6.1 1.3.1 1.9.1 5 0 8.6-3 8.6-6.8S17 4.1 12 4.1z" fill="#FFF394"/>
-    <circle cx="8.4" cy="10.9" r="1.05" fill="#5C5044" stroke="none"/>
-    <circle cx="12" cy="10.9" r="1.05" fill="#5C5044" stroke="none"/>
-    <circle cx="15.6" cy="10.9" r="1.05" fill="#5C5044" stroke="none"/>
+  <symbol id="i-kakao" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3.6c-5.2 0-9 3.2-9 7.1 0 2.3 1.4 4.3 3.6 5.6l-.8 3.5c-.11.5.4.9.9.6l3.9-2.5c.45.07.93.1 1.4.1 5.2 0 9-3.2 9-7.1S17.2 3.6 12 3.6z" fill="#F8C967"/><circle cx="8.1" cy="10.8" r="1.3" fill="#1E1E22" stroke="none"/><circle cx="12" cy="10.8" r="1.3" fill="#1E1E22" stroke="none"/><circle cx="15.9" cy="10.8" r="1.3" fill="#1E1E22" stroke="none"/>
   </symbol>
-  <symbol id="i-memo" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="4.4" y="4.2" width="14.8" height="16.2" rx="3.4" fill="#D8EBC3"/>
-    <rect x="6.4" y="6.1" width="10.8" height="12.4" rx="2.2" fill="#FFFDF9" stroke-width="1.3"/>
-    <path d="M9 9.8h5.6M9 12.7h5.6M9 15.6h3.4" fill="none" stroke-width="1.5"/>
-    <path d="M17.2 13.6c2.2-.5 3.6-1.9 4-4.1-2.3.4-3.7 1.8-4 4.1z" fill="#95DB8C" stroke-width="1.5"/>
+  <symbol id="i-memo" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4.2 5.4a2.4 2.4 0 0 1 2.4-2.4h10.8a2.4 2.4 0 0 1 2.4 2.4v8.4l-5.6 5.8H6.6a2.4 2.4 0 0 1-2.4-2.4z" fill="#7CB3F0"/><path d="M19.8 13.8l-5.6 5.8v-4.4a1.4 1.4 0 0 1 1.4-1.4z" fill="#B7D6F7" stroke-width="2.2"/><path d="M7.7 8.1h8.4M7.7 11.9h5.6" fill="none" stroke-width="2.2"/>
   </symbol>
-  <symbol id="i-pencil" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M4 20l1.1-4.1L15.5 5.5a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.3 19.1 4 20z" fill="#FFC8A8"/>
-    <path d="M14 7l3.2 3.2" fill="none" stroke-width="1.5"/>
-    <path d="M4 20l1.1-4.1 3 3z" fill="#FFF3CC"/>
+  <symbol id="i-pencil" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 20l1.15-4.2L15.4 5.5a2.05 2.05 0 0 1 2.9 0l.45.45a2.05 2.05 0 0 1 0 2.9L8.45 19.1 4 20z" fill="#F8C967"/><path d="M13.9 7.0l3.3 3.3" fill="none" stroke-width="2.2"/><path d="M4 20l1.15-4.2 3.25 3.25z" fill="#FFFFFF" stroke-width="2.2"/>
   </symbol>
-  <symbol id="i-bell" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12 3.5c3.5 0 5.7 2.5 5.7 5.9v3.1l1.7 3c.4.7-.1 1.6-.9 1.6H5.5c-.8 0-1.3-.9-.9-1.6l1.7-3V9.4c0-3.4 2.2-5.9 5.7-5.9z" fill="#FFF394"/>
-    <path d="M9.9 19.3a2.3 2.3 0 0 0 4.2 0" fill="none"/>
-    <circle cx="12" cy="2.6" r="1" fill="#FFF394" stroke-width="1.5"/>
+  <symbol id="i-bell" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3.3c3.6 0 5.9 2.6 5.9 6.1v2.9l1.6 2.8c.46.8-.12 1.8-1.04 1.8H5.54c-.92 0-1.5-1-1.04-1.8l1.6-2.8V9.4c0-3.5 2.3-6.1 5.9-6.1z" fill="#F8C967"/><path d="M9.6 19.5a2.5 2.5 0 0 0 4.8 0" fill="none" stroke-width="2.4"/><circle cx="12" cy="2.7" r="1.5" fill="#EB6361" stroke-width="2"/>
   </symbol>
-  <symbol id="i-sprout" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12 20.4v-7.2" fill="none" stroke-width="2"/>
-    <path d="M12 13c0-4 2.8-6.4 7-6.4 0 4-2.8 6.4-7 6.4z" fill="#95DB8C"/>
-    <path d="M12 14.6c0-3.2-2.2-5.2-5.8-5.2 0 3.2 2.2 5.2 5.8 5.2z" fill="#C4E0C8"/>
+  <symbol id="i-sprout" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 20.7v-7.4" fill="none" stroke-width="2.6"/><path d="M12 12.8c0-4.4 3-7 7.6-7 0 4.4-3 7-7.6 7z" fill="#6EC97F"/><path d="M12 14.6c0-3.5-2.4-5.6-6.3-5.6 0 3.5 2.4 5.6 6.3 5.6z" fill="#A7E3B5"/>
   </symbol>
-  <symbol id="i-folder" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M3.2 8.3a2.7 2.7 0 0 1 2.7-2.7h3.5c.8 0 1.5.4 2 1l.9 1.2h6.1a2.7 2.7 0 0 1 2.7 2.7v6.6a2.7 2.7 0 0 1-2.7 2.7H5.9a2.7 2.7 0 0 1-2.7-2.7z" fill="#CFC0DC"/>
-    <path d="M7.4 13.4l2.2 2.7 2.1-2.3 2.1 2.3 2.3-2.7" fill="none" stroke-width="1.5"/>
+  <symbol id="i-folder" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="8.4" y="3.1" width="9.6" height="5.2" rx="1.5" fill="#FFFFFF"/><path d="M3.2 8.1a2.6 2.6 0 0 1 2.6-2.6h3.6c.76 0 1.46.36 1.9.96l.95 1.24h6.05a2.6 2.6 0 0 1 2.6 2.6v7.2a2.6 2.6 0 0 1-2.6 2.6H5.8a2.6 2.6 0 0 1-2.6-2.6z" fill="#F8C967"/><path d="M12 18.5c-1.6-1.1-2.9-2.25-2.85-3.85.03-1 .78-1.7 1.6-1.65.45.03.9.3 1.25.75.35-.45.8-.72 1.25-.75.82-.05 1.57.65 1.6 1.65.05 1.6-1.25 2.75-2.85 3.85z" fill="#F5A6BC" stroke-width="1.6"/>
   </symbol>
-  <symbol id="i-gear" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12 3.6v2.6M12 17.8v2.6M3.6 12h2.6M17.8 12h2.6M6.1 6.1l1.8 1.8M16.1 16.1l1.8 1.8M17.9 6.1l-1.8 1.8M7.9 16.1l-1.8 1.8" fill="none" stroke-width="2.2"/>
-    <circle cx="12" cy="12" r="5.8" fill="#CFC0DC"/>
-    <circle cx="12" cy="12" r="2.4" fill="#FFFDF9"/>
+  <symbol id="i-gear" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10.16 5.35 L10.51 2.62 L13.49 2.62 L13.84 5.35 L15.40 5.99 L17.58 4.31 L19.69 6.42 L18.01 8.60 L18.65 10.16 L21.38 10.51 L21.38 13.49 L18.65 13.84 L18.01 15.40 L19.69 17.58 L17.58 19.69 L15.40 18.01 L13.84 18.65 L13.49 21.38 L10.51 21.38 L10.16 18.65 L8.60 18.01 L6.42 19.69 L4.31 17.58 L5.99 15.40 L5.35 13.84 L2.62 13.49 L2.62 10.51 L5.35 10.16 L5.99 8.60 L4.31 6.42 L6.42 4.31 L8.60 5.99 Z" fill="#BFA8EC"/><circle cx="12" cy="12" r="2.9" fill="#FFFFFF" stroke-width="2.2"/>
   </symbol>
-  <symbol id="i-alert" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12 4.2c.7 0 1.4.4 1.8 1l6.5 11.5c.8 1.4-.2 3.1-1.8 3.1H5.5c-1.6 0-2.6-1.7-1.8-3.1L10.2 5.2c.4-.6 1.1-1 1.8-1z" fill="#FFF394"/>
-    <path d="M12 9.2v4.6" fill="none" stroke-width="2"/>
-    <circle cx="12" cy="16.8" r="1.05" fill="#5C5044" stroke="none"/>
+  <symbol id="i-alert" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 4.3c.75 0 1.45.4 1.85 1.05l6.4 11.3c.8 1.45-.25 3.25-1.9 3.25H5.65c-1.65 0-2.7-1.8-1.9-3.25l6.4-11.3c.4-.65 1.1-1.05 1.85-1.05z" fill="#F8C967"/><path d="M12 9.4v4.4" fill="none" stroke-width="2.6"/><circle cx="12" cy="16.7" r="1.35" fill="#1E1E22" stroke="none"/>
   </symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="12" cy="13.2" r="7.4" fill="#FFD27A"/>
-    <circle cx="12" cy="13.2" r="5.2" fill="#FFFDF9" stroke-width="1.4"/>
-    <path d="M12 9.8v3.5l2.3 1.4" fill="none" stroke-width="1.8"/>
-    <path d="M5.4 7.2a2.8 2.8 0 0 1 3.6-.6M18.6 7.2a2.8 2.8 0 0 0-3.6-.6" fill="none" stroke-width="2"/>
-    <path d="M8.1 19.5L6.8 21M15.9 19.5l1.3 1.5" fill="none" stroke-width="2"/>
+  <symbol id="i-clock" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8.1 19.8 6.7 21.6M15.9 19.8l1.4 1.8" fill="none" stroke-width="2.6"/><rect x="9.4" y="2.2" width="5.2" height="2.6" rx="1.3" fill="#F8C967"/><circle cx="12" cy="13" r="8.1" fill="#7CB3F0"/><circle cx="12" cy="13" r="5.4" fill="#FFFFFF" stroke-width="2"/><path d="M12 9.8V13l2.4 1.5" fill="none" stroke-width="2.4"/>
   </symbol>
-  <symbol id="i-calc" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="5" y="3.4" width="14" height="17.4" rx="3.2" fill="#CFC0DC"/>
-    <rect x="7.6" y="6" width="8.8" height="3.4" rx="1.2" fill="#FFFDF9" stroke-width="1.3"/>
-    <circle cx="8.6" cy="13.2" r="1.1" fill="#FFFDF9" stroke-width="1.2"/>
-    <circle cx="12" cy="13.2" r="1.1" fill="#FFFDF9" stroke-width="1.2"/>
-    <circle cx="15.4" cy="13.2" r="1.1" fill="#FFFDF9" stroke-width="1.2"/>
-    <circle cx="8.6" cy="17" r="1.1" fill="#FFFDF9" stroke-width="1.2"/>
-    <circle cx="12" cy="17" r="1.1" fill="#FFFDF9" stroke-width="1.2"/>
-    <circle cx="15.4" cy="17" r="1.1" fill="#FFC8A8" stroke-width="1.2"/>
+  <symbol id="i-calc" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4.8" y="2.8" width="14.4" height="18.4" rx="3.6" fill="#BFA8EC"/><rect x="7.6" y="5.4" width="8.8" height="4" rx="1.4" fill="#FFFFFF" stroke-width="2"/><circle cx="8.6" cy="13.6" r="1.45" fill="#FFFFFF" stroke="none"/><circle cx="12" cy="13.6" r="1.45" fill="#FFFFFF" stroke="none"/><circle cx="15.4" cy="13.6" r="1.45" fill="#FFFFFF" stroke="none"/><circle cx="8.6" cy="17.7" r="1.45" fill="#FFFFFF" stroke="none"/><circle cx="12" cy="17.7" r="1.45" fill="#FFFFFF" stroke="none"/><circle cx="15.4" cy="17.7" r="1.45" fill="#F8C967" stroke="none"/>
   </symbol>
-  <symbol id="i-plug" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M9 3.6v4.2M15 3.6v4.2" fill="none" stroke-width="2"/>
-    <path d="M6.4 7.8h11.2v2.6a5.6 5.6 0 0 1-11.2 0z" fill="#B8E0D2"/>
-    <path d="M12 16v2.4a2.4 2.4 0 0 1-2.4 2.4H8" fill="none" stroke-width="1.8"/>
+  <symbol id="i-plug" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 3.2v4.4M15 3.2v4.4" fill="none" stroke-width="2.6"/><path d="M6.2 7.6h11.6v2.7a5.8 5.8 0 0 1-11.6 0z" fill="#6EC97F"/><path d="M12 16.1v1.6a2.6 2.6 0 0 1-2.6 2.6H7.4" fill="none" stroke-width="2.4"/>
   </symbol>
-  <symbol id="i-palette" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12 3.8c-4.8 0-8.6 3.4-8.6 7.8 0 4.3 3.6 7.6 8.2 7.6 1.4 0 2.4-.9 2.4-2.1 0-.6-.2-1-.5-1.5-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2.1-2h1.9c2.2 0 3.9-1.6 3.9-3.7 0-2.8-3.8-4.8-8.9-4.8z" fill="#FFE0CC"/>
-    <circle cx="7.8" cy="10.2" r="1.2" fill="#F2C6D3"/>
-    <circle cx="10.6" cy="7.4" r="1.2" fill="#BFE0EE"/>
-    <circle cx="14.4" cy="7.6" r="1.2" fill="#FFF394"/>
-    <circle cx="7.8" cy="14" r="1.2" fill="#B8E0D2"/>
+  <symbol id="i-palette" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3.4c-5 0-8.9 3.5-8.9 8.1 0 4.5 3.7 7.9 8.5 7.9 1.5 0 2.5-.9 2.5-2.2 0-.6-.2-1-.5-1.5-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2.2-2h2c2.3 0 4-1.6 4-3.8 0-2.9-3.9-5.2-9.3-5.2z" fill="#FFFFFF"/><circle cx="7.7" cy="10" r="1.55" fill="#7CB3F0" stroke="none"/><circle cx="10.7" cy="7.1" r="1.55" fill="#F8C967" stroke="none"/><circle cx="14.6" cy="7.3" r="1.55" fill="#F5A6BC" stroke="none"/><circle cx="7.7" cy="14" r="1.55" fill="#6EC97F" stroke="none"/>
   </symbol>
-  <symbol id="i-book" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="4.4" y="4" width="15.2" height="16.4" rx="3.4" fill="#C9D6F2"/>
-    <path d="M8.4 4.2v16" fill="none" stroke-width="1.6"/>
-    <path d="M11 8.6h5.4M11 12h5.4M11 15.4h3.4" fill="none" stroke-width="1.5"/>
+  <symbol id="i-book" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4.2" y="3.8" width="15.6" height="16.6" rx="3.6" fill="#7CB3F0"/><path d="M8.7 3.9v16.4" fill="none" stroke-width="2.4"/><path d="M11.5 8.6h5.3M11.5 12.2h5.3M11.5 15.8h3.2" fill="none" stroke-width="2.2"/>
   </symbol>
-  <symbol id="i-receipt" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M6.2 3.8h11.6v16.4l-1.9-1.4-2 1.4-1.9-1.4-2 1.4-1.9-1.4-1.9 1.4z" fill="#FFF3CC"/>
-    <path d="M9 8.2h6M9 11.6h6M9 15h3.4" fill="none" stroke-width="1.5"/>
+  <symbol id="i-receipt" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6.2 3.4h11.6v17l-1.95-1.4-1.95 1.4-1.9-1.4-1.95 1.4-1.95-1.4-1.9 1.4z" fill="#FFFFFF"/><path d="M9 8h6M9 11.6h6M9 15.2h3.4" fill="none" stroke-width="2.2"/><circle cx="15.5" cy="15.1" r="1.45" fill="#EB6361" stroke="none"/>
   </symbol>
-  <symbol id="i-inbox" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M3.8 14a2 2 0 0 1 2-2h12.4a2 2 0 0 1 2 2v4a2.4 2.4 0 0 1-2.4 2.4H6.2A2.4 2.4 0 0 1 3.8 18z" fill="#C3DFFF"/>
-    <path d="M3.8 15.2h4.4l1.1 1.8h5.4l1.1-1.8h4.4" fill="none"/>
-    <path d="M12 3.6v7.4M9.2 8.4L12 11.2l2.8-2.8" fill="none" stroke-width="1.7"/>
+  <symbol id="i-inbox" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3.2v7.4M9 7.8l3 3 3-3" fill="none" stroke-width="2.6"/><path d="M3.6 13.6a2.2 2.2 0 0 1 2.2-2.2h12.4a2.2 2.2 0 0 1 2.2 2.2v4.6a2.6 2.6 0 0 1-2.6 2.6H6.2a2.6 2.6 0 0 1-2.6-2.6z" fill="#7CB3F0"/><path d="M3.6 15h4.6l1.1 1.9h5.4l1.1-1.9h4.6" fill="none" stroke-width="2.2"/>
   </symbol>
-  <symbol id="i-balloon" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12 3.6c3.8 0 6.4 2.8 6.4 6.4 0 3.4-2.8 6.2-6.4 6.2s-6.4-2.8-6.4-6.2c0-3.6 2.6-6.4 6.4-6.4z" fill="#F3A7B3"/>
-    <path d="M12 16.4l-1.2 1.8h2.4z" fill="#F3A7B3" stroke-width="1.4"/>
-    <path d="M12 18.4c1.4 1.4-1.4 2.4 0 3.6" fill="none" stroke-width="1.5"/>
+  <symbol id="i-balloon" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3.4c3.9 0 6.6 2.9 6.6 6.6 0 3.5-2.9 6.4-6.6 6.4s-6.6-2.9-6.6-6.4c0-3.7 2.7-6.6 6.6-6.6z" fill="#F5A6BC"/><path d="M12 16.4l-1.4 2.1h2.8z" fill="#F5A6BC" stroke-width="2"/><path d="M12 18.7c1.6 1.4-1.6 2.5 0 3.8" fill="none" stroke-width="2.2"/><path d="M8.4 8.2c.5-1.3 1.5-2 2.8-2.2" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
   </symbol>
-  <symbol id="i-bubble" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="8.4" cy="13.6" r="4.6" fill="#C3DFFF"/>
-    <circle cx="14.8" cy="8.6" r="3.2" fill="#D8EEF8"/>
-    <circle cx="17.8" cy="15.4" r="2.2" fill="#BFE0EE"/>
-    <path d="M6.2 10.9c.4-.7 1-1.1 1.7-1.1" fill="none" stroke-width="1.2"/>
+  <symbol id="i-bubble" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="8.2" cy="13.8" r="5" fill="#7CB3F0"/><circle cx="15" cy="8.4" r="3.4" fill="#B7D6F7"/><circle cx="17.9" cy="15.6" r="2.7" fill="#F8C967"/><path d="M5.5 11.6c.5-.9 1.2-1.3 2.1-1.3" fill="none" stroke="#FFFFFF" stroke-width="1.7"/>
   </symbol>
-  <symbol id="i-star" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12 3.4l2.2 5.4 5.6.5-4.2 3.7 1.2 5.6-4.8-3-4.8 3 1.2-5.6-4.2-3.7 5.6-.5z" fill="#FFF394"/>
+  <symbol id="i-star" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3.1l2.5 5.4 5.9.6-4.4 3.9 1.3 5.8L12 15.7 6.7 18.8l1.3-5.8L3.6 9.1l5.9-.6z" fill="#F8C967"/>
   </symbol>
-  <symbol id="i-clip" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M19.4 11.2l-7.6 7.6a5.2 5.2 0 0 1-7.4-7.4l7.6-7.6a3.5 3.5 0 0 1 5 5l-7.6 7.6a1.8 1.8 0 0 1-2.5-2.5l7-7" fill="none"/>
+  <symbol id="i-clip" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M19.3 11.1l-7.5 7.5a5.1 5.1 0 0 1-7.2-7.2l7.5-7.5a3.5 3.5 0 0 1 4.9 4.9l-7.5 7.5a1.8 1.8 0 0 1-2.5-2.5l6.9-6.9" fill="none" stroke-width="2.6"/>
   </symbol>
-  <symbol id="i-check" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M5 12.6l4.4 4.4L19 6.2" fill="none" stroke-width="2.6"/>
+  <symbol id="i-check" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12.5l4.5 4.5L19.2 6.1" fill="none" stroke-width="2.9"/>
   </symbol>
-  <symbol id="i-x" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M6.4 6.4l11.2 11.2M17.6 6.4L6.4 17.6" fill="none" stroke-width="2.2"/>
+  <symbol id="i-x" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6.3 6.3l11.4 11.4M17.7 6.3L6.3 17.7" fill="none" stroke-width="2.7"/>
   </symbol>
-  <symbol id="i-chev-l" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M14.6 5.6L8 12l6.6 6.4" fill="none" stroke-width="2.2"/>
+  <symbol id="i-chev-l" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14.6 5.6L8 12l6.6 6.4" fill="none" stroke-width="2.9"/>
   </symbol>
-  <symbol id="i-chev-r" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M9.4 5.6L16 12l-6.6 6.4" fill="none" stroke-width="2.2"/>
+  <symbol id="i-chev-r" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9.4 5.6L16 12l-6.6 6.4" fill="none" stroke-width="2.9"/>
   </symbol>
 </svg>
 
@@ -713,7 +713,7 @@ body {
     </div>
     <div class="top-actions">
       <button class="top-btn" id="backupJumpBtn" type="button" aria-label="백업·복원으로 이동"><svg class="di sm" aria-hidden="true"><use href="#i-folder"></use></svg><span>백업</span></button>
-      <button class="top-btn" id="settingsBtn" type="button" aria-label="색·화면 모드 설정 열기"><svg class="di sm" aria-hidden="true"><use href="#i-gear"></use></svg><span>설정</span></button>
+      <button class="top-btn" id="settingsBtn" type="button" aria-label="배경·글씨체·색 설정 열기"><svg class="di sm" aria-hidden="true"><use href="#i-gear"></use></svg><span>설정</span></button>
     </div>
   </div>
 </header>
@@ -977,10 +977,10 @@ body {
       </div>
 
       <div class="card">
-        <h2 class="card-title" style="margin-bottom:4px"><svg class="di" aria-hidden="true"><use href="#i-palette"></use></svg>색 · 화면 모드</h2>
-        <p class="caption" style="margin:0 0 12px">포인트 컬러와 라이트·다크 화면을 언제든 바꿀 수 있어요.</p>
+        <h2 class="card-title" style="margin-bottom:4px"><svg class="di" aria-hidden="true"><use href="#i-palette"></use></svg>배경 · 색 · 글씨체</h2>
+        <p class="caption" style="margin:0 0 12px">물감 배경·깔끔 화이트·다크, 포인트 컬러 6종, 글씨체 3종을 언제든 바꿀 수 있어요.</p>
         <button class="btn full" id="settingsBtn2" type="button"><svg class="di sm" aria-hidden="true"><use href="#i-gear"></use></svg>테마 설정 열기</button>
-        <p class="caption" style="margin:12px 0 0;text-align:center">보험 영업일지 1.2 · 인터넷 권한 없음 · 완전 오프라인</p>
+        <p class="caption" style="margin:12px 0 0;text-align:center">보험 영업일지 1.3 · 인터넷 권한 없음 · 완전 오프라인</p>
       </div>
     </div>
   </section>
@@ -1147,27 +1147,35 @@ body {
   </div>
 </div>
 
-<!-- ================= 설정(색·화면 모드) 시트 ================= -->
+<!-- ================= 설정(배경·색·글씨체) 시트 ================= -->
 <div class="scrim" id="settingsSheet">
   <div class="sheet" role="dialog" aria-modal="true">
     <div class="sheet-head">
-      <h2 class="sheet-title"><svg class="di sm" aria-hidden="true"><use href="#i-palette"></use></svg> 설정 · 색과 화면 모드</h2>
+      <h2 class="sheet-title"><svg class="di sm" aria-hidden="true"><use href="#i-palette"></use></svg> 설정 · 배경과 글씨체</h2>
       <button class="icon-btn" type="button" id="closeSettingsSheet" aria-label="닫기"><svg class="di" aria-hidden="true"><use href="#i-x"></use></svg></button>
     </div>
 
-    <div class="set-label">화면 모드</div>
-    <div class="seg" id="modeSeg" role="tablist">
-      <button class="seg-btn" type="button" data-mode="system">시스템</button>
-      <button class="seg-btn" type="button" data-mode="light">라이트</button>
-      <button class="seg-btn" type="button" data-mode="dark">다크</button>
+    <div class="set-label">배경</div>
+    <div class="seg" id="bgSeg" role="tablist">
+      <button class="seg-btn" type="button" data-bg="paint">물감 배경</button>
+      <button class="seg-btn" type="button" data-bg="white">깔끔 화이트</button>
+      <button class="seg-btn" type="button" data-bg="dark">다크</button>
     </div>
-    <p class="caption" style="margin:0 0 16px">「시스템」은 폰의 다크 모드 설정을 따라가요.</p>
+    <p class="caption" style="margin:0 0 16px">「물감 배경」은 파스텔 물감 사진 위에 반투명 글라스 카드를 올린 기본 화면이에요.</p>
 
-    <div class="set-label">포인트 컬러</div>
+    <div class="set-label">글씨체</div>
+    <div class="seg" id="fontSeg" role="tablist">
+      <button class="seg-btn" type="button" data-font="round">둥근체</button>
+      <button class="seg-btn" type="button" data-font="hand">손글씨</button>
+      <button class="seg-btn" type="button" data-font="system">시스템</button>
+    </div>
+    <div class="font-preview" id="fontPreview">고객님 약속·전화, 잊지 않기!<span class="sub">둥근체 · 나눔스퀘어라운드 (기본)</span></div>
+
+    <div class="set-label" style="margin-top:16px">포인트 컬러</div>
     <div class="swatches" id="accentSwatches"></div>
     <div class="accent-custom">
       <label class="custom-color" for="accentPicker">
-        <input type="color" id="accentPicker" value="#F2C6D3">
+        <input type="color" id="accentPicker" value="#7CB3F0">
         <span>직접 고르기</span>
       </label>
       <span class="caption" id="accentValueLabel"></span>
@@ -1179,7 +1187,7 @@ body {
     <p class="caption" style="margin:8px 0 14px">누르는 즉시 저장되고 전체 화면에 바로 적용돼요. 밝은 색은 어두운 글씨, 어두운 색은 흰 글씨로 자동으로 바꿔요.</p>
 
     <div class="sheet-actions">
-      <button class="btn" type="button" id="resetThemeBtn">기본(밀크 핑크)으로</button>
+      <button class="btn" type="button" id="resetThemeBtn">기본(물감 배경·둥근체)으로</button>
       <button class="btn primary" style="flex:1" type="button" id="closeSettingsBtn">완료</button>
     </div>
   </div>
@@ -1216,7 +1224,7 @@ body {
   var storageMode = 'memory';
   var INDEX_KEY = 'ins_index';
   var DATA_PREFIXES = ['todo_', 'ins_pol_', 'ins_log_', 'cr_c_'];
-  var SETTING_KEYS = ['ins_seeded', 'todo_seeded', 'cr_seeded', 'seed_v11_done', 'ins_collapsed', 'ins_order', 'theme_accent', 'theme_mode', 'theme_ver', INDEX_KEY];
+  var SETTING_KEYS = ['ins_seeded', 'todo_seeded', 'cr_seeded', 'seed_v11_done', 'ins_collapsed', 'ins_order', 'theme_accent', 'theme_mode', 'theme_bg', 'theme_font', 'theme_ver', INDEX_KEY];
 
   function isIndexableKey(k) {
     if (!k) return false;
@@ -1271,7 +1279,7 @@ body {
 
     var cand = {};
     keyList.concat(idxList).forEach(function (kk) { if (typeof kk === 'string' && kk) cand[kk] = 1; });
-    ['theme_accent', 'theme_mode', 'theme_ver', 'ins_seeded', 'todo_seeded', 'cr_seeded', 'seed_v11_done', 'ins_collapsed', 'ins_order', INDEX_KEY]
+    ['theme_accent', 'theme_mode', 'theme_bg', 'theme_font', 'theme_ver', 'ins_seeded', 'todo_seeded', 'cr_seeded', 'seed_v11_done', 'ins_collapsed', 'ins_order', INDEX_KEY]
       .forEach(function (kk) { cand[kk] = 1; });
 
     Object.keys(cand).forEach(function (kk) {
@@ -1430,19 +1438,30 @@ body {
   }
 
   /* ============================================================
-     테마: 포인트 컬러(theme_accent) · 화면 모드(theme_mode)
+     테마: 배경(theme_bg) · 글씨체(theme_font) · 포인트 컬러(theme_accent)
      ============================================================ */
-  var DEFAULT_ACCENT = '#F2C6D3';
+  var DEFAULT_ACCENT = '#7CB3F0';
   var ACCENT_PRESETS = [
-    { name: '밀크 핑크', value: '#F2C6D3' },
-    { name: '밀크 민트', value: '#B8E0D2' },
-    { name: '베이비 블루', value: '#BFE0EE' },
-    { name: '라일락', value: '#CFC0DC' },
-    { name: '버터 레몬', value: '#FFF394' },
-    { name: '밀크 피치', value: '#FFC8A8' }
+    { name: '베이비블루', value: '#7CB3F0' },
+    { name: '블러시핑크', value: '#F2A7BE' },
+    { name: '라일락', value: '#B79CE3' },
+    { name: '프레시민트', value: '#73C99E' },
+    { name: '코랄', value: '#EE857D' },
+    { name: '버터', value: '#F2C96B' }
+  ];
+  var BG_MODES = [
+    { key: 'paint', name: '물감 배경' },
+    { key: 'white', name: '깔끔 화이트' },
+    { key: 'dark', name: '다크' }
+  ];
+  var FONT_MODES = [
+    { key: 'round', name: '둥근체', desc: '둥근체 · 나눔스퀘어라운드 (기본)' },
+    { key: 'hand', name: '손글씨', desc: '손글씨 · Poor Story' },
+    { key: 'system', name: '시스템', desc: '시스템 기본 글꼴' }
   ];
   var themeAccent = '';
-  var themeMode = 'system';
+  var themeBg = 'paint';
+  var themeFont = 'round';
 
   function normalizeHex(c) {
     if (c === null || c === undefined) return '';
@@ -1472,7 +1491,7 @@ body {
 
   function mixHex(fg, bg, alpha) {
     var a = parseHex(fg), b = parseHex(bg);
-    if (!a || !b) return normalizeHex(fg) || '#F2C6D3';
+    if (!a || !b) return normalizeHex(fg) || '#7CB3F0';
     return '#' + toHex2(a.r * alpha + b.r * (1 - alpha))
                + toHex2(a.g * alpha + b.g * (1 - alpha))
                + toHex2(a.b * alpha + b.b * (1 - alpha));
@@ -1495,22 +1514,22 @@ body {
     return (hi + 0.05) / (lo + 0.05);
   }
 
-  /** 고른 색 위에 흰 글씨가 나은지, 어두운 글씨가 나은지 대비를 계산해 고른다. */
+  /** 고른 색 위에 흰 글씨가 나은지, 짙은 슬레이트 글씨가 나은지 대비를 계산해 고른다. */
   function contrastOn(hex) {
     var c = parseHex(hex);
     if (!c) return '#FFFFFF';
     var L = relLum(c);
     var withWhite = 1.05 / (L + 0.05);
-    var darkL = relLum({ r: 78, g: 58, b: 46 });
+    var darkL = relLum({ r: 31, g: 41, b: 55 });
     var withDark = (L + 0.05) / (darkL + 0.05);
-    return withWhite >= withDark ? '#FFFFFF' : '#4E3A2E';
+    return withWhite >= withDark ? '#FFFFFF' : '#1F2937';
   }
 
   /** 배경 위에서 최소 대비(minRatio) 이상 나오도록 색을 배경 반대쪽으로 섞어 준다. */
   function ensureInk(accent, bg, minRatio) {
     if (contrastRatio(accent, bg) >= minRatio) return accent;
     var bgL = relLum(parseHex(bg) || { r: 255, g: 255, b: 255 });
-    var target = bgL > 0.5 ? '#4A3529' : '#FFFFFF';
+    var target = bgL > 0.5 ? '#16365E' : '#FFFFFF';
     for (var i = 1; i <= 20; i++) {
       var t = i / 20;
       var c = mixHex(target, accent, t);
@@ -1519,45 +1538,53 @@ body {
     return target;
   }
 
-  /** v1.1까지 theme_accent에 박혀 있던 칙칙한 코랄을 한 번 비워 새 기본 테마(밀크 핑크)를 적용한다. */
+  /** v1.2까지 남아 있던 따뜻한 크림·밀크 핑크 설정을 한 번 비워,
+   *  새 물감 배경 + 맑은 베이비블루 글라스 테마(v1.3)를 바로 적용한다. */
   function migrateTheme() {
-    if (storeGet('theme_ver') === 'v12') return;
+    if (storeGet('theme_ver') === 'v13') return;
     storeDel('theme_accent');
-    storeSet('theme_ver', 'v12');
+    storeDel('theme_mode');
+    storeDel('theme_bg');
+    storeDel('theme_font');
+    storeSet('theme_ver', 'v13');
   }
 
   function loadTheme() {
-    var mode = storeGet('theme_mode') || 'system';
-    if (mode !== 'light' && mode !== 'dark') mode = 'system';
-    themeMode = mode;
+    var bg = storeGet('theme_bg') || 'paint';
+    if (bg !== 'paint' && bg !== 'white' && bg !== 'dark') bg = 'paint';
+    themeBg = bg;
+    var f = storeGet('theme_font') || 'round';
+    if (f !== 'round' && f !== 'hand' && f !== 'system') f = 'round';
+    themeFont = f;
     themeAccent = normalizeHex(storeGet('theme_accent') || '');
   }
 
-  function effectiveDark() {
-    if (themeMode === 'dark') return true;
-    if (themeMode === 'light') return false;
-    try {
-      if (window.matchMedia) return window.matchMedia('(prefers-color-scheme: dark)').matches;
-    } catch (e) {}
-    return false;
+  function isDarkBg() { return themeBg === 'dark'; }
+
+  function fontModeMeta(key) {
+    for (var i = 0; i < FONT_MODES.length; i++) if (FONT_MODES[i].key === key) return FONT_MODES[i];
+    return FONT_MODES[0];
   }
 
   function applyTheme() {
     var de = document.documentElement;
-    var dark = effectiveDark();
-    if (themeMode === 'light' || themeMode === 'dark') de.setAttribute('data-theme', themeMode);
-    else de.removeAttribute('data-theme');
+    var dark = themeBg === 'dark';
+    de.setAttribute('data-bg', themeBg);
+    de.setAttribute('data-font', themeFont);
     try { de.style.colorScheme = dark ? 'dark' : 'light'; } catch (e0) {}
 
     var accent = themeAccent || DEFAULT_ACCENT;
-    var cardBg = dark ? '#302722' : '#fffdf9';
-    var soft = mixHex(accent, cardBg, dark ? 0.22 : 0.16);
-    var ink = ensureInk(accent, soft, 4.6);
+    var baseCard = dark ? '#222C42' : (themeBg === 'white' ? '#FFFFFF' : '#F1F4FA');
+    var alpha = dark ? 0.26 : (themeBg === 'white' ? 0.18 : 0.34);
+    var softHex = mixHex(accent, baseCard, alpha);
+    var ink = ensureInk(accent, softHex, 4.8);
     var onAccent = contrastOn(accent);
+    var ac = parseHex(accent) || { r: 124, g: 179, b: 240 };
 
     de.style.setProperty('--accent', accent);
     de.style.setProperty('--on-accent', onAccent);
-    de.style.setProperty('--accent-soft', soft);
+    de.style.setProperty('--accent-soft', 'rgba(' + ac.r + ',' + ac.g + ',' + ac.b + ',' + alpha + ')');
+    de.style.setProperty('--accent-soft-solid', softHex);
     de.style.setProperty('--accent-ink', ink);
     de.style.setProperty('--key', accent);
     de.style.setProperty('--on-key', onAccent);
@@ -1567,9 +1594,16 @@ body {
     }
   }
 
-  function setThemeMode(mode) {
-    themeMode = (mode === 'light' || mode === 'dark') ? mode : 'system';
-    storeSet('theme_mode', themeMode);
+  function setThemeBg(bg) {
+    themeBg = (bg === 'white' || bg === 'dark') ? bg : 'paint';
+    storeSet('theme_bg', themeBg);
+    applyTheme();
+    renderSettingsSheet();
+  }
+
+  function setThemeFont(font) {
+    themeFont = (font === 'hand' || font === 'system') ? font : 'round';
+    storeSet('theme_font', themeFont);
     applyTheme();
     renderSettingsSheet();
   }
@@ -1606,17 +1640,27 @@ body {
         showToast(val ? '포인트 컬러를 바꿨어요' : '기본 색으로 되돌렸어요');
       });
     });
-    var seg = document.getElementById('modeSeg');
-    if (seg) {
-      seg.querySelectorAll('[data-mode]').forEach(function (b) {
-        b.classList.toggle('active', b.getAttribute('data-mode') === themeMode);
+    var bgSeg = document.getElementById('bgSeg');
+    if (bgSeg) {
+      bgSeg.querySelectorAll('[data-bg]').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-bg') === themeBg);
       });
+    }
+    var fontSeg = document.getElementById('fontSeg');
+    if (fontSeg) {
+      fontSeg.querySelectorAll('[data-font]').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-font') === themeFont);
+      });
+    }
+    var fp = document.getElementById('fontPreview');
+    if (fp) {
+      fp.innerHTML = '고객님 약속·전화, 잊지 않기!<span class="sub">' + esc(fontModeMeta(themeFont).desc) + '</span>';
     }
     var picker = document.getElementById('accentPicker');
     if (picker) picker.value = current;
     var lbl = document.getElementById('accentValueLabel');
     if (lbl) {
-      lbl.textContent = themeAccent ? ('고른 색 ' + themeAccent.toUpperCase()) : '기본 (밀크 핑크)';
+      lbl.textContent = themeAccent ? ('고른 색 ' + themeAccent.toUpperCase()) : '기본 (베이비 블루)';
     }
   }
 
@@ -1640,7 +1684,7 @@ body {
     memo:  { icon: 'i-memo', label: '메모', cls: 'memo' }
   };
 
-  /** 손그림 두들 아이콘 SVG (페이지 안의 스프라이트 심볼을 참조) */
+  /** 스티커 두들 아이콘 SVG (페이지 안의 스프라이트 심볼을 참조) */
   function iconSvg(id, cls) {
     return '<svg class="di' + (cls ? ' ' + cls : '') + '" aria-hidden="true"><use href="#' + id + '"></use></svg>';
   }
@@ -3157,21 +3201,31 @@ body {
     document.getElementById('settingsSheet').classList.remove('open');
   });
   document.getElementById('resetThemeBtn').addEventListener('click', function () {
-    themeMode = 'system';
+    themeBg = 'paint';
+    themeFont = 'round';
     themeAccent = '';
-    storeSet('theme_mode', 'system');
+    storeSet('theme_bg', 'paint');
+    storeSet('theme_font', 'round');
     storeDel('theme_accent');
+    storeDel('theme_mode');
+    storeSet('theme_ver', 'v13');
     applyTheme();
     renderSettingsSheet();
-    storeSet('theme_ver', 'v12');
-    showToast('기본 설정(밀크 핑크)으로 되돌렸어요');
+    showToast('기본 설정(물감 배경·둥근체)으로 되돌렸어요');
   });
-  document.querySelectorAll('#modeSeg [data-mode]').forEach(function (b) {
+  document.querySelectorAll('#bgSeg [data-bg]').forEach(function (b) {
     b.addEventListener('click', function () {
-      var mode = b.getAttribute('data-mode');
-      setThemeMode(mode);
-      var nm = mode === 'light' ? '라이트' : (mode === 'dark' ? '다크' : '시스템');
-      showToast(nm + ' 화면 모드로 바꿨어요');
+      var bg = b.getAttribute('data-bg');
+      setThemeBg(bg);
+      var nm = bg === 'white' ? '깔끔 화이트' : (bg === 'dark' ? '다크' : '물감 배경');
+      showToast(nm + '으로 바꿨어요');
+    });
+  });
+  document.querySelectorAll('#fontSeg [data-font]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var font = b.getAttribute('data-font');
+      setThemeFont(font);
+      showToast(fontModeMeta(themeFont).name + ' 글씨체로 바꿨어요');
     });
   });
   (function () {
@@ -3449,14 +3503,7 @@ body {
     });
   });
 
-  // 시스템 다크 모드 변경 시 화면 모드가 '시스템'이면 바로 반영
-  try {
-    if (window.matchMedia) {
-      var mq = window.matchMedia('(prefers-color-scheme: dark)');
-      if (mq.addEventListener) mq.addEventListener('change', function () { if (themeMode === 'system') applyTheme(); });
-      else if (mq.addListener) mq.addListener(function () { if (themeMode === 'system') applyTheme(); });
-    }
-  } catch (e) {}
+  // v1.3부터 배경은 설정의 「물감 배경 / 깔끔 화이트 / 다크」로만 바뀐다 (폰 다크 모드 설정은 따라가지 않음)
 
   /* ============================================================
      시작

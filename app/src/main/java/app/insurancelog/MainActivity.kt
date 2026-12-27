@@ -6,6 +6,7 @@ import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.res.Configuration
 import android.graphics.Color
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.view.View
@@ -16,6 +17,7 @@ import android.webkit.ConsoleMessage
 import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -23,10 +25,14 @@ import android.widget.FrameLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
+import java.io.ByteArrayInputStream
 
 /**
  * 보험 영업일지 — 단일 WebView 앱.
  * - assets/index.html 하나에 모든 UI/로직이 인라인으로 들어 있고 외부 요청이 없다.
+ * - v1.3부터는 file:// 대신 앱 안의 가상 주소(https://appassets.androidplatform.net/assets/...)로
+ *   asset을 직접 돌려준다(shouldInterceptRequest). 번들 글꼴(woff2)·배경 사진이 같은 출처로
+ *   로드돼 file:// CORS 제한에 걸리지 않는다. 실제 네트워크 연결은 일어나지 않는다.
  * - 데이터는 AndroidStore(SharedPreferences "ins_log_store")에 저장한다.
  * - INTERNET 권한이 없어 완전 오프라인으로 동작한다.
  */
@@ -69,7 +75,8 @@ class MainActivity : Activity() {
         val s = wv.settings
         s.javaScriptEnabled = true
         s.domStorageEnabled = true
-        s.allowFileAccess = true
+        // asset은 가상 https 주소로 직접 돌려주므로 file:// 접근은 모두 끈다.
+        s.allowFileAccess = false
         s.allowContentAccess = false
         s.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
         s.javaScriptCanOpenWindowsAutomatically = false
@@ -87,8 +94,13 @@ class MainActivity : Activity() {
         wv.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
                 val url = request?.url?.toString() ?: return true
-                // 완전 오프라인 앱: 내부 asset 페이지만 허용하고 다른 이동은 막는다.
+                // 완전 오프라인 앱: 앱 안의 가상 asset 주소만 허용하고 다른 이동은 막는다.
                 return !url.startsWith(ASSET_PREFIX)
+            }
+
+            override fun shouldInterceptRequest(view: WebView?, request: WebResourceRequest?): WebResourceResponse? {
+                val url = request?.url?.toString() ?: return null
+                return serveAsset(url)
             }
 
             override fun onRenderProcessGone(view: WebView?, detail: RenderProcessGoneDetail?): Boolean {
@@ -110,6 +122,48 @@ class MainActivity : Activity() {
 
         root.addView(wv)
         return root
+    }
+
+    /**
+     * https://appassets.androidplatform.net/assets/<상대경로> 요청을 앱 안의 assets 파일로 돌려준다.
+     * (androidx WebViewAssetLoader와 같은 방식 — 의존성 없이 직접 구현)
+     * 같은 출처(same-origin)가 되므로 @font-face(woff2)·배경 사진이 그대로 로드된다.
+     */
+    private fun serveAsset(url: String): WebResourceResponse? {
+        return runCatching {
+            val uri = Uri.parse(url)
+            if (uri.host != ASSET_HOST) return null
+            val path = uri.path ?: ""
+            if (!path.startsWith(ASSET_PATH_PREFIX)) {
+                return WebResourceResponse(
+                    "text/plain", "utf-8", 404, "Not Found",
+                    emptyMap<String, String>(), ByteArrayInputStream(ByteArray(0))
+                )
+            }
+            var rel = path.substring(ASSET_PATH_PREFIX.length)
+            if (rel.isEmpty()) rel = "index.html"
+            if (rel.contains("..")) return null
+            val mime = when {
+                rel.endsWith(".html") -> "text/html"
+                rel.endsWith(".jpg") || rel.endsWith(".jpeg") -> "image/jpeg"
+                rel.endsWith(".png") -> "image/png"
+                rel.endsWith(".woff2") -> "font/woff2"
+                rel.endsWith(".woff") -> "font/woff"
+                rel.endsWith(".ttf") -> "font/ttf"
+                rel.endsWith(".css") -> "text/css"
+                rel.endsWith(".svg") -> "image/svg+xml"
+                rel.endsWith(".json") -> "application/json"
+                rel.endsWith(".txt") -> "text/plain"
+                else -> "application/octet-stream"
+            }
+            val encoding = when {
+                rel.endsWith(".html") || rel.endsWith(".css") || rel.endsWith(".svg") || rel.endsWith(".json") -> "utf-8"
+                else -> null
+            }
+            val headers = HashMap<String, String>()
+            headers["Cache-Control"] = "no-cache"
+            WebResourceResponse(mime, encoding, 200, "OK", headers, assets.open(rel))
+        }.getOrNull()
     }
 
     /**
@@ -217,13 +271,15 @@ class MainActivity : Activity() {
     private fun dp(v: Int): Int = (v * resources.displayMetrics.density).toInt()
 
     companion object {
-        private const val ASSET_URL = "file:///android_asset/index.html"
-        private const val ASSET_PREFIX = "file:///android_asset/"
+        private const val ASSET_HOST = "appassets.androidplatform.net"
+        private const val ASSET_PATH_PREFIX = "/assets/"
+        private const val ASSET_URL = "https://appassets.androidplatform.net/assets/index.html"
+        private const val ASSET_PREFIX = "https://appassets.androidplatform.net/assets/"
         private const val BACK_JS =
             "(function(){try{return !!(window.__handleBack&&window.__handleBack());}catch(e){return false;}})()"
-        private val BG_LIGHT = Color.parseColor("#FFF8E7")
-        private val BG_DARK = Color.parseColor("#241D1B")
-        private val TEXT_LIGHT_MODE = Color.parseColor("#53473C")
-        private val TEXT_DARK_MODE = Color.parseColor("#FBF2E6")
+        private val BG_LIGHT = Color.parseColor("#DCE9F9")
+        private val BG_DARK = Color.parseColor("#151C2C")
+        private val TEXT_LIGHT_MODE = Color.parseColor("#273047")
+        private val TEXT_DARK_MODE = Color.parseColor("#EEF3FC")
     }
 }
