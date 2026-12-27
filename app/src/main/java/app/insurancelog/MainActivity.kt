@@ -221,9 +221,9 @@ class MainActivity : Activity() {
         private const val ASSET_PREFIX = "file:///android_asset/"
         private const val BACK_JS =
             "(function(){try{return !!(window.__handleBack&&window.__handleBack());}catch(e){return false;}})()"
-        private val BG_LIGHT = Color.parseColor("#FFF6EF")
-        private val BG_DARK = Color.parseColor("#1D1719")
-        private val TEXT_LIGHT_MODE = Color.parseColor("#3B2A24")
-        private val TEXT_DARK_MODE = Color.parseColor("#FAF1EB")
+        private val BG_LIGHT = Color.parseColor("#FFF8E7")
+        private val BG_DARK = Color.parseColor("#241D1B")
+        private val TEXT_LIGHT_MODE = Color.parseColor("#53473C")
+        private val TEXT_DARK_MODE = Color.parseColor("#FBF2E6")
     }
 }

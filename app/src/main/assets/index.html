@@ -7,101 +7,117 @@
 <title>보험 영업일지</title>
 <style>
 :root {
-  /* ---- 아기자기 따뜻한 파스텔 기본 팔레트 ---- */
-  --ground: #FFF6EF;
-  --card: #FFFDFB;
-  --fill: #FFF1E6;
-  --fill-press: #FFE3D2;
-  --line: #F5E1D3;
-  --text: #3B2A24;
-  --quiet: #8C7468;
-  --faint: #B9A498;
+  /* ---- 밀크 파스텔 기본 팔레트 (재그 · camrawing 색표) ---- */
+  --ground: #FFF8E7;
+  --card: #FFFDF9;
+  --fill: #FFF3DA;
+  --fill-press: #FFE7C2;
+  --line: #EFE4D1;
+  --text: #53473C;
+  --quiet: #8D7E70;
+  --faint: #B9AB9B;
+  --doodle: #5C5044;
+  --doodle-soft: #CDBFAE;
 
-  /* 포인트 컬러(테마) — JS가 즉시 덮어씀. 기본은 코랄 */
-  --accent: #cf3d5c;
-  --on-accent: #FFFFFF;
-  --accent-soft: #f8e2e5;
-  --accent-ink: #a82e48;
-  --key: #cf3d5c;
-  --on-key: #FFFFFF;
+  /* 포인트 컬러(테마) — JS가 즉시 덮어씀. 기본은 밀크 핑크 */
+  --accent: #F2C6D3;
+  --on-accent: #4E3A2E;
+  --accent-soft: #FDF4F3;
+  --accent-ink: #7E4C5E;
+  --key: #F2C6D3;
+  --on-key: #4E3A2E;
 
-  --ok: #1B7F55;
-  --ok-bg: #E2F5EB;
-  --warn: #9A6200;
-  --warn-bg: #FFF0D2;
-  --bad: #BF2E2E;
-  --bad-bg: #FFE4E4;
-  --info: #2463A6;
-  --info-bg: #E3EFFB;
+  --ok: #3F8752;
+  --ok-bg: #E6F5DF;
+  --warn: #8A6812;
+  --warn-bg: #FFF7D1;
+  --bad: #B95757;
+  --bad-bg: #FFE8E5;
+  --info: #3B6F9E;
+  --info-bg: #E6F3FB;
 
-  /* 유형 색 (전화·약속·카톡·메모) */
-  --c-call: #e8743b;   --c-call-bg: #FFE9DC;   --c-call-ink: #A94412;
-  --c-visit: #cf3d5c;  --c-visit-bg: #FFE2E8;  --c-visit-ink: #A82E48;
-  --c-kakao: #c99700;  --c-kakao-bg: #FFF2C4;  --c-kakao-ink: #7A5A00;
-  --c-memo: #7b8aa8;   --c-memo-bg: #E9EEF7;   --c-memo-ink: #44557A;
+  /* 유형 색 (전화·약속·카톡·메모) — camrawing 맑은 밀크 파스텔 */
+  --c-call: #F0A277;   --c-call-bg: #FFEBDD;   --c-call-ink: #8A4E2E;
+  --c-visit: #E88383;  --c-visit-bg: #FFE4E4;  --c-visit-ink: #963B3B;
+  --c-kakao: #E4BE45;  --c-kakao-bg: #FFF7C9;  --c-kakao-ink: #78630F;
+  --c-memo: #8AB4D6;   --c-memo-bg: #E9F4FC;   --c-memo-ink: #3C6484;
 
   /* 보험 담보 색 */
-  --c-silson: #cf3d5c;
-  --c-cancer: #7C5CE0;
-  --c-diag: #0D9488;
-  --c-surg: #D97706;
-  --c-hosp: #4F6BE0;
+  --c-silson: #E88383;
+  --c-cancer: #B99BB9;
+  --c-diag: #79C2B2;
+  --c-surg: #F0B37E;
+  --c-hosp: #8AB4D6;
 
   --radius-card: 24px;
   --radius-in: 16px;
-  --shadow-card: 0 6px 18px rgb(190 120 90 / .10);
-  --shadow-float: 0 12px 34px rgb(90 45 35 / .26);
+  --shadow-card: 0 4px 14px rgb(196 165 120 / .14);
+  --shadow-float: 0 12px 30px rgb(120 95 70 / .22);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --ground: #1D1719;
-    --card: #2A2326;
-    --fill: #3A3035;
-    --fill-press: #4A3E44;
-    --line: #463A40;
-    --text: #FAF1EB;
-    --quiet: #CDBAB0;
-    --faint: #94837C;
-    --ok: #63D8A2;
-    --ok-bg: rgb(99 216 162 / .16);
-    --warn: #F4C25B;
-    --warn-bg: rgb(244 194 91 / .16);
-    --bad: #FF8E8E;
-    --bad-bg: rgb(255 142 142 / .16);
-    --info: #86BAF5;
-    --info-bg: rgb(134 186 245 / .16);
-    --c-call: #ff9a68;  --c-call-bg: rgb(255 154 104 / .18);  --c-call-ink: #ffc4a2;
-    --c-visit: #ff8aa4; --c-visit-bg: rgb(255 138 164 / .18); --c-visit-ink: #ffb8c8;
-    --c-kakao: #f2c94c; --c-kakao-bg: rgb(242 201 76 / .18);  --c-kakao-ink: #ffe08a;
-    --c-memo: #a9b8d6;  --c-memo-bg: rgb(169 184 214 / .16);  --c-memo-ink: #d3ddf0;
-    --shadow-card: 0 6px 18px rgb(0 0 0 / .28);
-    --shadow-float: 0 14px 36px rgb(0 0 0 / .55);
+    --ground: #241D1B;
+    --card: #302722;
+    --fill: #3C312B;
+    --fill-press: #4A3C34;
+    --line: #4E4037;
+    --text: #FBF2E6;
+    --quiet: #D0BFB0;
+    --faint: #9B8A7C;
+    --doodle-soft: #6E5E51;
+    --ok: #9BE0A8;
+    --ok-bg: rgb(149 219 140 / .16);
+    --warn: #FFE38A;
+    --warn-bg: rgb(255 243 148 / .14);
+    --bad: #FFA9A9;
+    --bad-bg: rgb(237 133 133 / .18);
+    --info: #A8D4F5;
+    --info-bg: rgb(191 224 238 / .16);
+    --c-call: #FFC8A8;  --c-call-bg: rgb(255 200 168 / .16);  --c-call-ink: #FFD6BC;
+    --c-visit: #FFA8A8; --c-visit-bg: rgb(237 133 133 / .18); --c-visit-ink: #FFC2C2;
+    --c-kakao: #FFE38A; --c-kakao-bg: rgb(255 243 148 / .14); --c-kakao-ink: #FFE9A3;
+    --c-memo: #A8CFEA;  --c-memo-bg: rgb(138 180 214 / .16);  --c-memo-ink: #C9E2F4;
+    --c-silson: #FFA8A8;
+    --c-cancer: #D6BCE0;
+    --c-diag: #93D8C9;
+    --c-surg: #FFC796;
+    --c-hosp: #A8CFEA;
+    --shadow-card: 0 4px 14px rgb(0 0 0 / .24);
+    --shadow-float: 0 14px 32px rgb(0 0 0 / .50);
   }
+  :root:not([data-theme="light"]) .di { filter: drop-shadow(0 0 1.4px rgb(255 248 231 / .24)); }
 }
 :root[data-theme="dark"] {
-  --ground: #1D1719;
-  --card: #2A2326;
-  --fill: #3A3035;
-  --fill-press: #4A3E44;
-  --line: #463A40;
-  --text: #FAF1EB;
-  --quiet: #CDBAB0;
-  --faint: #94837C;
-  --ok: #63D8A2;
-  --ok-bg: rgb(99 216 162 / .16);
-  --warn: #F4C25B;
-  --warn-bg: rgb(244 194 91 / .16);
-  --bad: #FF8E8E;
-  --bad-bg: rgb(255 142 142 / .16);
-  --info: #86BAF5;
-  --info-bg: rgb(134 186 245 / .16);
-  --c-call: #ff9a68;  --c-call-bg: rgb(255 154 104 / .18);  --c-call-ink: #ffc4a2;
-  --c-visit: #ff8aa4; --c-visit-bg: rgb(255 138 164 / .18); --c-visit-ink: #ffb8c8;
-  --c-kakao: #f2c94c; --c-kakao-bg: rgb(242 201 76 / .18);  --c-kakao-ink: #ffe08a;
-  --c-memo: #a9b8d6;  --c-memo-bg: rgb(169 184 214 / .16);  --c-memo-ink: #d3ddf0;
-  --shadow-card: 0 6px 18px rgb(0 0 0 / .28);
-  --shadow-float: 0 14px 36px rgb(0 0 0 / .55);
+  --ground: #241D1B;
+  --card: #302722;
+  --fill: #3C312B;
+  --fill-press: #4A3C34;
+  --line: #4E4037;
+  --text: #FBF2E6;
+  --quiet: #D0BFB0;
+  --faint: #9B8A7C;
+  --doodle-soft: #6E5E51;
+  --ok: #9BE0A8;
+  --ok-bg: rgb(149 219 140 / .16);
+  --warn: #FFE38A;
+  --warn-bg: rgb(255 243 148 / .14);
+  --bad: #FFA9A9;
+  --bad-bg: rgb(237 133 133 / .18);
+  --info: #A8D4F5;
+  --info-bg: rgb(191 224 238 / .16);
+  --c-call: #FFC8A8;  --c-call-bg: rgb(255 200 168 / .16);  --c-call-ink: #FFD6BC;
+  --c-visit: #FFA8A8; --c-visit-bg: rgb(237 133 133 / .18); --c-visit-ink: #FFC2C2;
+  --c-kakao: #FFE38A; --c-kakao-bg: rgb(255 243 148 / .14); --c-kakao-ink: #FFE9A3;
+  --c-memo: #A8CFEA;  --c-memo-bg: rgb(138 180 214 / .16);  --c-memo-ink: #C9E2F4;
+  --c-silson: #FFA8A8;
+  --c-cancer: #D6BCE0;
+  --c-diag: #93D8C9;
+  --c-surg: #FFC796;
+  --c-hosp: #A8CFEA;
+  --shadow-card: 0 4px 14px rgb(0 0 0 / .24);
+  --shadow-float: 0 14px 32px rgb(0 0 0 / .50);
 }
+:root[data-theme="dark"] .di { filter: drop-shadow(0 0 1.4px rgb(255 248 231 / .24)); }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html { -webkit-text-size-adjust: 100%; }
 html, body { margin: 0; padding: 0; background: var(--ground); color: var(--text); }
@@ -112,22 +128,24 @@ body {
   overflow-wrap: break-word;
   line-height: 1.45;
 }
-.ic { width: 20px; height: 20px; flex: 0 0 auto; stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.ic.sm { width: 16px; height: 16px; }
+.di { width: 20px; height: 20px; flex: 0 0 auto; display: inline-block; vertical-align: -0.18em; filter: drop-shadow(0 1px 1.2px rgb(120 95 70 / .16)); }
+.di.sm { width: 16px; height: 16px; }
+.di.lg { width: 26px; height: 26px; }
 .hidden { display: none !important; }
 
 /* ---------- 상단 바 ---------- */
 .topbar { position: sticky; top: 0; z-index: 80; background: var(--ground); padding: 10px 0 6px; }
 .topbar-in { max-width: 720px; margin: 0 auto; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .brand { min-width: 0; }
-.brand h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+.brand h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; display: flex; align-items: center; gap: 6px; }
+.brand h1 .di { width: 26px; height: 26px; }
 .brand .date { font-size: 12px; color: var(--quiet); }
 .top-actions { display: flex; gap: 6px; flex: 0 0 auto; }
 .top-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 4px;
   min-height: 40px; padding: 0 11px; border: 1.5px solid var(--line); border-radius: 14px;
   background: var(--card); color: var(--text); font-family: inherit; font-size: 13px; font-weight: 700;
-  cursor: pointer; transition: transform 120ms ease-out; box-shadow: 0 2px 6px rgb(190 120 90 / .08);
+  cursor: pointer; transition: transform 120ms ease-out; box-shadow: 0 2px 6px rgb(196 165 120 / .12);
 }
 .top-btn:active { transform: scale(.96); }
 
@@ -138,10 +156,11 @@ body {
   padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow-card);
 }
 .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.card-title { font-size: 16px; font-weight: 800; margin: 0; letter-spacing: -0.01em; }
+.card-title { font-size: 16px; font-weight: 800; margin: 0; letter-spacing: -0.01em; display: flex; align-items: center; gap: 6px; }
 .caption { font-size: 12.5px; color: var(--quiet); }
 .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 18px 4px 8px; }
-.sec-title { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+.sec-title { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; display: flex; align-items: center; gap: 6px; }
+.sec-title .di { width: 20px; height: 20px; }
 
 /* ---------- 오늘 요약 카드 ---------- */
 .today-card {
@@ -154,14 +173,16 @@ body {
   border-radius: 26px; padding: 18px 16px 16px; margin-bottom: 14px; box-shadow: var(--shadow-card);
 }
 .today-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.today-kicker { font-size: 13px; font-weight: 800; color: var(--accent-ink); letter-spacing: -0.01em; }
+.today-kicker { font-size: 13px; font-weight: 800; color: var(--accent-ink); letter-spacing: -0.01em; display: flex; align-items: center; gap: 5px; }
 .today-big { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; margin-top: 2px; }
-.today-emoji { font-size: 34px; line-height: 1; flex: 0 0 auto; }
+.today-doodle { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; }
+.today-doodle .di { width: 62px; height: 62px; }
 .today-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
 .tstat { background: rgb(255 255 255 / .72); border: 1px solid var(--line); border-radius: 18px; padding: 10px 8px 9px; text-align: center; }
 :root[data-theme="dark"] .tstat { background: rgb(255 255 255 / .07); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tstat { background: rgb(255 255 255 / .07); } }
-.tstat-ico { font-size: 17px; line-height: 1; }
+.tstat-ico { display: flex; justify-content: center; line-height: 1; }
+.tstat-ico .di { width: 26px; height: 26px; }
 .tstat-k { font-size: 11.5px; color: var(--quiet); font-weight: 700; margin-top: 3px; }
 .tstat-v { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; margin-top: 1px; color: var(--accent-ink); }
 
@@ -169,12 +190,13 @@ body {
 .quick-card { padding: 16px; }
 .type-chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 12px 0 10px; }
 .tchip {
-  min-height: 42px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--fill); color: var(--quiet);
+  min-height: 44px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--fill); color: var(--quiet);
   font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; padding: 0 4px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
   transition: transform 120ms ease-out, background 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out;
 }
 .tchip:active { transform: scale(.96); }
-.tchip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); font-weight: 800; }
+.tchip.active { background: var(--accent); border-color: var(--doodle); color: var(--on-accent); font-weight: 800; }
 .q-input {
   appearance: none; -webkit-appearance: none; width: 100%; min-height: 46px; padding: 10px 14px;
   border: 1.5px solid var(--line); border-radius: var(--radius-in); background: var(--fill); color: var(--text);
@@ -197,17 +219,17 @@ body {
   transition: transform 120ms ease-out;
 }
 .qchip:active { transform: scale(.96); }
-.qchip.active { background: var(--accent-soft); border-color: var(--accent); }
+.qchip.active { background: var(--accent); border-color: var(--doodle); color: var(--on-accent); }
 
 /* ---------- 버튼 & 필드 ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  min-height: 44px; padding: 0 14px; border-radius: var(--radius-in); border: 0;
+  min-height: 44px; padding: 0 14px; border-radius: var(--radius-in); border: 1.5px solid var(--line);
   background: var(--fill); color: var(--text); font-family: inherit; font-size: 14px; font-weight: 700;
   cursor: pointer; transition: transform 120ms ease-out;
 }
-.btn.primary { background: var(--accent); color: var(--on-accent); box-shadow: 0 4px 12px rgb(190 70 90 / .20); }
-.btn.danger { background: var(--bad-bg); color: var(--bad); }
+.btn.primary { background: var(--accent); color: var(--on-accent); border: 1.8px solid var(--doodle); box-shadow: 0 3px 0 rgb(92 80 68 / .12); }
+.btn.danger { background: var(--bad-bg); color: var(--bad); border-color: rgb(185 87 87 / .30); }
 .btn.full { width: 100%; }
 .btn:active { transform: scale(.97); }
 .mini-btn {
@@ -220,6 +242,7 @@ body {
   color: var(--text); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
   font-size: 17px; font-weight: 800; font-family: inherit; padding: 0;
 }
+.icon-btn .di { width: 16px; height: 16px; }
 .icon-btn:active { background: var(--fill); }
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; min-width: 0; }
@@ -257,14 +280,15 @@ body {
   cursor: pointer; transition: transform 120ms ease-out;
 }
 .rv-item:active { transform: scale(.99); }
-.rv-item.overdue { border-color: var(--bad); background: linear-gradient(135deg, var(--bad-bg) 0%, var(--card) 78%); }
+.rv-item.overdue { border-color: #E88383; background: linear-gradient(135deg, var(--bad-bg) 0%, var(--card) 78%); }
 .rv-item.today { border-color: var(--accent); background: linear-gradient(135deg, var(--accent-soft) 0%, var(--card) 80%); }
 .rv-item.upcome { border-color: var(--line); }
 .rv-emoji {
-  flex: 0 0 auto; width: 44px; height: 44px; border-radius: 16px; display: flex; align-items: center; justify-content: center;
-  font-size: 21px; background: var(--fill); border: 1.5px solid var(--line);
+  flex: 0 0 auto; width: 46px; height: 46px; border-radius: 16px; display: flex; align-items: center; justify-content: center;
+  background: var(--fill); border: 1.5px solid var(--line);
 }
-.rv-item.overdue .rv-emoji { background: var(--bad-bg); border-color: var(--bad); }
+.rv-emoji .di { width: 28px; height: 28px; }
+.rv-item.overdue .rv-emoji { background: #FFE4E4; border-color: #E88383; }
 .rv-item.today .rv-emoji { background: var(--accent-soft); border-color: var(--accent); }
 .rv-main { flex: 1; min-width: 0; }
 .rv-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 2px; }
@@ -276,16 +300,17 @@ body {
 .rv-title { font-size: 15px; font-weight: 800; line-height: 1.35; letter-spacing: -0.01em; }
 .rv-note { font-size: 12.5px; color: var(--quiet); margin-top: 2px; }
 .rv-check {
-  flex: 0 0 auto; width: 44px; height: 44px; border-radius: 999px; border: 2px solid var(--accent);
-  background: var(--card); color: var(--accent-ink); display: inline-flex; align-items: center; justify-content: center;
+  flex: 0 0 auto; width: 44px; height: 44px; border-radius: 999px; border: 2px solid var(--doodle);
+  background: var(--card); color: var(--doodle); display: inline-flex; align-items: center; justify-content: center;
   cursor: pointer; transition: transform 120ms ease-out, background 150ms ease-out;
 }
-.rv-check .ic { width: 22px; height: 22px; }
+.rv-check .di { width: 22px; height: 22px; }
 .rv-check:active { transform: scale(.9); background: var(--accent-soft); }
 .rv-del {
   flex: 0 0 auto; width: 36px; height: 36px; border: 0; border-radius: 999px; background: transparent;
   color: var(--faint); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
 }
+.rv-del .di { width: 16px; height: 16px; }
 .rv-del:active { background: var(--fill); }
 .rv-done .rv-title { color: var(--faint); text-decoration: line-through; }
 .rv-done .rv-emoji { opacity: .55; }
@@ -296,7 +321,8 @@ body {
   text-align: center; padding: 26px 14px; color: var(--quiet); font-size: 14px;
   background: var(--card); border: 1.5px dashed var(--line); border-radius: 22px; margin-bottom: 12px;
 }
-.empty-cute .big { font-size: 26px; display: block; margin-bottom: 6px; }
+.empty-cute .big { display: flex; justify-content: center; margin-bottom: 8px; }
+.empty-cute .big .di { width: 50px; height: 50px; }
 
 .sample-note {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -324,8 +350,8 @@ body {
   align-items: center; justify-content: center; gap: 3px; cursor: pointer; padding: 2px;
 }
 .cal-day.other { color: var(--faint); }
-.cal-day.today { background: var(--fill); font-weight: 800; box-shadow: inset 0 0 0 1.5px var(--accent); }
-.cal-day.selected { background: var(--accent); color: var(--on-accent); font-weight: 800; box-shadow: none; }
+.cal-day.today { background: var(--accent-soft); font-weight: 800; box-shadow: inset 0 0 0 1.8px var(--accent); }
+.cal-day.selected { background: var(--accent); color: var(--on-accent); font-weight: 800; box-shadow: inset 0 0 0 1.8px var(--doodle); }
 .cal-dots { display: flex; gap: 3px; height: 6px; align-items: center; }
 .cd { width: 6px; height: 6px; border-radius: 999px; display: inline-block; }
 .cd.call { background: var(--c-call); }
@@ -367,11 +393,12 @@ body {
 .filters { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px 0; }
 .filters::-webkit-scrollbar { display: none; }
 .fchip {
-  flex: 0 0 auto; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--line);
+  flex: 0 0 auto; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--line);
   background: var(--card); color: var(--quiet); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
   transition: transform 120ms ease-out, background 150ms ease-out, color 150ms ease-out;
 }
-.fchip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); font-weight: 800; }
+.fchip.active { background: var(--accent); border-color: var(--doodle); color: var(--on-accent); font-weight: 800; }
 .fchip:active { transform: scale(.97); }
 .seg { display: flex; background: var(--fill); border: 1.5px solid var(--line); border-radius: 18px; padding: 4px; gap: 4px; margin-bottom: 14px; }
 .seg-btn {
@@ -379,14 +406,14 @@ body {
   font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
   transition: background 150ms ease-out, color 150ms ease-out;
 }
-.seg-btn.active { background: var(--card); color: var(--accent-ink); font-weight: 800; box-shadow: 0 2px 6px rgb(150 90 70 / .14); }
+.seg-btn.active { background: var(--accent-soft); color: var(--accent-ink); font-weight: 800; box-shadow: inset 0 0 0 1.5px var(--accent); }
 
 /* ---------- 내 보험 ---------- */
 .ins-top {
   background: linear-gradient(135deg, var(--accent-soft) 0%, var(--card) 94%);
   border: 1.5px solid var(--line); border-radius: 26px;
 }
-.ins-top-kicker { font-size: 13px; font-weight: 800; color: var(--accent-ink); }
+.ins-top-kicker { font-size: 13px; font-weight: 800; color: var(--accent-ink); display: flex; align-items: center; gap: 5px; }
 .ins-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0 14px; }
 .istat { background: rgb(255 255 255 / .72); border: 1px solid var(--line); border-radius: 18px; padding: 10px 8px; text-align: center; }
 :root[data-theme="dark"] .istat { background: rgb(255 255 255 / .07); }
@@ -447,8 +474,8 @@ body {
   cursor: pointer; transition: transform 120ms ease-out;
 }
 .swatch:active { transform: scale(.96); }
-.swatch.active { box-shadow: inset 0 0 0 2.5px var(--accent); background: var(--accent-soft); }
-.swatch-chip { width: 32px; height: 32px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px rgb(0 0 0 / .10); }
+.swatch.active { box-shadow: inset 0 0 0 2.5px var(--doodle); background: var(--accent-soft); }
+.swatch-chip { width: 32px; height: 32px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px rgb(92 80 68 / .22); }
 .accent-custom { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 0 4px; }
 .custom-color {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: var(--radius-in);
@@ -461,7 +488,7 @@ body {
 
 /* ---------- 시트 공통 ---------- */
 .scrim {
-  position: fixed; inset: 0; background: rgb(40 20 15 / .45); display: none; align-items: flex-end; justify-content: center;
+  position: fixed; inset: 0; background: rgb(92 80 68 / .38); display: none; align-items: flex-end; justify-content: center;
   z-index: 100; padding: 12px;
 }
 .scrim.open { display: flex; }
@@ -477,6 +504,7 @@ body {
 .toast {
   position: fixed; left: 50%; bottom: calc(90px + env(safe-area-inset-bottom)); transform: translateX(-50%);
   max-width: 88vw; text-align: center; background: var(--accent); color: var(--on-accent);
+  border: 1.8px solid var(--doodle);
   padding: 11px 18px; border-radius: 999px; font-size: 14px; font-weight: 800; box-shadow: var(--shadow-float);
   z-index: 200; opacity: 0; pointer-events: none; transition: opacity 160ms ease-out;
 }
@@ -486,20 +514,21 @@ body {
 .tabbar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
   background: var(--card); border-top: 1.5px solid var(--line);
-  padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); box-shadow: 0 -4px 16px rgb(150 90 70 / .10);
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); box-shadow: 0 -4px 16px rgb(196 165 120 / .14);
 }
 .tbtn {
   display: flex; align-items: center; justify-content: center; min-height: 58px; border: 0; background: transparent;
   color: var(--quiet); font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; padding: 0;
 }
 .tbtn-pill {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   min-width: 60px; padding: 4px 8px 5px; border-radius: 18px;
-  transition: background 150ms ease-out, color 150ms ease-out;
+  transition: background 150ms ease-out, color 150ms ease-out, box-shadow 150ms ease-out;
 }
-.tbtn-ico { position: relative; font-size: 19px; line-height: 1.1; display: inline-flex; }
+.tbtn-ico { position: relative; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+.tbtn-ico .di { width: 27px; height: 27px; }
 .tbtn.active { color: var(--accent-ink); }
-.tbtn.active .tbtn-pill { background: var(--accent-soft); }
+.tbtn.active .tbtn-pill { background: var(--accent-soft); box-shadow: inset 0 0 0 1.5px var(--accent); }
 .tbtn.active .tbtn-lb { font-weight: 800; }
 .tbadge {
   position: absolute; top: -6px; right: -15px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px;
@@ -514,19 +543,177 @@ body {
 <body>
 
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+  <!-- 손그림 두들 아이콘: 코코아 외곽선(#5C5044, 1.8) + 밀크 파스텔 채움 -->
+  <symbol id="i-logo" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3.8" y="3.6" width="16.4" height="16.8" rx="4" fill="#F2C6D3"/>
+    <rect x="6.4" y="6.2" width="11.2" height="11.6" rx="2.6" fill="#FFFDF9" stroke-width="1.3"/>
+    <path d="M12 15.6c-1.6-1.1-3-2.3-3-3.9 0-1 .8-1.8 1.7-1.7.6.1 1 .4 1.3.9.3-.5.7-.8 1.3-.9 1-.1 1.7.7 1.7 1.7 0 1.6-1.4 2.8-3 3.9z" fill="#F3A7B3" stroke-width="1.3"/>
+  </symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 20.2C8.4 17.6 3.6 14.2 3.8 9.3 3.9 6.5 6 4.5 8.5 4.6c1.7.1 2.9 1.1 3.5 2.4.6-1.3 1.8-2.3 3.5-2.4 2.5-.1 4.6 1.9 4.7 4.7.2 4.9-4.6 8.3-8.2 10.9z" fill="#F3A7B3"/>
+    <path d="M8.6 9.2c.5-.7 1.3-.7 1.8-.2" fill="none" stroke-width="1.4"/>
+  </symbol>
+  <symbol id="i-home" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3.2 11.4L11.3 4.2c.4-.4 1-.4 1.4 0l8.1 7.2-1.7 1.6L12 6.9 4.9 13z" fill="#F2C6D3"/>
+    <path d="M5.6 11.8v7a1.9 1.9 0 0 0 1.9 1.9h9a1.9 1.9 0 0 0 1.9-1.9v-7" fill="#FFF3CC"/>
+    <path d="M10.1 20.7v-4.5a1.5 1.5 0 0 1 1.5-1.5h.8a1.5 1.5 0 0 1 1.5 1.5v4.5z" fill="#FFC8A8"/>
+  </symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3.2" y="5" width="17.6" height="15.8" rx="3.4" fill="#FFFDF9"/>
+    <path d="M3.2 8.4a3.4 3.4 0 0 1 3.4-3.4h11.2a3.4 3.4 0 0 1 3.4 3.4v1.8H3.2z" fill="#C4E0C8"/>
+    <path d="M8 3.4v3.2M16 3.4v3.2" fill="none" stroke-width="2"/>
+    <path d="M8.3 14.7l2.6 2.6 4.8-5.1" fill="none" stroke-width="2"/>
+  </symbol>
+  <symbol id="i-people" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="16.4" cy="9.4" r="2.9" fill="#BFE0EE"/>
+    <path d="M14.4 19.8c.4-2.8 2.3-4.5 4.7-4.5 1.6 0 2.9.9 3.5 2.7l.3 1.8z" fill="#D8EEF8"/>
+    <circle cx="9" cy="8.6" r="3.7" fill="#FFC8A8"/>
+    <path d="M2.8 19.8c.4-3.9 3-6 6.2-6s5.8 2.1 6.2 6z" fill="#FFE3D1"/>
+  </symbol>
+  <symbol id="i-todo" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4.2" y="4.4" width="15.6" height="16.4" rx="3.8" fill="#FFFDF9"/>
+    <path d="M8.3 3.2h7.4a1.7 1.7 0 0 1 1.7 1.7v1.3a1.7 1.7 0 0 1-1.7 1.7H8.3a1.7 1.7 0 0 1-1.7-1.7V4.9a1.7 1.7 0 0 1 1.7-1.7z" fill="#B8E0D2"/>
+    <path d="M7.8 11.4l1.4 1.4 2.4-2.5" fill="none" stroke-width="1.8"/>
+    <path d="M13.6 11.9h3.1" fill="none" stroke-width="1.6"/>
+    <path d="M7.8 16.1l1.4 1.4 2.4-2.5" fill="none" stroke-width="1.8"/>
+    <path d="M13.6 16.6h3.1" fill="none" stroke-width="1.6"/>
+  </symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3.3c2 1.7 4.6 2.5 7.2 2.7v5.5c0 4.6-3 7.8-7.2 9.4-4.2-1.6-7.2-4.8-7.2-9.4V6c2.6-.2 5.2-1 7.2-2.7z" fill="#C3DFFF"/>
+    <path d="M8.9 12.1l2.3 2.3 4-4.3" fill="none" stroke-width="2"/>
+  </symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7.2 3.5h2.4c.76 0 1.42.52 1.6 1.26l.74 3.05c.18.75-.07 1.54-.65 2.05l-1.33 1.17c1.18 2.4 2.95 4.17 5.35 5.35l1.17-1.33c.51-.58 1.3-.83 2.05-.65l3.05.74c.74.18 1.26.84 1.26 1.6v2.4c0 1-.85 1.79-1.84 1.7C11.1 20.15 3.85 12.9 3.1 5.34 3.01 4.35 3.8 3.5 4.8 3.5z" fill="#FFC8A8"/>
+  </symbol>
+  <symbol id="i-visit" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="5.8" width="18" height="13.6" rx="3.4" fill="#FFF3CC"/>
+    <path d="M4.4 8.4l6.9 4.7c.4.3 1 .3 1.4 0l6.9-4.7" fill="none" stroke-width="1.7"/>
+    <path d="M12 18.3c-1.6-1.1-3.1-2.4-3.1-4 0-1 .8-1.8 1.7-1.7.6.1 1.1.4 1.4.9.3-.5.8-.8 1.4-.9.9-.1 1.7.7 1.7 1.7 0 1.6-1.5 2.9-3.1 4z" fill="#F3A7B3" stroke-width="1.4"/>
+  </symbol>
+  <symbol id="i-kakao" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 4.1c-5 0-8.6 3-8.6 6.8 0 2.1 1.2 4 3.1 5.2l-.8 3.2c-.1.5.4.8.8.5l3.6-2.2c.6.1 1.3.1 1.9.1 5 0 8.6-3 8.6-6.8S17 4.1 12 4.1z" fill="#FFF394"/>
+    <circle cx="8.4" cy="10.9" r="1.05" fill="#5C5044" stroke="none"/>
+    <circle cx="12" cy="10.9" r="1.05" fill="#5C5044" stroke="none"/>
+    <circle cx="15.6" cy="10.9" r="1.05" fill="#5C5044" stroke="none"/>
+  </symbol>
+  <symbol id="i-memo" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4.4" y="4.2" width="14.8" height="16.2" rx="3.4" fill="#D8EBC3"/>
+    <rect x="6.4" y="6.1" width="10.8" height="12.4" rx="2.2" fill="#FFFDF9" stroke-width="1.3"/>
+    <path d="M9 9.8h5.6M9 12.7h5.6M9 15.6h3.4" fill="none" stroke-width="1.5"/>
+    <path d="M17.2 13.6c2.2-.5 3.6-1.9 4-4.1-2.3.4-3.7 1.8-4 4.1z" fill="#95DB8C" stroke-width="1.5"/>
+  </symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 20l1.1-4.1L15.5 5.5a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.3 19.1 4 20z" fill="#FFC8A8"/>
+    <path d="M14 7l3.2 3.2" fill="none" stroke-width="1.5"/>
+    <path d="M4 20l1.1-4.1 3 3z" fill="#FFF3CC"/>
+  </symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3.5c3.5 0 5.7 2.5 5.7 5.9v3.1l1.7 3c.4.7-.1 1.6-.9 1.6H5.5c-.8 0-1.3-.9-.9-1.6l1.7-3V9.4c0-3.4 2.2-5.9 5.7-5.9z" fill="#FFF394"/>
+    <path d="M9.9 19.3a2.3 2.3 0 0 0 4.2 0" fill="none"/>
+    <circle cx="12" cy="2.6" r="1" fill="#FFF394" stroke-width="1.5"/>
+  </symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 20.4v-7.2" fill="none" stroke-width="2"/>
+    <path d="M12 13c0-4 2.8-6.4 7-6.4 0 4-2.8 6.4-7 6.4z" fill="#95DB8C"/>
+    <path d="M12 14.6c0-3.2-2.2-5.2-5.8-5.2 0 3.2 2.2 5.2 5.8 5.2z" fill="#C4E0C8"/>
+  </symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3.2 8.3a2.7 2.7 0 0 1 2.7-2.7h3.5c.8 0 1.5.4 2 1l.9 1.2h6.1a2.7 2.7 0 0 1 2.7 2.7v6.6a2.7 2.7 0 0 1-2.7 2.7H5.9a2.7 2.7 0 0 1-2.7-2.7z" fill="#CFC0DC"/>
+    <path d="M7.4 13.4l2.2 2.7 2.1-2.3 2.1 2.3 2.3-2.7" fill="none" stroke-width="1.5"/>
+  </symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3.6v2.6M12 17.8v2.6M3.6 12h2.6M17.8 12h2.6M6.1 6.1l1.8 1.8M16.1 16.1l1.8 1.8M17.9 6.1l-1.8 1.8M7.9 16.1l-1.8 1.8" fill="none" stroke-width="2.2"/>
+    <circle cx="12" cy="12" r="5.8" fill="#CFC0DC"/>
+    <circle cx="12" cy="12" r="2.4" fill="#FFFDF9"/>
+  </symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 4.2c.7 0 1.4.4 1.8 1l6.5 11.5c.8 1.4-.2 3.1-1.8 3.1H5.5c-1.6 0-2.6-1.7-1.8-3.1L10.2 5.2c.4-.6 1.1-1 1.8-1z" fill="#FFF394"/>
+    <path d="M12 9.2v4.6" fill="none" stroke-width="2"/>
+    <circle cx="12" cy="16.8" r="1.05" fill="#5C5044" stroke="none"/>
+  </symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="13.2" r="7.4" fill="#FFD27A"/>
+    <circle cx="12" cy="13.2" r="5.2" fill="#FFFDF9" stroke-width="1.4"/>
+    <path d="M12 9.8v3.5l2.3 1.4" fill="none" stroke-width="1.8"/>
+    <path d="M5.4 7.2a2.8 2.8 0 0 1 3.6-.6M18.6 7.2a2.8 2.8 0 0 0-3.6-.6" fill="none" stroke-width="2"/>
+    <path d="M8.1 19.5L6.8 21M15.9 19.5l1.3 1.5" fill="none" stroke-width="2"/>
+  </symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="5" y="3.4" width="14" height="17.4" rx="3.2" fill="#CFC0DC"/>
+    <rect x="7.6" y="6" width="8.8" height="3.4" rx="1.2" fill="#FFFDF9" stroke-width="1.3"/>
+    <circle cx="8.6" cy="13.2" r="1.1" fill="#FFFDF9" stroke-width="1.2"/>
+    <circle cx="12" cy="13.2" r="1.1" fill="#FFFDF9" stroke-width="1.2"/>
+    <circle cx="15.4" cy="13.2" r="1.1" fill="#FFFDF9" stroke-width="1.2"/>
+    <circle cx="8.6" cy="17" r="1.1" fill="#FFFDF9" stroke-width="1.2"/>
+    <circle cx="12" cy="17" r="1.1" fill="#FFFDF9" stroke-width="1.2"/>
+    <circle cx="15.4" cy="17" r="1.1" fill="#FFC8A8" stroke-width="1.2"/>
+  </symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 3.6v4.2M15 3.6v4.2" fill="none" stroke-width="2"/>
+    <path d="M6.4 7.8h11.2v2.6a5.6 5.6 0 0 1-11.2 0z" fill="#B8E0D2"/>
+    <path d="M12 16v2.4a2.4 2.4 0 0 1-2.4 2.4H8" fill="none" stroke-width="1.8"/>
+  </symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3.8c-4.8 0-8.6 3.4-8.6 7.8 0 4.3 3.6 7.6 8.2 7.6 1.4 0 2.4-.9 2.4-2.1 0-.6-.2-1-.5-1.5-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2.1-2h1.9c2.2 0 3.9-1.6 3.9-3.7 0-2.8-3.8-4.8-8.9-4.8z" fill="#FFE0CC"/>
+    <circle cx="7.8" cy="10.2" r="1.2" fill="#F2C6D3"/>
+    <circle cx="10.6" cy="7.4" r="1.2" fill="#BFE0EE"/>
+    <circle cx="14.4" cy="7.6" r="1.2" fill="#FFF394"/>
+    <circle cx="7.8" cy="14" r="1.2" fill="#B8E0D2"/>
+  </symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4.4" y="4" width="15.2" height="16.4" rx="3.4" fill="#C9D6F2"/>
+    <path d="M8.4 4.2v16" fill="none" stroke-width="1.6"/>
+    <path d="M11 8.6h5.4M11 12h5.4M11 15.4h3.4" fill="none" stroke-width="1.5"/>
+  </symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6.2 3.8h11.6v16.4l-1.9-1.4-2 1.4-1.9-1.4-2 1.4-1.9-1.4-1.9 1.4z" fill="#FFF3CC"/>
+    <path d="M9 8.2h6M9 11.6h6M9 15h3.4" fill="none" stroke-width="1.5"/>
+  </symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3.8 14a2 2 0 0 1 2-2h12.4a2 2 0 0 1 2 2v4a2.4 2.4 0 0 1-2.4 2.4H6.2A2.4 2.4 0 0 1 3.8 18z" fill="#C3DFFF"/>
+    <path d="M3.8 15.2h4.4l1.1 1.8h5.4l1.1-1.8h4.4" fill="none"/>
+    <path d="M12 3.6v7.4M9.2 8.4L12 11.2l2.8-2.8" fill="none" stroke-width="1.7"/>
+  </symbol>
+  <symbol id="i-balloon" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3.6c3.8 0 6.4 2.8 6.4 6.4 0 3.4-2.8 6.2-6.4 6.2s-6.4-2.8-6.4-6.2c0-3.6 2.6-6.4 6.4-6.4z" fill="#F3A7B3"/>
+    <path d="M12 16.4l-1.2 1.8h2.4z" fill="#F3A7B3" stroke-width="1.4"/>
+    <path d="M12 18.4c1.4 1.4-1.4 2.4 0 3.6" fill="none" stroke-width="1.5"/>
+  </symbol>
+  <symbol id="i-bubble" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="8.4" cy="13.6" r="4.6" fill="#C3DFFF"/>
+    <circle cx="14.8" cy="8.6" r="3.2" fill="#D8EEF8"/>
+    <circle cx="17.8" cy="15.4" r="2.2" fill="#BFE0EE"/>
+    <path d="M6.2 10.9c.4-.7 1-1.1 1.7-1.1" fill="none" stroke-width="1.2"/>
+  </symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3.4l2.2 5.4 5.6.5-4.2 3.7 1.2 5.6-4.8-3-4.8 3 1.2-5.6-4.2-3.7 5.6-.5z" fill="#FFF394"/>
+  </symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M19.4 11.2l-7.6 7.6a5.2 5.2 0 0 1-7.4-7.4l7.6-7.6a3.5 3.5 0 0 1 5 5l-7.6 7.6a1.8 1.8 0 0 1-2.5-2.5l7-7" fill="none"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12.6l4.4 4.4L19 6.2" fill="none" stroke-width="2.6"/>
+  </symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6.4 6.4l11.2 11.2M17.6 6.4L6.4 17.6" fill="none" stroke-width="2.2"/>
+  </symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14.6 5.6L8 12l6.6 6.4" fill="none" stroke-width="2.2"/>
+  </symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24" stroke="#5C5044" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9.4 5.6L16 12l-6.6 6.4" fill="none" stroke-width="2.2"/>
+  </symbol>
 </svg>
 
 <header class="topbar">
   <div class="topbar-in">
     <div class="brand">
-      <h1>💌 보험 영업일지</h1>
+      <h1><svg class="di" aria-hidden="true"><use href="#i-logo"></use></svg>보험 영업일지</h1>
       <span class="date" id="todayLabel"></span>
     </div>
     <div class="top-actions">
-      <button class="top-btn" id="backupJumpBtn" type="button" aria-label="백업·복원으로 이동">💾<span>백업</span></button>
-      <button class="top-btn" id="settingsBtn" type="button" aria-label="색·화면 모드 설정 열기">⚙️<span>설정</span></button>
+      <button class="top-btn" id="backupJumpBtn" type="button" aria-label="백업·복원으로 이동"><svg class="di sm" aria-hidden="true"><use href="#i-folder"></use></svg><span>백업</span></button>
+      <button class="top-btn" id="settingsBtn" type="button" aria-label="색·화면 모드 설정 열기"><svg class="di sm" aria-hidden="true"><use href="#i-gear"></use></svg><span>설정</span></button>
     </div>
   </div>
 </header>
@@ -535,30 +722,30 @@ body {
 
   <!-- ================= TAB 1: 오늘 (홈) ================= -->
   <section id="tab-today">
-    <div id="storageWarn" class="warn-banner hidden">⚠️ 저장소에 연결하지 못했어요. 이번에 적은 내용은 앱을 끄면 사라질 수 있어요.</div>
+    <div id="storageWarn" class="warn-banner hidden"><svg class="di sm" aria-hidden="true"><use href="#i-alert"></use></svg> 저장소에 연결하지 못했어요. 이번에 적은 내용은 앱을 끄면 사라질 수 있어요.</div>
 
     <div class="today-card">
       <div class="today-head">
         <div>
-          <div class="today-kicker">🌷 오늘의 챙김</div>
+          <div class="today-kicker"><svg class="di sm" aria-hidden="true"><use href="#i-sprout"></use></svg> 오늘의 챙김</div>
           <div class="today-big">고객님 약속·전화, 잊지 않기!</div>
         </div>
-        <span class="today-emoji" aria-hidden="true">🐣</span>
+        <span class="today-doodle" aria-hidden="true"><svg class="di" aria-hidden="true"><use href="#i-heart"></use></svg></span>
       </div>
       <div class="today-stats">
-        <div class="tstat"><div class="tstat-ico">🤝</div><div class="tstat-k">오늘 약속</div><div class="tstat-v"><span id="sumVisit">0</span>건</div></div>
-        <div class="tstat"><div class="tstat-ico">📞</div><div class="tstat-k">다시 전화</div><div class="tstat-v"><span id="sumCall">0</span>명</div></div>
-        <div class="tstat"><div class="tstat-ico">✨</div><div class="tstat-k">다가오는 일정</div><div class="tstat-v"><span id="sumUpcoming">0</span>건</div></div>
+        <div class="tstat"><div class="tstat-ico"><svg class="di" aria-hidden="true"><use href="#i-visit"></use></svg></div><div class="tstat-k">오늘 약속</div><div class="tstat-v"><span id="sumVisit">0</span>건</div></div>
+        <div class="tstat"><div class="tstat-ico"><svg class="di" aria-hidden="true"><use href="#i-phone"></use></svg></div><div class="tstat-k">다시 전화</div><div class="tstat-v"><span id="sumCall">0</span>명</div></div>
+        <div class="tstat"><div class="tstat-ico"><svg class="di" aria-hidden="true"><use href="#i-clock"></use></svg></div><div class="tstat-k">다가오는 일정</div><div class="tstat-v"><span id="sumUpcoming">0</span>건</div></div>
       </div>
     </div>
 
     <div class="card quick-card">
-      <div class="card-head"><h2 class="card-title">✏️ 원탭 기록</h2><span class="caption">누르면 바로 저장돼요</span></div>
+      <div class="card-head"><h2 class="card-title"><svg class="di" aria-hidden="true"><use href="#i-pencil"></use></svg>원탭 기록</h2><span class="caption">누르면 바로 저장돼요</span></div>
       <div class="type-chips" id="qCatChips" role="group" aria-label="유형">
-        <button class="tchip active" data-cat="call" type="button">📞 전화</button>
-        <button class="tchip" data-cat="visit" type="button">🤝 약속</button>
-        <button class="tchip" data-cat="kakao" type="button">💬 카톡</button>
-        <button class="tchip" data-cat="memo" type="button">📝 메모</button>
+        <button class="tchip active" data-cat="call" type="button"><svg class="di sm" aria-hidden="true"><use href="#i-phone"></use></svg>전화</button>
+        <button class="tchip" data-cat="visit" type="button"><svg class="di sm" aria-hidden="true"><use href="#i-visit"></use></svg>약속</button>
+        <button class="tchip" data-cat="kakao" type="button"><svg class="di sm" aria-hidden="true"><use href="#i-kakao"></use></svg>카톡</button>
+        <button class="tchip" data-cat="memo" type="button"><svg class="di sm" aria-hidden="true"><use href="#i-memo"></use></svg>메모</button>
       </div>
       <input id="qText" class="q-input" type="text" placeholder="고객명 · 할 일 (예: OO님 상담 약속)">
       <div class="q-row">
@@ -571,17 +758,17 @@ body {
         <button class="qchip" type="button" data-quickday="1">내일</button>
       </div>
       <input id="qNote" class="q-input" type="text" placeholder="한 줄 메모 (선택)">
-      <button class="btn primary full" id="qSaveBtn" type="button">기록 저장 ✍️</button>
+      <button class="btn primary full" id="qSaveBtn" type="button">기록 저장 <svg class="di sm" aria-hidden="true"><use href="#i-pencil"></use></svg></button>
     </div>
 
-    <div class="sec-head"><h2 class="sec-title">🔔 되새김질</h2><span class="caption">놓친 약속·전화부터 먼저</span></div>
+    <div class="sec-head"><h2 class="sec-title"><svg class="di" aria-hidden="true"><use href="#i-bell"></use></svg>되새김질</h2><span class="caption">놓친 약속·전화부터 먼저</span></div>
     <div id="revisitList"></div>
 
-    <div class="sec-head"><h2 class="sec-title">🗓️ 다가오는 일정</h2><span class="caption">2~3일 안에</span></div>
+    <div class="sec-head"><h2 class="sec-title"><svg class="di" aria-hidden="true"><use href="#i-calendar"></use></svg>다가오는 일정</h2><span class="caption">2~3일 안에</span></div>
     <div id="upcomingList"></div>
 
     <div id="sampleNotice" class="sample-note hidden">
-      <span>🌱 예시 데이터로 보여 주고 있어요.</span>
+      <span><svg class="di sm" aria-hidden="true"><use href="#i-sprout"></use></svg> 예시 데이터로 보여 주고 있어요.</span>
       <button type="button" id="clearSamplesBtn">예시 지우기</button>
     </div>
   </section>
@@ -590,11 +777,11 @@ body {
   <section id="tab-cal" class="hidden">
     <div class="card">
       <div class="cal-nav">
-        <button class="icon-btn" id="calPrev" type="button" aria-label="이전 달">‹</button>
+        <button class="icon-btn" id="calPrev" type="button" aria-label="이전 달"><svg class="di" aria-hidden="true"><use href="#i-chev-l"></use></svg></button>
         <div class="cal-ym" id="calYmLabel"></div>
         <div class="cal-nav-r">
           <button class="mini-btn" id="calTodayBtn" type="button">오늘</button>
-          <button class="icon-btn" id="calNext" type="button" aria-label="다음 달">›</button>
+          <button class="icon-btn" id="calNext" type="button" aria-label="다음 달"><svg class="di" aria-hidden="true"><use href="#i-chev-r"></use></svg></button>
         </div>
       </div>
       <div class="cal-grid" id="calDow">
@@ -616,10 +803,10 @@ body {
       <div class="cal-add">
         <div class="cal-add-row">
           <select id="calQuickCat" aria-label="유형">
-            <option value="visit">🤝 약속</option>
-            <option value="call">📞 전화</option>
-            <option value="kakao">💬 카톡</option>
-            <option value="memo">📝 메모</option>
+            <option value="visit">약속</option>
+            <option value="call">전화</option>
+            <option value="kakao">카톡</option>
+            <option value="memo">메모</option>
           </select>
           <input id="calQuickTime" type="time" aria-label="시간 (선택)">
         </div>
@@ -635,7 +822,7 @@ body {
   <section id="tab-crm" class="hidden">
     <div class="card">
       <div class="card-head" style="margin-bottom:10px">
-        <h2 class="card-title">👥 고객 상담 관리</h2>
+        <h2 class="card-title"><svg class="di" aria-hidden="true"><use href="#i-people"></use></svg>고객 상담 관리</h2>
         <span class="caption" id="crmCount"></span>
       </div>
       <div class="stage-sum" id="stageSum"></div>
@@ -652,17 +839,17 @@ body {
   <section id="tab-todo" class="hidden">
     <div class="card">
       <div class="card-head" style="margin-bottom:10px">
-        <h2 class="card-title">✅ 할일 한눈에</h2>
+        <h2 class="card-title"><svg class="di" aria-hidden="true"><use href="#i-todo"></use></svg>할일 한눈에</h2>
         <button class="mini-btn" id="todoJumpAddBtn" type="button">＋ 오늘 탭에서 기록</button>
       </div>
       <div class="filters" id="todoFilters">
         <button class="fchip" data-filter="all" type="button">전체</button>
         <button class="fchip active" data-filter="open" type="button">미완료</button>
         <button class="fchip" data-filter="done" type="button">완료</button>
-        <button class="fchip" data-filter="call" type="button">📞 전화</button>
-        <button class="fchip" data-filter="visit" type="button">🤝 약속</button>
-        <button class="fchip" data-filter="kakao" type="button">💬 카톡</button>
-        <button class="fchip" data-filter="memo" type="button">📝 메모</button>
+        <button class="fchip" data-filter="call" type="button"><svg class="di sm" aria-hidden="true"><use href="#i-phone"></use></svg>전화</button>
+        <button class="fchip" data-filter="visit" type="button"><svg class="di sm" aria-hidden="true"><use href="#i-visit"></use></svg>약속</button>
+        <button class="fchip" data-filter="kakao" type="button"><svg class="di sm" aria-hidden="true"><use href="#i-kakao"></use></svg>카톡</button>
+        <button class="fchip" data-filter="memo" type="button"><svg class="di sm" aria-hidden="true"><use href="#i-memo"></use></svg>메모</button>
       </div>
     </div>
     <div id="todoListWrap"></div>
@@ -680,7 +867,7 @@ body {
     <!-- 5-1 요약 -->
     <div id="insSummary">
       <div class="card ins-top">
-        <div class="ins-top-kicker">🛡️ 내 보험 요약</div>
+        <div class="ins-top-kicker"><svg class="di sm" aria-hidden="true"><use href="#i-shield"></use></svg> 내 보험 요약</div>
         <div class="ins-stats">
           <div class="istat"><div class="istat-k">정액 보장</div><div class="istat-v"><span id="heroTotal">0</span>만</div></div>
           <div class="istat"><div class="istat-k">월 보험료</div><div class="istat-v"><span id="heroPremium">0</span>원</div></div>
@@ -688,11 +875,11 @@ body {
         </div>
         <div class="ins-actions">
           <button class="btn primary" id="heroAddBtn" type="button">＋ 보험 추가</button>
-          <button class="btn" id="heroGuideBtn" type="button">📎 증권 정리 안내</button>
+          <button class="btn" id="heroGuideBtn" type="button"><svg class="di sm" aria-hidden="true"><use href="#i-clip"></use></svg>증권 정리 안내</button>
         </div>
       </div>
       <div id="sampleBar" class="sample-bar hidden">
-        <span>🌱 예시 데이터입니다. 내 증권 기준으로 수정해 쓰세요.</span>
+        <span><svg class="di sm" aria-hidden="true"><use href="#i-sprout"></use></svg> 예시 데이터입니다. 내 증권 기준으로 수정해 쓰세요.</span>
         <button type="button" id="clearSampleBtn">예시 비우기</button>
       </div>
       <div id="insCats"></div>
@@ -704,7 +891,7 @@ body {
     <!-- 5-3 보험금 계산 · 지급 기록 -->
     <div id="insMoney" class="hidden">
       <div class="card">
-        <h2 class="card-title" style="margin-bottom:4px">🧮 상황별 예상 보험금</h2>
+        <h2 class="card-title" style="margin-bottom:4px"><svg class="di" aria-hidden="true"><use href="#i-calc"></use></svg>상황별 예상 보험금</h2>
         <p class="caption" style="margin:0 0 14px">오늘 날짜 기준 면책·감액·부담보를 반영하고, 실손은 비례보상으로 계산해요.</p>
         <div class="grid-2">
           <div class="field">
@@ -775,7 +962,7 @@ body {
     <!-- 5-4 백업 · 설정 · 안내 -->
     <div id="insBackup" class="hidden">
       <div class="card" id="backupCard">
-        <h2 class="card-title" style="margin-bottom:4px">💾 백업 · 복원</h2>
+        <h2 class="card-title" style="margin-bottom:4px"><svg class="di" aria-hidden="true"><use href="#i-folder"></use></svg>백업 · 복원</h2>
         <p class="caption" style="margin:0 0 12px">기기를 바꾸거나 앱을 지우기 전에 JSON으로 내보내 두세요. 이 앱은 인터넷 권한이 없어 데이터가 기기 밖으로 자동 전송되지 않아요.</p>
         <div class="grid-2">
           <button class="btn primary" id="exportBtn" type="button">JSON 내보내기</button>
@@ -785,15 +972,15 @@ body {
       </div>
 
       <div class="card">
-        <h2 class="card-title" style="margin-bottom:4px">🔌 저장소 상태</h2>
+        <h2 class="card-title" style="margin-bottom:4px"><svg class="di" aria-hidden="true"><use href="#i-plug"></use></svg>저장소 상태</h2>
         <p class="caption" id="storageInfo" style="margin:0">확인 중…</p>
       </div>
 
       <div class="card">
-        <h2 class="card-title" style="margin-bottom:4px">🎨 색 · 화면 모드</h2>
+        <h2 class="card-title" style="margin-bottom:4px"><svg class="di" aria-hidden="true"><use href="#i-palette"></use></svg>색 · 화면 모드</h2>
         <p class="caption" style="margin:0 0 12px">포인트 컬러와 라이트·다크 화면을 언제든 바꿀 수 있어요.</p>
-        <button class="btn full" id="settingsBtn2" type="button">⚙️ 테마 설정 열기</button>
-        <p class="caption" style="margin:12px 0 0;text-align:center">보험 영업일지 1.1 · 인터넷 권한 없음 · 완전 오프라인</p>
+        <button class="btn full" id="settingsBtn2" type="button"><svg class="di sm" aria-hidden="true"><use href="#i-gear"></use></svg>테마 설정 열기</button>
+        <p class="caption" style="margin:12px 0 0;text-align:center">보험 영업일지 1.2 · 인터넷 권한 없음 · 완전 오프라인</p>
       </div>
     </div>
   </section>
@@ -802,19 +989,19 @@ body {
 <!-- ================= 하단 탭 바 ================= -->
 <nav class="tabbar" id="tabbar" role="tablist" aria-label="주요 메뉴">
   <button class="tbtn active" data-tab="today" type="button" role="tab" aria-label="오늘">
-    <span class="tbtn-pill"><span class="tbtn-ico">🏠<span class="tbadge hidden" id="tabTodayBadge">0</span></span><span class="tbtn-lb">오늘</span></span>
+    <span class="tbtn-pill"><span class="tbtn-ico"><svg class="di" aria-hidden="true"><use href="#i-home"></use></svg><span class="tbadge hidden" id="tabTodayBadge">0</span></span><span class="tbtn-lb">오늘</span></span>
   </button>
   <button class="tbtn" data-tab="cal" type="button" role="tab" aria-label="캘린더">
-    <span class="tbtn-pill"><span class="tbtn-ico">📅</span><span class="tbtn-lb">캘린더</span></span>
+    <span class="tbtn-pill"><span class="tbtn-ico"><svg class="di" aria-hidden="true"><use href="#i-calendar"></use></svg></span><span class="tbtn-lb">캘린더</span></span>
   </button>
   <button class="tbtn" data-tab="crm" type="button" role="tab" aria-label="고객">
-    <span class="tbtn-pill"><span class="tbtn-ico">👥</span><span class="tbtn-lb">고객</span></span>
+    <span class="tbtn-pill"><span class="tbtn-ico"><svg class="di" aria-hidden="true"><use href="#i-people"></use></svg></span><span class="tbtn-lb">고객</span></span>
   </button>
   <button class="tbtn" data-tab="todo" type="button" role="tab" aria-label="할일">
-    <span class="tbtn-pill"><span class="tbtn-ico">✅<span class="tbadge hidden" id="tabTodoBadge">0</span></span><span class="tbtn-lb">할일</span></span>
+    <span class="tbtn-pill"><span class="tbtn-ico"><svg class="di" aria-hidden="true"><use href="#i-todo"></use></svg><span class="tbadge hidden" id="tabTodoBadge">0</span></span><span class="tbtn-lb">할일</span></span>
   </button>
   <button class="tbtn" data-tab="ins" type="button" role="tab" aria-label="내 보험">
-    <span class="tbtn-pill"><span class="tbtn-ico">🛡️</span><span class="tbtn-lb">내 보험</span></span>
+    <span class="tbtn-pill"><span class="tbtn-ico"><svg class="di" aria-hidden="true"><use href="#i-shield"></use></svg></span><span class="tbtn-lb">내 보험</span></span>
   </button>
 </nav>
 
@@ -823,7 +1010,7 @@ body {
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="polSheetTitle">
     <div class="sheet-head">
       <h2 class="sheet-title" id="polSheetTitle">보험 추가</h2>
-      <button class="icon-btn" type="button" id="closePolSheet" aria-label="닫기">✕</button>
+      <button class="icon-btn" type="button" id="closePolSheet" aria-label="닫기"><svg class="di" aria-hidden="true"><use href="#i-x"></use></svg></button>
     </div>
     <div class="grid-2">
       <div class="field">
@@ -872,7 +1059,7 @@ body {
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="custSheetTitle">
     <div class="sheet-head">
       <h2 class="sheet-title" id="custSheetTitle">고객 추가</h2>
-      <button class="icon-btn" type="button" id="closeCustSheet" aria-label="닫기">✕</button>
+      <button class="icon-btn" type="button" id="closeCustSheet" aria-label="닫기"><svg class="di" aria-hidden="true"><use href="#i-x"></use></svg></button>
     </div>
     <div class="field">
       <label for="cName">고객명</label>
@@ -906,8 +1093,8 @@ body {
 <div class="scrim" id="custVisitSheet">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="custVisitTitle">
     <div class="sheet-head">
-      <h2 class="sheet-title" id="custVisitTitle">🤝 약속 잡기</h2>
-      <button class="icon-btn" type="button" id="closeCustVisitSheet" aria-label="닫기">✕</button>
+      <h2 class="sheet-title" id="custVisitTitle"><svg class="di sm" aria-hidden="true"><use href="#i-visit"></use></svg> 약속 잡기</h2>
+      <button class="icon-btn" type="button" id="closeCustVisitSheet" aria-label="닫기"><svg class="di" aria-hidden="true"><use href="#i-x"></use></svg></button>
     </div>
     <div class="q-row">
       <input id="cvDate" class="q-date" type="date" aria-label="약속 날짜">
@@ -923,7 +1110,7 @@ body {
       <label for="cvNote">한 줄 메모 (선택)</label>
       <input id="cvNote" type="text" placeholder="예: 상담 자료 챙기기">
     </div>
-    <button class="btn primary full" id="cvSaveBtn" type="button">약속 저장 🤝</button>
+    <button class="btn primary full" id="cvSaveBtn" type="button">약속 저장 <svg class="di sm" aria-hidden="true"><use href="#i-visit"></use></svg></button>
   </div>
 </div>
 
@@ -931,8 +1118,8 @@ body {
 <div class="scrim" id="exportSheet">
   <div class="sheet" role="dialog" aria-modal="true">
     <div class="sheet-head">
-      <h2 class="sheet-title">💾 백업 JSON</h2>
-      <button class="icon-btn" type="button" id="closeExportSheet" aria-label="닫기">✕</button>
+      <h2 class="sheet-title"><svg class="di sm" aria-hidden="true"><use href="#i-folder"></use></svg> 백업 JSON</h2>
+      <button class="icon-btn" type="button" id="closeExportSheet" aria-label="닫기"><svg class="di" aria-hidden="true"><use href="#i-x"></use></svg></button>
     </div>
     <p class="caption" style="margin:0 0 10px">아래 내용을 공유(카톡·노트·드라이브 등)하거나 복사해 보관하세요. 고객 정보가 들어 있으니 본인만 볼 수 있는 곳에 두세요.</p>
     <div class="field">
@@ -949,8 +1136,8 @@ body {
 <div class="scrim" id="restoreSheet">
   <div class="sheet" role="dialog" aria-modal="true">
     <div class="sheet-head">
-      <h2 class="sheet-title">📥 백업 복원</h2>
-      <button class="icon-btn" type="button" id="closeRestoreSheet" aria-label="닫기">✕</button>
+      <h2 class="sheet-title"><svg class="di sm" aria-hidden="true"><use href="#i-inbox"></use></svg> 백업 복원</h2>
+      <button class="icon-btn" type="button" id="closeRestoreSheet" aria-label="닫기"><svg class="di" aria-hidden="true"><use href="#i-x"></use></svg></button>
     </div>
     <p class="caption" style="margin:0 0 10px">내보냈던 백업 JSON 전체를 붙여넣고 「복원하기」를 누르세요. 현재 데이터는 백업 내용으로 바뀝니다.</p>
     <div class="field">
@@ -964,8 +1151,8 @@ body {
 <div class="scrim" id="settingsSheet">
   <div class="sheet" role="dialog" aria-modal="true">
     <div class="sheet-head">
-      <h2 class="sheet-title">🎨 설정 · 색과 화면 모드</h2>
-      <button class="icon-btn" type="button" id="closeSettingsSheet" aria-label="닫기">✕</button>
+      <h2 class="sheet-title"><svg class="di sm" aria-hidden="true"><use href="#i-palette"></use></svg> 설정 · 색과 화면 모드</h2>
+      <button class="icon-btn" type="button" id="closeSettingsSheet" aria-label="닫기"><svg class="di" aria-hidden="true"><use href="#i-x"></use></svg></button>
     </div>
 
     <div class="set-label">화면 모드</div>
@@ -980,7 +1167,7 @@ body {
     <div class="swatches" id="accentSwatches"></div>
     <div class="accent-custom">
       <label class="custom-color" for="accentPicker">
-        <input type="color" id="accentPicker" value="#cf3d5c">
+        <input type="color" id="accentPicker" value="#F2C6D3">
         <span>직접 고르기</span>
       </label>
       <span class="caption" id="accentValueLabel"></span>
@@ -992,7 +1179,7 @@ body {
     <p class="caption" style="margin:8px 0 14px">누르는 즉시 저장되고 전체 화면에 바로 적용돼요. 밝은 색은 어두운 글씨, 어두운 색은 흰 글씨로 자동으로 바꿔요.</p>
 
     <div class="sheet-actions">
-      <button class="btn" type="button" id="resetThemeBtn">기본(코랄)으로</button>
+      <button class="btn" type="button" id="resetThemeBtn">기본(밀크 핑크)으로</button>
       <button class="btn primary" style="flex:1" type="button" id="closeSettingsBtn">완료</button>
     </div>
   </div>
@@ -1029,7 +1216,7 @@ body {
   var storageMode = 'memory';
   var INDEX_KEY = 'ins_index';
   var DATA_PREFIXES = ['todo_', 'ins_pol_', 'ins_log_', 'cr_c_'];
-  var SETTING_KEYS = ['ins_seeded', 'todo_seeded', 'cr_seeded', 'seed_v11_done', 'ins_collapsed', 'ins_order', 'theme_accent', 'theme_mode', INDEX_KEY];
+  var SETTING_KEYS = ['ins_seeded', 'todo_seeded', 'cr_seeded', 'seed_v11_done', 'ins_collapsed', 'ins_order', 'theme_accent', 'theme_mode', 'theme_ver', INDEX_KEY];
 
   function isIndexableKey(k) {
     if (!k) return false;
@@ -1084,7 +1271,7 @@ body {
 
     var cand = {};
     keyList.concat(idxList).forEach(function (kk) { if (typeof kk === 'string' && kk) cand[kk] = 1; });
-    ['theme_accent', 'theme_mode', 'ins_seeded', 'todo_seeded', 'cr_seeded', 'seed_v11_done', 'ins_collapsed', 'ins_order', INDEX_KEY]
+    ['theme_accent', 'theme_mode', 'theme_ver', 'ins_seeded', 'todo_seeded', 'cr_seeded', 'seed_v11_done', 'ins_collapsed', 'ins_order', INDEX_KEY]
       .forEach(function (kk) { cand[kk] = 1; });
 
     Object.keys(cand).forEach(function (kk) {
@@ -1245,14 +1432,14 @@ body {
   /* ============================================================
      테마: 포인트 컬러(theme_accent) · 화면 모드(theme_mode)
      ============================================================ */
-  var DEFAULT_ACCENT = '#cf3d5c';
+  var DEFAULT_ACCENT = '#F2C6D3';
   var ACCENT_PRESETS = [
-    { name: '코랄', value: '#cf3d5c' },
-    { name: '로즈', value: '#c0347c' },
-    { name: '라벤더', value: '#6a4bd4' },
-    { name: '스카이', value: '#2175bf' },
-    { name: '민트', value: '#15836e' },
-    { name: '버터', value: '#9c6c00' }
+    { name: '밀크 핑크', value: '#F2C6D3' },
+    { name: '밀크 민트', value: '#B8E0D2' },
+    { name: '베이비 블루', value: '#BFE0EE' },
+    { name: '라일락', value: '#CFC0DC' },
+    { name: '버터 레몬', value: '#FFF394' },
+    { name: '밀크 피치', value: '#FFC8A8' }
   ];
   var themeAccent = '';
   var themeMode = 'system';
@@ -1285,7 +1472,7 @@ body {
 
   function mixHex(fg, bg, alpha) {
     var a = parseHex(fg), b = parseHex(bg);
-    if (!a || !b) return normalizeHex(fg) || '#cf3d5c';
+    if (!a || !b) return normalizeHex(fg) || '#F2C6D3';
     return '#' + toHex2(a.r * alpha + b.r * (1 - alpha))
                + toHex2(a.g * alpha + b.g * (1 - alpha))
                + toHex2(a.b * alpha + b.b * (1 - alpha));
@@ -1314,22 +1501,29 @@ body {
     if (!c) return '#FFFFFF';
     var L = relLum(c);
     var withWhite = 1.05 / (L + 0.05);
-    var darkL = relLum({ r: 42, g: 29, b: 26 });
+    var darkL = relLum({ r: 78, g: 58, b: 46 });
     var withDark = (L + 0.05) / (darkL + 0.05);
-    return withWhite >= withDark ? '#FFFFFF' : '#2A1D1A';
+    return withWhite >= withDark ? '#FFFFFF' : '#4E3A2E';
   }
 
   /** 배경 위에서 최소 대비(minRatio) 이상 나오도록 색을 배경 반대쪽으로 섞어 준다. */
   function ensureInk(accent, bg, minRatio) {
     if (contrastRatio(accent, bg) >= minRatio) return accent;
     var bgL = relLum(parseHex(bg) || { r: 255, g: 255, b: 255 });
-    var target = bgL > 0.5 ? '#241714' : '#FFFFFF';
+    var target = bgL > 0.5 ? '#4A3529' : '#FFFFFF';
     for (var i = 1; i <= 20; i++) {
       var t = i / 20;
       var c = mixHex(target, accent, t);
       if (contrastRatio(c, bg) >= minRatio) return c;
     }
     return target;
+  }
+
+  /** v1.1까지 theme_accent에 박혀 있던 칙칙한 코랄을 한 번 비워 새 기본 테마(밀크 핑크)를 적용한다. */
+  function migrateTheme() {
+    if (storeGet('theme_ver') === 'v12') return;
+    storeDel('theme_accent');
+    storeSet('theme_ver', 'v12');
   }
 
   function loadTheme() {
@@ -1356,8 +1550,8 @@ body {
     try { de.style.colorScheme = dark ? 'dark' : 'light'; } catch (e0) {}
 
     var accent = themeAccent || DEFAULT_ACCENT;
-    var cardBg = dark ? '#2a2326' : '#fffdfb';
-    var soft = mixHex(accent, cardBg, dark ? 0.24 : 0.14);
+    var cardBg = dark ? '#302722' : '#fffdf9';
+    var soft = mixHex(accent, cardBg, dark ? 0.22 : 0.16);
     var ink = ensureInk(accent, soft, 4.6);
     var onAccent = contrastOn(accent);
 
@@ -1399,7 +1593,7 @@ body {
     if (!sw) return;
     var current = themeAccent || DEFAULT_ACCENT;
     sw.innerHTML = ACCENT_PRESETS.map(function (p) {
-      var active = (current === p.value);
+      var active = (current.toLowerCase() === p.value.toLowerCase());
       return '<button class="swatch' + (active ? ' active' : '') + '" type="button" data-accent="' + p.value + '" aria-label="' + esc(p.name) + '">'
         + '<span class="swatch-chip" style="background:' + p.value + '"></span>'
         + '<span class="swatch-name">' + esc(p.name) + '</span>'
@@ -1409,7 +1603,7 @@ body {
       btn.addEventListener('click', function () {
         var val = btn.getAttribute('data-accent') || '';
         setThemeAccent(val);
-        showToast(val ? '포인트 컬러를 바꿨어요 🎨' : '기본 색으로 되돌렸어요');
+        showToast(val ? '포인트 컬러를 바꿨어요' : '기본 색으로 되돌렸어요');
       });
     });
     var seg = document.getElementById('modeSeg');
@@ -1422,7 +1616,7 @@ body {
     if (picker) picker.value = current;
     var lbl = document.getElementById('accentValueLabel');
     if (lbl) {
-      lbl.textContent = themeAccent ? ('고른 색 ' + themeAccent.toUpperCase()) : '기본 (코랄)';
+      lbl.textContent = themeAccent ? ('고른 색 ' + themeAccent.toUpperCase()) : '기본 (밀크 핑크)';
     }
   }
 
@@ -1440,11 +1634,16 @@ body {
   var STAGES = ['상담 예정', '설계 진행', '보완 필요', '계약 완료'];
 
   var TODO_CATS = {
-    call:  { emoji: '📞', label: '전화', cls: 'call' },
-    visit: { emoji: '🤝', label: '약속', cls: 'visit' },
-    kakao: { emoji: '💬', label: '카톡', cls: 'kakao' },
-    memo:  { emoji: '📝', label: '메모', cls: 'memo' }
+    call:  { icon: 'i-phone', label: '전화', cls: 'call' },
+    visit: { icon: 'i-visit', label: '약속', cls: 'visit' },
+    kakao: { icon: 'i-kakao', label: '카톡', cls: 'kakao' },
+    memo:  { icon: 'i-memo', label: '메모', cls: 'memo' }
   };
+
+  /** 손그림 두들 아이콘 SVG (페이지 안의 스프라이트 심볼을 참조) */
+  function iconSvg(id, cls) {
+    return '<svg class="di' + (cls ? ' ' + cls : '') + '" aria-hidden="true"><use href="#' + id + '"></use></svg>';
+  }
   var TODO_CAT_ORDER = ['call', 'visit', 'kakao', 'memo'];
 
   function todoCatMeta(cat) {
@@ -1853,14 +2052,14 @@ body {
     }
     var cls = kind === 'overdue' ? ' overdue' : (kind === 'today' ? ' today' : ' upcome');
     return '<div class="rv-item' + cls + '" data-rv-toggle="' + esc(t.id) + '">'
-      + '<div class="rv-emoji" aria-hidden="true">' + meta.emoji + '</div>'
+      + '<div class="rv-emoji" aria-hidden="true">' + iconSvg(meta.icon) + '</div>'
       + '<div class="rv-main">'
       + '<div class="rv-top"><span class="rv-badge">' + esc(badge) + '</span><span class="rv-when">' + esc(when) + '</span></div>'
       + '<div class="rv-title">' + esc(t.text) + '</div>'
       + (t.note ? '<div class="rv-note">' + esc(t.note) + '</div>' : '')
       + '</div>'
       + '<button class="rv-check" type="button" data-rv-done="' + esc(t.id) + '" aria-label="완료 처리">'
-      + '<svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg></button>'
+      + '<svg class="di" aria-hidden="true"><use href="#i-check"></use></svg></button>'
       + '</div>';
   }
 
@@ -1870,7 +2069,7 @@ body {
         ev.stopPropagation();
         var id = btn.getAttribute('data-rv-done');
         toggleTodoDone(id, true);
-        showToast('완료! 다음 약속도 챙길게요 💛');
+        showToast('완료! 다음 약속도 챙길게요');
       });
     });
     box.querySelectorAll('[data-rv-toggle]').forEach(function (el) {
@@ -1878,7 +2077,7 @@ body {
         if (ev.target && ev.target.closest && ev.target.closest('[data-rv-done]')) return;
         var id = el.getAttribute('data-rv-toggle');
         toggleTodoDone(id, true);
-        showToast('완료! 다음 약속도 챙길게요 💛');
+        showToast('완료! 다음 약속도 챙길게요');
       });
     });
   }
@@ -1943,7 +2142,7 @@ body {
     todayList.forEach(function (t) { rvHtml += revisitItemHtml(t, 'today', today); });
     var rvBox = document.getElementById('revisitList');
     if (!rvHtml) {
-      rvBox.innerHTML = '<div class="empty-cute"><span class="big">🌷</span>오늘 챙길 약속·전화가 없어요.<br>여유로운 하루 보내세요!</div>';
+      rvBox.innerHTML = '<div class="empty-cute"><span class="big">' + iconSvg('i-heart') + '</span>오늘 챙길 약속·전화가 없어요.<br>여유로운 하루 보내세요!</div>';
     } else {
       rvBox.innerHTML = rvHtml;
       bindRevisitEvents(rvBox);
@@ -1952,7 +2151,7 @@ body {
     // 다가오는 일정
     var upBox = document.getElementById('upcomingList');
     if (!upcoming.length) {
-      upBox.innerHTML = '<div class="empty-cute"><span class="big">🍀</span>2~3일 안에 잡힌 일정이 없어요.</div>';
+      upBox.innerHTML = '<div class="empty-cute"><span class="big">' + iconSvg('i-sprout') + '</span>2~3일 안에 잡힌 일정이 없어요.</div>';
     } else {
       upBox.innerHTML = upcoming.map(function (t) { return revisitItemHtml(t, 'upcoming', today); }).join('');
       bindRevisitEvents(upBox);
@@ -1989,7 +2188,7 @@ body {
   function saveQuickRecord() {
     var inp = document.getElementById('qText');
     var txt = inp.value.trim();
-    if (!txt) { showToast('할 일을 입력해 주세요 ✏️'); inp.focus(); return; }
+    if (!txt) { showToast('할 일을 입력해 주세요'); inp.focus(); return; }
     var dateVal = document.getElementById('qDate').value || todayStr();
     var timeVal = document.getElementById('qTime').value || '';
     var noteVal = document.getElementById('qNote').value.trim();
@@ -2014,7 +2213,7 @@ body {
     document.getElementById('qTime').value = '';
     refreshAll();
     var meta = todoCatMeta(qCat);
-    showToast(meta.emoji + ' ' + meta.label + ' 기록했어요!');
+    showToast(meta.label + ' 기록했어요!');
   }
 
   /* ============================================================
@@ -2028,7 +2227,7 @@ body {
     var meta = todoCatMeta(t.cat);
     var tl = todoTimeLabel(t);
     return '<div class="rv-item' + (t.done ? ' rv-done' : '') + '" data-cal-toggle="' + esc(t.id) + '">'
-      + '<div class="rv-emoji" aria-hidden="true">' + meta.emoji + '</div>'
+      + '<div class="rv-emoji" aria-hidden="true">' + iconSvg(meta.icon) + '</div>'
       + '<div class="rv-main">'
       + '<div class="rv-top"><span class="tag ' + meta.cls + '">' + meta.label + '</span>'
       + (tl ? '<span class="rv-when">' + esc(tl) + '</span>' : '')
@@ -2037,7 +2236,7 @@ body {
       + '<div class="rv-title">' + esc(t.text) + '</div>'
       + '</div>'
       + '<button class="rv-check" type="button" data-cal-done="' + esc(t.id) + '" aria-label="완료 처리">'
-      + '<svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg></button>'
+      + '<svg class="di" aria-hidden="true"><use href="#i-check"></use></svg></button>'
       + '</div>';
   }
 
@@ -2110,14 +2309,14 @@ body {
     document.getElementById('calDayCount').textContent = selItems.length + '건';
     var listEl = document.getElementById('calDayList');
     if (!selItems.length) {
-      listEl.innerHTML = '<div class="empty-cute" style="margin-bottom:0"><span class="big">🎈</span>이 날 등록된 일정이 없어요.</div>';
+      listEl.innerHTML = '<div class="empty-cute" style="margin-bottom:0"><span class="big">' + iconSvg('i-balloon') + '</span>이 날 등록된 일정이 없어요.</div>';
     } else {
       listEl.innerHTML = selItems.map(function (t) { return calItemHtml(t, today); }).join('');
       listEl.querySelectorAll('[data-cal-done]').forEach(function (btn) {
         btn.addEventListener('click', function (ev) {
           ev.stopPropagation();
           toggleTodoDone(btn.getAttribute('data-cal-done'), true);
-          showToast('완료 처리했어요 💛');
+          showToast('완료 처리했어요');
         });
       });
       listEl.querySelectorAll('[data-cal-toggle]').forEach(function (el) {
@@ -2128,7 +2327,7 @@ body {
           if (!obj) return;
           toggleTodoDone(id);
           if (obj.done) showToast('다시 할 일로 되돌렸어요');
-          else showToast('완료 처리했어요 💛');
+          else showToast('완료 처리했어요');
         });
       });
     }
@@ -2137,7 +2336,7 @@ body {
   function addCalQuick() {
     var inp = document.getElementById('calQuickInput');
     var txt = inp.value.trim();
-    if (!txt) { showToast('일정을 입력해 주세요 ✏️'); return; }
+    if (!txt) { showToast('일정을 입력해 주세요'); return; }
     var catEl = document.getElementById('calQuickCat');
     var timeEl = document.getElementById('calQuickTime');
     var id = newId('t_');
@@ -2159,7 +2358,7 @@ body {
     inp.value = '';
     if (timeEl) timeEl.value = '';
     refreshAll();
-    showToast('일정을 추가했어요 🗓️');
+    showToast('일정을 추가했어요');
   }
 
   /* ============================================================
@@ -2219,8 +2418,8 @@ body {
         + (c.note ? '<div class="cust-row"><span class="k">메모</span><span>' + esc(c.note) + '</span></div>' : '')
         + '</div>'
         + '<div class="cust-quick">'
-        + '<button class="btn call-btn" type="button" data-call="' + esc(c.id) + '">📞 전화 할일 추가</button>'
-        + '<button class="btn visit-btn" type="button" data-visit="' + esc(c.id) + '">🤝 약속 잡기</button>'
+        + '<button class="btn call-btn" type="button" data-call="' + esc(c.id) + '">' + iconSvg('i-phone') + '전화 할일 추가</button>'
+        + '<button class="btn visit-btn" type="button" data-visit="' + esc(c.id) + '">' + iconSvg('i-visit') + '약속 잡기</button>'
         + '</div>'
         + '<div class="cust-actions">'
         + '<button class="btn" type="button" data-ce="' + esc(c.id) + '">수정</button>'
@@ -2263,7 +2462,7 @@ body {
           createdAt: Date.now()
         });
         refreshAll();
-        showToast('📞 ' + c.name + '님 전화 할일을 오늘에 추가했어요');
+        showToast(c.name + '님 전화 할일을 오늘에 추가했어요');
       });
     });
     box.querySelectorAll('[data-visit]').forEach(function (btn) {
@@ -2310,7 +2509,7 @@ body {
 
   function openVisitSheet(cust) {
     visitCustId = cust.id;
-    document.getElementById('custVisitTitle').textContent = '🤝 ' + cust.name + '님 약속 잡기';
+    document.getElementById('custVisitTitle').innerHTML = iconSvg('i-visit', 'sm') + ' ' + esc(cust.name) + '님 약속 잡기';
     document.getElementById('cvDate').value = addDays(todayStr(), 1);
     document.getElementById('cvTime').value = '';
     document.getElementById('cvNote').value = '';
@@ -2331,7 +2530,7 @@ body {
     var tl = todoTimeLabel(t);
     var when = d ? (dateRelLabel(d, today) + (tl ? ' · ' + tl : '')) : (tl || '날짜 없음');
     return '<div class="rv-item' + (t.done ? ' rv-done' : '') + '" data-tl-toggle="' + esc(t.id) + '">'
-      + '<div class="rv-emoji" aria-hidden="true">' + meta.emoji + '</div>'
+      + '<div class="rv-emoji" aria-hidden="true">' + iconSvg(meta.icon) + '</div>'
       + '<div class="rv-main">'
       + '<div class="rv-top"><span class="tag ' + meta.cls + '">' + meta.label + '</span>'
       + '<span class="rv-when">' + esc(when) + '</span>'
@@ -2340,7 +2539,7 @@ body {
       + (t.note ? '<div class="rv-note">' + esc(t.note) + '</div>' : '')
       + '</div>'
       + '<button class="rv-del" type="button" data-tl-del="' + esc(t.id) + '" aria-label="삭제">'
-      + '<svg class="ic sm" aria-hidden="true"><use href="#i-x"></use></svg></button>'
+      + '<svg class="di sm" aria-hidden="true"><use href="#i-x"></use></svg></button>'
       + '</div>';
   }
 
@@ -2357,7 +2556,7 @@ body {
     else if (todoFilter === 'all') list = todos;
     else list = todos.filter(function (t) { return t.cat === todoFilter; });
 
-    var names = { all: '전체', open: '미완료', done: '완료', call: '📞 전화', visit: '🤝 약속', kakao: '💬 카톡', memo: '📝 메모' };
+    var names = { all: '전체', open: '미완료', done: '완료', call: '전화', visit: '약속', kakao: '카톡', memo: '메모' };
     var title = (names[todoFilter] || '할일') + ' (' + list.length + ')';
 
     var headRight;
@@ -2371,9 +2570,9 @@ body {
       + '<h2 class="card-title">' + esc(title) + '</h2>' + headRight + '</div>';
     if (!list.length) {
       var emptyMsg;
-      if (todoFilter === 'done') emptyMsg = '<span class="big">🫧</span>아직 완료한 할일이 없어요.';
-      else if (todoFilter === 'open') emptyMsg = '<span class="big">🎉</span>남은 할일이 없어요! 오늘도 고생 많으셨어요.';
-      else emptyMsg = '<span class="big">🌱</span>이 구분에 남은 할일이 없어요.';
+      if (todoFilter === 'done') emptyMsg = '<span class="big">' + iconSvg('i-bubble') + '</span>아직 완료한 할일이 없어요.';
+      else if (todoFilter === 'open') emptyMsg = '<span class="big">' + iconSvg('i-star') + '</span>남은 할일이 없어요! 오늘도 고생 많으셨어요.';
+      else emptyMsg = '<span class="big">' + iconSvg('i-sprout') + '</span>이 구분에 남은 할일이 없어요.';
       html += '<div class="empty-cute" style="border:0;margin:8px 0 0">' + emptyMsg + '</div>';
     } else {
       html += list.map(function (t) { return todoListRowHtml(t, today); }).join('');
@@ -2393,7 +2592,7 @@ body {
         if (ev.target && ev.target.closest && ev.target.closest('[data-tl-del]')) return;
         var id = el.getAttribute('data-tl-toggle');
         var nowDone = toggleTodoDone(id);
-        showToast(nowDone ? '완료 처리했어요 💛' : '다시 할 일로 되돌렸어요');
+        showToast(nowDone ? '완료 처리했어요' : '다시 할 일로 되돌렸어요');
       });
     });
     var cd = document.getElementById('clearDoneBtn');
@@ -2402,7 +2601,7 @@ body {
         openConfirm('완료한 일 비우기', '체크 완료된 항목 ' + done.length + '건을 정리할까요?', function () {
           done.forEach(function (t) { storeDel('todo_' + t.id); });
           refreshAll();
-          showToast('정리했어요 🧹');
+          showToast('정리했어요');
         });
       });
     }
@@ -2733,8 +2932,8 @@ body {
     var box = document.getElementById('logList');
     var logs = loadLogs();
     if (!logs.length) {
-      box.innerHTML = '<div class="card" style="padding:16px"><div class="card-head" style="margin-bottom:4px"><h2 class="card-title">📒 지급 기록</h2></div>'
-        + '<div class="empty-cute" style="border:0"><span class="big">🧾</span>저장된 계산 기록이 없어요.<br>위에서 계산 후 「이 계산 저장하기」를 눌러 보세요.</div></div>';
+      box.innerHTML = '<div class="card" style="padding:16px"><div class="card-head" style="margin-bottom:4px"><h2 class="card-title">' + iconSvg('i-book', '') + '지급 기록</h2></div>'
+        + '<div class="empty-cute" style="border:0"><span class="big">' + iconSvg('i-receipt') + '</span>저장된 계산 기록이 없어요.<br>위에서 계산 후 「이 계산 저장하기」를 눌러 보세요.</div></div>';
       return;
     }
     box.innerHTML = logs.map(function (l) {
@@ -2904,9 +3103,9 @@ body {
     var el = document.getElementById('storageInfo');
     if (!el) return;
     var txt;
-    if (storageMode === 'bridge') txt = '✅ 폰 저장소(비공개 앱 저장공간)에 안전하게 저장 중이에요. 인터넷으로 나가지 않아요.';
-    else if (storageMode === 'local') txt = '✅ 이 브라우저 저장소(localStorage)에 저장 중이에요.';
-    else txt = '⚠️ 저장소에 연결하지 못해 이번 실행 동안만 메모리에 보관 중이에요. 앱을 끄면 새로 적은 내용이 사라질 수 있어요.';
+    if (storageMode === 'bridge') txt = '폰 저장소(비공개 앱 저장공간)에 안전하게 저장 중이에요. 인터넷으로 나가지 않아요.';
+    else if (storageMode === 'local') txt = '이 브라우저 저장소(localStorage)에 저장 중이에요.';
+    else txt = '저장소에 연결하지 못해 이번 실행 동안만 메모리에 보관 중이에요. 앱을 끄면 새로 적은 내용이 사라질 수 있어요.';
     el.textContent = txt;
   }
 
@@ -2964,7 +3163,8 @@ body {
     storeDel('theme_accent');
     applyTheme();
     renderSettingsSheet();
-    showToast('기본 설정(코랄)으로 되돌렸어요');
+    storeSet('theme_ver', 'v12');
+    showToast('기본 설정(밀크 핑크)으로 되돌렸어요');
   });
   document.querySelectorAll('#modeSeg [data-mode]').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -3119,7 +3319,7 @@ body {
     });
     document.getElementById('custVisitSheet').classList.remove('open');
     refreshAll();
-    showToast('🤝 ' + cust.name + '님 약속을 잡았어요 (' + fmtDueShort(d) + ')');
+    showToast(cust.name + '님 약속을 잡았어요 (' + fmtDueShort(d) + ')');
   });
 
   // 할일 탭
@@ -3262,6 +3462,7 @@ body {
      시작
      ============================================================ */
   bootStorage();
+  migrateTheme();
   loadTheme();
   applyTheme();
   ensureSeed();
