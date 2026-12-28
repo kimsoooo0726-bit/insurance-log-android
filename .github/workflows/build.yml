@@ -26,8 +26,28 @@ jobs:
         with:
           gradle-version: "8.9"
 
+      # KEYSTORE_B64 시크릿이 있으면 고정 PKCS12 키스토어를 러너 임시폴더로 꺼낸다.
+      # 없으면 이 스텝은 건너뛰고, 아래 빌드는 기존 기본 디버그 서명으로 폴백한다.
+      - name: Decode fixed signing keystore
+        if: ${{ secrets.KEYSTORE_B64 != '' }}
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          umask 077
+          printf '%s' "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/insurancelog.p12"
+          test -s "$RUNNER_TEMP/insurancelog.p12"
+          echo "KEYSTORE_PATH=$RUNNER_TEMP/insurancelog.p12" >> "$GITHUB_ENV"
+          echo "고정 서명 키스토어 준비 완료"
+
       - name: Build debug APK
+        env:
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: Remove signing keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/insurancelog.p12"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
