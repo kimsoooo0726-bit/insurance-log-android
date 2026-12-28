@@ -27,12 +27,17 @@ jobs:
           gradle-version: "8.9"
 
       # KEYSTORE_B64 시크릿이 있으면 고정 PKCS12 키스토어를 러너 임시폴더로 꺼낸다.
-      # 없으면 이 스텝은 건너뛰고, 아래 빌드는 기존 기본 디버그 서명으로 폴백한다.
+      # 없으면 이 스텝은 아무것도 하지 않고, 아래 빌드는 기존 기본 디버그 서명으로 폴백한다.
+      # (GitHub Actions는 스텝의 if: 조건에서 secrets 컨텍스트를 허용하지 않아,
+      #  빈 값 여부는 스크립트 안에서 판단한다.)
       - name: Decode fixed signing keystore
-        if: ${{ secrets.KEYSTORE_B64 != '' }}
         env:
           KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
         run: |
+          if [ -z "$KEYSTORE_B64" ]; then
+            echo "KEYSTORE_B64 시크릿이 비어 있어 고정 서명 키스토어 준비를 건너뜁니다 (기본 디버그 서명으로 폴백)."
+            exit 0
+          fi
           umask 077
           printf '%s' "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/insurancelog.p12"
           test -s "$RUNNER_TEMP/insurancelog.p12"
