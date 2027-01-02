@@ -689,6 +689,129 @@ body::after {
   margin-top: 10px; border-style: dashed; border-color: var(--accent-pastel);
   background: var(--accent-wash); color: var(--accent-ink);
 }
+
+/* ============================================================
+   v2.0: 고객 카드(BuddyFC 레이아웃 · 밝은 밀크 파스텔) · 접촉·이슈 · 단체문자
+         캘린더 생일 · 통화요약 자동 가져오기
+   ============================================================ */
+:root {
+  --b-ins: #8A5A00;   --b-ins-bg: rgba(249,224,184,.66);
+  --b-claim: #3A5DA3; --b-claim-bg: rgba(107,123,176,.18);
+  --b-hist: #8A4E86;  --b-hist-bg: rgba(201,135,186,.20);
+  --rec-today-bg: rgba(115,201,158,.30); --rec-today-ink: #17663A;
+  --rec-plain-bg: rgba(140,130,172,.16); --rec-plain-ink: #4A4E6B;
+  --rec-stale-bg: rgba(242,139,178,.24); --rec-stale-ink: #A03058;
+  --pastel-cream: #F9E0B8; --pastel-peach: #F9BCA6; --pastel-coral: #F79EA0;
+  --pastel-rose: #F28BB2; --pastel-peri: #6B7BB0; --pastel-lav: #8C82AC;
+  --pastel-lilac: #B093C5; --pastel-orchid: #C987BA;
+}
+:root[data-bg="dark"] {
+  --b-ins: #F6D28A;   --b-ins-bg: rgba(249,224,184,.16);
+  --b-claim: #A9C3F5; --b-claim-bg: rgba(107,123,176,.26);
+  --b-hist: #E7B6E1;  --b-hist-bg: rgba(201,135,186,.24);
+  --rec-today-bg: rgba(115,201,158,.22); --rec-today-ink: #A9EAB6;
+  --rec-plain-bg: rgba(140,130,172,.24); --rec-plain-ink: #C9CDE6;
+  --rec-stale-bg: rgba(242,139,178,.22); --rec-stale-ink: #FBC7D6;
+}
+.btn:disabled { opacity: .45; }
+.crm-filters { margin-top: 10px; }
+.crm-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+.crm-tools .mini-btn.active { background: var(--accent); color: var(--on-accent); border-color: var(--doodle); }
+.cust-card.selecting { cursor: pointer; }
+.cust-card.selected { box-shadow: inset 0 0 0 2.2px var(--accent), var(--shadow-card); background: linear-gradient(135deg, var(--accent-soft) 0%, var(--card) 70%); }
+.cust-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.cust-name-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.cust-name { font-size: 17px; font-weight: 800; margin: 0; letter-spacing: -0.01em; }
+.cust-tag { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+.cust-tag.sample { background: var(--b-ins-bg); color: var(--b-ins); }
+.cust-tag.stage { border: 0; font-family: inherit; cursor: pointer; }
+.cust-tag.stage.ok { background: var(--ok-bg); color: var(--ok); }
+.cust-tag.stage.warn { background: var(--warn-bg); color: var(--warn); }
+.cust-tag.stage.bad { background: var(--bad-bg); color: var(--bad); }
+.cust-tag.stage.info { background: var(--info-bg); color: var(--info); }
+.rec-badge { flex: 0 0 auto; display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+.rec-badge.today { background: var(--rec-today-bg); color: var(--rec-today-ink); }
+.rec-badge.plain { background: var(--rec-plain-bg); color: var(--rec-plain-ink); }
+.rec-badge.stale { background: var(--rec-stale-bg); color: var(--rec-stale-ink); }
+.cust-info { margin-top: 8px; display: grid; gap: 4px; }
+.ci-row { display: flex; gap: 8px; font-size: 13.5px; line-height: 1.45; }
+.ci-row .k { flex: 0 0 46px; color: var(--quiet); font-size: 12px; font-weight: 800; padding-top: 1px; }
+.ci-row .v { flex: 1; min-width: 0; }
+.cust-memo { margin-top: 6px; font-size: 13px; color: var(--quiet); }
+.cust-groups { margin-top: 10px; padding-top: 10px; border-top: 1.5px dashed var(--edge); display: grid; gap: 7px; }
+.cg-row { display: flex; gap: 8px; align-items: flex-start; }
+.cg-label { flex: 0 0 42px; display: inline-flex; align-items: center; justify-content: center; gap: 3px; padding: 2px 0; border-radius: 9px; font-size: 11.5px; font-weight: 800; margin-top: 1px; }
+.cg-label.ins { background: var(--b-ins-bg); color: var(--b-ins); }
+.cg-label.claim { background: var(--b-claim-bg); color: var(--b-claim); }
+.cg-label.hist { background: var(--b-hist-bg); color: var(--b-hist); }
+.cg-items { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.cg-line { font-size: 13px; line-height: 1.5; }
+.cg-line .d { color: var(--quiet); }
+.cg-line .b { font-weight: 800; }
+.cg-line.quiet { color: var(--faint); font-size: 12.5px; }
+.cnt-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px; background: var(--card-strong); color: var(--quiet); font-size: 10px; font-weight: 800; border: 1px solid var(--edge); }
+.cust-cta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.cust-cta .btn { min-height: 42px; font-size: 13.5px; }
+.cust-cta .btn.call-btn { background: var(--c-call-bg); color: var(--c-call-ink); border-color: var(--c-call); }
+.cust-cta .btn.sms-btn { background: var(--c-memo-bg); color: var(--c-memo-ink); border-color: var(--c-memo); }
+.cust-card .cust-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.cust-card .cust-actions .btn { min-height: 40px; font-size: 13px; padding: 0 8px; }
+.cust-card .cust-actions .btn.issue-btn { background: var(--b-ins-bg); color: var(--b-ins); border-color: var(--pastel-cream); }
+.selbox { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 9px; border: 2px solid var(--edge); background: var(--card-strong); display: inline-flex; align-items: center; justify-content: center; color: transparent; margin: 2px 4px 0 0; }
+.cust-card.selected .selbox { background: var(--accent); border-color: var(--doodle); color: var(--on-accent); }
+.selbox .di { width: 16px; height: 16px; }
+.group-bar { position: fixed; left: 12px; right: 12px; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 65; display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 20px; background: var(--card-strong); border: 1.5px solid var(--accent-pastel); box-shadow: var(--shadow-float); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.group-bar-info { flex: 1; font-size: 13px; font-weight: 800; color: var(--accent-ink); }
+.group-bar .btn { min-height: 40px; font-size: 13px; padding: 0 12px; }
+/* 고객 상세·수정 시트 */
+.sheet.sheet-tall { max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; padding-bottom: 0; }
+.sheet.sheet-tall #detailBody { overflow-y: auto; flex: 1; padding-bottom: 14px; -webkit-overflow-scrolling: touch; }
+.sheet-detail-foot { display: flex; gap: 8px; padding: 12px 0 calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--sheet-bg); }
+.detail-sec { margin-top: 16px; }
+.detail-sec:first-child { margin-top: 0; }
+.detail-h { display: flex; align-items: center; gap: 6px; font-size: 14.5px; font-weight: 800; margin: 0 0 8px; }
+.detail-h .mini-btn { margin-left: auto; }
+.detail-row { display: flex; align-items: flex-start; gap: 8px; background: var(--fill); border: 1px solid var(--line); border-radius: 15px; padding: 10px 12px; margin-bottom: 6px; }
+.detail-row .dr-main { flex: 1; min-width: 0; }
+.detail-row .dr-top { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 13.5px; font-weight: 800; }
+.detail-row .dr-sub { font-size: 12px; color: var(--quiet); margin-top: 2px; line-height: 1.45; }
+.detail-row .dr-x { flex: 0 0 auto; width: 32px; height: 32px; border: 0; border-radius: 999px; background: transparent; color: var(--faint); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.detail-row .dr-x .di { width: 15px; height: 15px; }
+.detail-row .dr-mini { flex: 0 0 auto; min-height: 32px; padding: 0 10px; border-radius: 10px; border: 1.5px solid var(--edge); background: var(--card-strong); color: var(--accent-ink); font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
+.detail-empty { font-size: 12.5px; color: var(--faint); padding: 4px 2px 8px; }
+.pol-form, .claim-form { background: var(--fill); border: 1.5px dashed var(--accent-pastel); border-radius: 16px; padding: 12px; margin: 8px 0; }
+.pol-form .field, .claim-form .field { margin-bottom: 8px; }
+.pol-form .field input, .pol-form .field select, .claim-form .field input, .claim-form .field select { background: var(--card-strong); }
+.att-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px; }
+.att-chip { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; padding: 5px 10px; border-radius: 999px; border: 1.5px solid var(--edge); background: var(--card-strong); color: var(--accent-ink); font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
+.att-chip span.nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 160px; }
+.att-chip .di { width: 14px; height: 14px; }
+.att-chip.rem { border-color: var(--pastel-coral); color: var(--bad); }
+.detail-note { font-size: 11.5px; color: var(--faint); margin-top: 4px; line-height: 1.45; }
+.detail-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+/* 통화요약 자동 가져오기 */
+.sync-info { background: var(--fill); border: 1.5px solid var(--line); border-radius: 16px; padding: 11px 13px; font-size: 12.5px; color: var(--quiet); line-height: 1.55; }
+.sync-info b { color: var(--text); font-size: 13.5px; }
+.sync-info .ok { color: var(--ok); font-weight: 800; }
+.toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; padding: 10px 13px; border-radius: 16px; background: var(--fill); border: 1.5px solid var(--line); cursor: pointer; }
+.toggle-row b { display: block; font-size: 13.5px; }
+.toggle-row .caption { display: block; font-size: 11.5px; margin-top: 1px; }
+.toggle-row input[type="checkbox"] { appearance: none; -webkit-appearance: none; flex: 0 0 auto; width: 50px; height: 30px; border-radius: 999px; background: var(--edge); position: relative; cursor: pointer; transition: background 150ms ease-out; margin: 0; }
+.toggle-row input[type="checkbox"]::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 2px 5px rgb(30 52 100 / .25); transition: transform 150ms ease-out; }
+.toggle-row input[type="checkbox"]:checked { background: var(--accent); }
+.toggle-row input[type="checkbox"]:checked::after { transform: translateX(20px); }
+.toggle-row input[type="checkbox"]:disabled { opacity: .45; }
+/* 캘린더 생일 */
+.cd.bday { background: var(--pastel-rose); box-shadow: 0 0 0 1.5px #FFFFFF; }
+.bday-row { display: flex; align-items: center; gap: 10px; padding: 11px 13px; margin-bottom: 8px; border-radius: 18px; background: var(--c-visit-bg); border: 1.5px solid var(--c-visit); font-size: 13.5px; }
+.bday-row .di { width: 26px; height: 26px; }
+.bday-row b { font-weight: 800; }
+/* 접촉·이슈 · 문자 시트 */
+.type-chips.cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.type-chips.cols-5 .tchip { font-size: 12px; min-height: 42px; padding: 0 2px; }
+.sms-to { background: var(--fill); border: 1.5px solid var(--line); border-radius: 16px; padding: 10px 13px; font-size: 13px; margin-bottom: 10px; line-height: 1.5; }
+.sms-to b { font-weight: 800; }
+.sms-to .to-list { color: var(--quiet); font-size: 12px; margin-top: 2px; }
 @media (min-width: 700px) {
   .wrap { padding: 10px 24px 110px; }
 }
@@ -727,6 +850,10 @@ body::after {
   </symbol>
   <symbol id="i-kakao" viewBox="0 0 24 24" stroke="#353D52" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
     <path d="M12 3.6c-5.2 0-9 3.2-9 7.1 0 2.3 1.4 4.3 3.6 5.6l-.8 3.5c-.11.5.4.9.9.6l3.9-2.5c.45.07.93.1 1.4.1 5.2 0 9-3.2 9-7.1S17.2 3.6 12 3.6z" fill="#FAD484"/><circle cx="8.1" cy="10.8" r="1.3" fill="#353D52" stroke="none"/><circle cx="12" cy="10.8" r="1.3" fill="#353D52" stroke="none"/><circle cx="15.9" cy="10.8" r="1.3" fill="#353D52" stroke="none"/>
+  </symbol>
+  <symbol id="i-sms" viewBox="0 0 24 24" stroke="#1E1E22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4.2 5.2a2.8 2.8 0 0 1 2.8-2.8h10a2.8 2.8 0 0 1 2.8 2.8v8.2a2.8 2.8 0 0 1-2.8 2.8H10.4l-4.6 3.4c-.6.45-1.6.02-1.6-.75z" fill="#8FC1F5"/>
+    <circle cx="8.8" cy="9.6" r="1.25" fill="#1E1E22" stroke="none"/><circle cx="12" cy="9.6" r="1.25" fill="#1E1E22" stroke="none"/><circle cx="15.2" cy="9.6" r="1.25" fill="#1E1E22" stroke="none"/>
   </symbol>
   <symbol id="i-memo" viewBox="0 0 24 24" stroke="#353D52" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
     <path d="M4.2 5.4a2.4 2.4 0 0 1 2.4-2.4h10.8a2.4 2.4 0 0 1 2.4 2.4v8.4l-5.6 5.8H6.6a2.4 2.4 0 0 1-2.4-2.4z" fill="#9BC5F5"/><path d="M19.8 13.8l-5.6 5.8v-4.4a1.4 1.4 0 0 1 1.4-1.4z" fill="#C5DDF8" stroke-width="1.5"/><path d="M7.7 8.1h8.4M7.7 11.9h5.6" fill="none" stroke-width="1.45"/>
@@ -832,8 +959,8 @@ body::after {
 
     <button class="import-card" id="todayImportBtn" type="button" aria-label="통화요약 일정 가져오기">
       <span class="import-card-ico" aria-hidden="true"><svg class="di" aria-hidden="true"><use href="#i-calendar"></use></svg></span>
-      <span class="import-card-txt"><b>통화요약 일정 가져오기</b><span>통화요약 약속을 한 번에 담아요</span></span>
-      <span class="import-card-go">파일 고르기</span>
+      <span class="import-card-txt"><b id="todayImportTitle">통화요약 일정 가져오기</b><span id="todayImportSub">통화요약 약속을 한 번에 담아요 · 한 번 고르면 자동으로 가져와요</span></span>
+      <span class="import-card-go" id="todayImportGo">파일 고르기</span>
     </button>
 
     <div class="card quick-card">
@@ -889,6 +1016,7 @@ body::after {
       <div class="cal-legend">
         <span><i class="cd call"></i>전화</span><span><i class="cd visit"></i>약속</span>
         <span><i class="cd kakao"></i>카톡</span><span><i class="cd memo"></i>메모</span>
+        <span><i class="cd bday"></i>생일</span>
       </div>
     </div>
     <div class="card" id="calDayCard">
@@ -915,7 +1043,7 @@ body::after {
     </div>
   </section>
 
-  <!-- ================= TAB 3: 고객 ================= -->
+  <!-- ================= TAB 3: 고객 (v2.0 BuddyFC 스타일) ================= -->
   <section id="tab-crm" class="hidden">
     <div class="card">
       <div class="card-head" style="margin-bottom:10px">
@@ -925,11 +1053,26 @@ body::after {
       <div class="stage-sum" id="stageSum"></div>
       <p class="caption" style="margin:8px 0 0">단계 칩을 누르면 다음 단계로 바뀌어요</p>
       <div class="crm-search">
-        <input id="crmSearch" type="text" placeholder="고객명 · 메모 검색">
+        <input id="crmSearch" type="text" placeholder="고객명 · 전화 · 메모 검색">
         <button class="btn primary" id="crmAddBtn" type="button">＋ 고객</button>
+      </div>
+      <div class="filters crm-filters" id="crmFilters">
+        <button class="fchip active" data-cfilter="all" type="button">전체</button>
+        <button class="fchip" data-cfilter="insured" type="button">가입보험 있음</button>
+        <button class="fchip" data-cfilter="claims" type="button">청구이력 있음</button>
+        <button class="fchip" data-cfilter="stale" type="button">30일+ 미접촉</button>
+      </div>
+      <div class="crm-tools">
+        <button class="mini-btn" id="crmSelectToggle" type="button">단체문자 선택</button>
+        <span class="caption" id="crmModeHint">여러 명에게 한 번에 문자 보내기</span>
       </div>
     </div>
     <div id="crmList"></div>
+    <div class="group-bar hidden" id="crmGroupBar">
+      <span class="group-bar-info" id="crmGroupInfo">0명 선택</span>
+      <button class="btn" id="crmGroupCancel" type="button">취소</button>
+      <button class="btn primary" id="crmGroupSendBtn" type="button">단체문자 보내기</button>
+    </div>
   </section>
 
   <!-- ================= TAB 4: 할일 ================= -->
@@ -1065,9 +1208,23 @@ body::after {
           <button class="btn primary" id="exportBtn" type="button">JSON 내보내기</button>
           <button class="btn" id="restoreBtn" type="button">백업 복원</button>
         </div>
-        <button class="btn full import-mini-btn" id="backupImportBtn" type="button"><svg class="di sm" aria-hidden="true"><use href="#i-calendar"></use></svg>통화요약 일정 가져오기 (병합)</button>
-        <p class="caption" style="margin:8px 0 0">통화요약 일정 JSON이나 내보낸 백업 JSON을 골라, <b>기존 데이터는 그대로 두고</b> 새 일정·고객만 더해요.</p>
         <div class="caption" id="backupInfo" style="margin-top:10px"></div>
+      </div>
+
+      <!-- v2.0: 통화요약 자동 가져오기 (드라이브 JSON 연결) -->
+      <div class="card" id="syncCard">
+        <h2 class="card-title" style="margin-bottom:4px"><svg class="di" aria-hidden="true"><use href="#i-inbox"></use></svg>통화요약 자동 가져오기</h2>
+        <p class="caption" style="margin:0 0 10px">드라이브의 <b>보험영업일지-일정.json</b>을 한 번 골라 두면 앱을 열 때마다 새 일정·고객만 자동으로 합쳐요. 같은 항목은 중복되지 않아요.</p>
+        <div id="syncInfoBox" class="sync-info">연결된 파일이 없어요.</div>
+        <div class="grid-2" style="margin-top:10px">
+          <button class="btn primary" id="syncPickBtn" type="button">파일 고르기</button>
+          <button class="btn" id="syncNowBtn" type="button">지금 동기화</button>
+        </div>
+        <label class="toggle-row" for="syncAutoToggle">
+          <span><b>앱 열 때마다 자동 가져오기</b><span class="caption" id="syncAutoNote">파일을 연결하면 자동으로 켜져요</span></span>
+          <input type="checkbox" id="syncAutoToggle" checked>
+        </label>
+        <button class="btn full hidden" id="syncClearBtn" type="button" style="margin-top:8px">연결 해제</button>
       </div>
 
       <div class="card">
@@ -1079,7 +1236,7 @@ body::after {
         <h2 class="card-title" style="margin-bottom:4px"><svg class="di" aria-hidden="true"><use href="#i-palette"></use></svg>배경 · 색 · 글씨체</h2>
         <p class="caption" style="margin:0 0 12px">물감 배경·깔끔 화이트·다크, 포인트 컬러 6종, 글씨체 8종을 언제든 바꿀 수 있어요.</p>
         <button class="btn full" id="settingsBtn2" type="button"><svg class="di sm" aria-hidden="true"><use href="#i-gear"></use></svg>테마 설정 열기</button>
-        <p class="caption" style="margin:12px 0 0;text-align:center">보험 영업일지 1.5 · 인터넷 권한 없음 · 완전 오프라인</p>
+        <p class="caption" style="margin:12px 0 0;text-align:center">보험 영업일지 2.0 · 인터넷 권한 없음 · 완전 오프라인</p>
       </div>
     </div>
   </section>
@@ -1163,6 +1320,20 @@ body::after {
     <div class="field">
       <label for="cName">고객명</label>
       <input id="cName" type="text" placeholder="예: 예시 고객">
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="cPhone">전화 (선택)</label>
+        <input id="cPhone" type="tel" inputmode="tel" placeholder="010-0000-0000">
+      </div>
+      <div class="field">
+        <label for="cBirthday">생일 (선택)</label>
+        <input id="cBirthday" type="text" placeholder="1990-05-20 또는 05-20">
+      </div>
+    </div>
+    <div class="field">
+      <label for="cAddress">주소 (선택)</label>
+      <input id="cAddress" type="text" placeholder="예: 서울시 강남구">
     </div>
     <div class="field">
       <label for="cStage">진행 단계</label>
@@ -1287,6 +1458,114 @@ body::after {
     <div class="sheet-actions">
       <button class="btn" type="button" id="resetThemeBtn">기본(물감 배경·둥근체)으로</button>
       <button class="btn primary" style="flex:1" type="button" id="closeSettingsBtn">완료</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 고객 상세·수정 시트 (v2.0) ================= -->
+<div class="scrim" id="custDetailSheet">
+  <div class="sheet sheet-tall" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="detailTitle">고객 상세</h2>
+      <button class="icon-btn" type="button" id="closeDetailSheet" aria-label="닫기"><svg class="di" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </div>
+    <div id="detailBody"></div>
+    <div class="sheet-detail-foot">
+      <button class="btn danger" type="button" id="detailDelBtn">삭제</button>
+      <button class="btn primary" style="flex:1" type="button" id="detailSaveBtn">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 접촉·이슈 빠른 추가 시트 (v2.0) ================= -->
+<div class="scrim" id="contactSheet">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="contactTitle">접촉·이슈 추가</h2>
+      <button class="icon-btn" type="button" id="closeContactSheet" aria-label="닫기"><svg class="di" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </div>
+    <div class="type-chips cols-5" id="contactTypeChips" role="group" aria-label="유형">
+      <button class="tchip active" data-ctype="카톡" type="button">카톡</button>
+      <button class="tchip" data-ctype="전화" type="button">전화</button>
+      <button class="tchip" data-ctype="만남" type="button">만남</button>
+      <button class="tchip" data-ctype="청구" type="button">청구</button>
+      <button class="tchip" data-ctype="메모" type="button">메모</button>
+    </div>
+    <div class="q-row">
+      <input id="contactDate" class="q-date" type="date" aria-label="날짜">
+      <button class="qchip" type="button" data-cquick="0">오늘</button>
+      <button class="qchip" type="button" data-cquick="-1">어제</button>
+    </div>
+    <div class="field hidden" id="claimStatusField">
+      <label for="contactClaimStatus">청구 상태</label>
+      <select id="contactClaimStatus">
+        <option value="청구 예정">청구 예정</option>
+        <option value="심사 중" selected>심사 중</option>
+        <option value="지급 완료">지급 완료</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="contactText">내용</label>
+      <input id="contactText" type="text" placeholder="예: 갱신 안내 메시지 발송">
+    </div>
+    <button class="btn primary full" id="contactSaveBtn" type="button">기록 저장</button>
+  </div>
+</div>
+
+<!-- ================= 문자 보내기 시트 (v2.0 · 개별/단체) ================= -->
+<div class="scrim" id="smsSheet">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="smsTitle">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="smsTitle">문자 보내기</h2>
+      <button class="icon-btn" type="button" id="closeSmsSheet" aria-label="닫기"><svg class="di" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </div>
+    <div class="sms-to" id="smsToPreview"></div>
+    <div class="field">
+      <label for="smsBody">메시지 내용</label>
+      <textarea id="smsBody" placeholder="보낼 메시지를 적어 주세요"></textarea>
+    </div>
+    <p class="caption" style="margin:0 0 12px">누르면 폰의 메시지 앱이 열려요. 내용을 한 번 더 확인하고 보내기를 눌러 주세요.</p>
+    <button class="btn primary full" id="smsOpenBtn" type="button"><svg class="di sm" aria-hidden="true"><use href="#i-sms"></use></svg>메시지 앱으로 열기</button>
+  </div>
+</div>
+
+<!-- ================= 공유로 받은 내용 저장 시트 (v2.0) ================= -->
+<div class="scrim" id="sharedSheet">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sharedTitle">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="sharedTitle"><svg class="di sm" aria-hidden="true"><use href="#i-inbox"></use></svg> 공유로 받은 내용 저장</h2>
+      <button class="icon-btn" type="button" id="closeSharedSheet" aria-label="닫기"><svg class="di" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </div>
+    <p class="caption" style="margin:0 0 8px" id="sharedFrom"></p>
+    <button class="btn primary full hidden" id="sharedJsonImportBtn" type="button">일정 JSON으로 바로 가져오기</button>
+    <div class="field" style="margin-top:10px">
+      <label for="sharedText">받은 내용</label>
+      <textarea id="sharedText" rows="5"></textarea>
+    </div>
+    <div class="field">
+      <label for="sharedTitleInput">제목 · 한 줄 요약 (선택)</label>
+      <input id="sharedTitleInput" type="text" placeholder="예: OO님 재통화 약속">
+    </div>
+    <div class="type-chips" id="sharedTypeChips">
+      <button class="tchip active" data-stype="memo" type="button">메모</button>
+      <button class="tchip" data-stype="call" type="button">전화</button>
+      <button class="tchip" data-stype="visit" type="button">약속</button>
+      <button class="tchip" data-stype="kakao" type="button">카톡</button>
+    </div>
+    <div class="q-row">
+      <input id="sharedDate" class="q-date" type="date" aria-label="날짜">
+      <input id="sharedTime" class="q-time" type="time" aria-label="시간">
+    </div>
+    <div class="grid-2">
+      <button class="btn primary" id="sharedSaveToday" type="button">오늘·할일에 저장</button>
+      <button class="btn" id="sharedSaveCust" type="button">고객 이력에 남기기</button>
+    </div>
+    <div id="sharedCustPick" class="hidden" style="margin-top:10px">
+      <div class="field">
+        <label for="sharedCustSelect">고객 선택</label>
+        <select id="sharedCustSelect"></select>
+      </div>
+      <button class="btn primary full" id="sharedCustApply" type="button">이 고객 이력에 저장</button>
     </div>
   </div>
 </div>
@@ -1920,8 +2199,33 @@ body::after {
   }
 
   var DEFAULT_CUSTOMERS = [
-    { id: 'ex1', name: '예시 고객', stage: '설계 진행', next: '오늘 오후 2시 전화', note: '예시: 필요한 정보 안내', lastContact: '', ts: 2, sample: true },
-    { id: 'ex2', name: '예시 고객 2', stage: '상담 예정', next: '내일 오전 카톡', note: '예시: 첫 상담 예약', lastContact: '', ts: 1, sample: true }
+    {
+      id: 'ex1', name: '예시 고객 A', stage: '설계 진행', next: '오늘 오후 2시 전화',
+      note: '[예시] 오전 통화 선호', phone: '010-0000-0001', address: '서울시 강남구 (예시)',
+      birthday: '05-20', lastContact: '', ts: 2, sample: true,
+      policies: [
+        { id: 'cp_ex1', name: '종합건강보험 (예시)', insurer: '예시 생명보험사', joinDate: '2025-03-10', premium: 120000, memo: '', attachments: [] }
+      ],
+      claims: [
+        { id: 'cl_ex1', date: '2026-11-18', text: '실손 통원 청구 (예시)', status: '지급 완료' }
+      ],
+      logs: [
+        { id: 'lg_ex1', date: todayStr(), type: '카톡', text: '[예시] 갱신 안내 메시지 발송' },
+        { id: 'lg_ex2', date: addDays(todayStr(), -23), type: '전화', text: '[예시] 배우자 보장 문의' }
+      ]
+    },
+    {
+      id: 'ex2', name: '예시 고객 B', stage: '상담 예정', next: '내일 오전 카톡',
+      note: '[예시] 자녀보험 상담 예정', phone: '010-0000-0002', address: '경기도 성남시 (예시)',
+      birthday: '08-05', lastContact: '', ts: 1, sample: true,
+      policies: [
+        { id: 'cp_ex2', name: '어린이보험 (예시)', insurer: '예시 손해보험사', joinDate: '2024-08-05', premium: 90000, memo: '', attachments: [] }
+      ],
+      claims: [],
+      logs: [
+        { id: 'lg_ex3', date: addDays(todayStr(), -43), type: '만남', text: '[예시] 증권 분석 설명 완료' }
+      ]
+    }
   ];
 
   var DEFAULT_POLICIES = [
@@ -2030,6 +2334,12 @@ body::after {
 
   function loadCustomers() {
     var list = loadByPrefix('cr_c_');
+    list.forEach(function (c) {
+      if (!Array.isArray(c.logs)) c.logs = [];
+      if (!Array.isArray(c.claims)) c.claims = [];
+      if (!Array.isArray(c.policies)) c.policies = [];
+      c.policies.forEach(function (p) { if (!Array.isArray(p.attachments)) p.attachments = []; });
+    });
     list.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
     return list;
   }
@@ -2144,7 +2454,9 @@ body::after {
   window.__handleBack = function () {
     var openSheets = document.querySelectorAll('.scrim.open');
     if (openSheets.length) {
-      openSheets[openSheets.length - 1].classList.remove('open');
+      var topSheet = openSheets[openSheets.length - 1];
+      if (topSheet.id === 'custDetailSheet') { closeDetailSheet(); return true; }
+      topSheet.classList.remove('open');
       return true;
     }
     if (activeTab === 'ins' && insMode !== 'summary') {
@@ -2193,8 +2505,13 @@ body::after {
   }
 
   function custLastContactDate(c) {
-    if (c.lastContact) return c.lastContact;
-    var latest = '';
+    var latest = c.lastContact || '';
+    (c.logs || []).forEach(function (l) {
+      var t = String(l.type || '');
+      if (t === '카톡' || t === '전화' || t === '만남' || t === 'call' || t === 'visit' || t === 'kakao') {
+        if (l.date && l.date > latest) latest = l.date;
+      }
+    });
     loadTodos().forEach(function (t) {
       if (t.customerId === c.id && t.done) {
         var d = todoDateOf(t);
@@ -2426,6 +2743,14 @@ body::after {
       byDate[dk].push(t);
     });
 
+    var bdayByMd = {};
+    loadCustomers().forEach(function (c) {
+      var bp = birthdayParts(c.birthday);
+      if (!bp) return;
+      if (!bdayByMd[bp.md]) bdayByMd[bp.md] = [];
+      bdayByMd[bp.md].push(c);
+    });
+
     var first = new Date(calYear, calMonth, 1);
     var startDow = first.getDay();
     var daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
@@ -2457,8 +2782,11 @@ body::after {
     grid.innerHTML = cells.map(function (c) {
       var items = byDate[c.dk] || [];
       var strong = items.filter(function (t) { return !t.done; });
-      var shown = (strong.length ? strong : items).slice(0, 4);
-      var dots = shown.map(function (t) {
+      var hasBday = !!bdayByMd[c.dk.slice(5)];
+      var shown = (strong.length ? strong : items).slice(0, hasBday ? 3 : 4);
+      var dots = '';
+      if (hasBday) dots += '<i class="cd bday"></i>';
+      dots += shown.map(function (t) {
         var meta = todoCatMeta(t.cat);
         return '<i class="cd ' + meta.cls + '"></i>';
       }).join('');
@@ -2478,12 +2806,19 @@ body::after {
 
     document.getElementById('calDayTitle').textContent = calSelected + ' (' + dowKo(calSelected) + ') 일정';
     var selItems = byDate[calSelected] || [];
-    document.getElementById('calDayCount').textContent = selItems.length + '건';
+    var selBdays = bdayByMd[calSelected.slice(5)] || [];
+    document.getElementById('calDayCount').textContent = (selItems.length + selBdays.length) + '건';
     var listEl = document.getElementById('calDayList');
-    if (!selItems.length) {
+    if (!selItems.length && !selBdays.length) {
       listEl.innerHTML = '<div class="empty-cute" style="margin-bottom:0"><span class="big">' + iconSvg('i-balloon') + '</span>이 날 등록된 일정이 없어요.</div>';
     } else {
-      listEl.innerHTML = selItems.map(function (t) { return calItemHtml(t, today); }).join('');
+      var bdayHtml = selBdays.map(function (c) {
+        var lbl = birthdayLabel(c.birthday);
+        var mm = lbl.match(/\(만 \d+세\)/);
+        var ageTxt = mm ? ' <span class="caption">' + esc(mm[0]) + '</span>' : '';
+        return '<div class="bday-row">' + iconSvg('i-balloon') + '<span><b>' + esc(c.name) + '</b>님 생일' + ageTxt + '</span></div>';
+      }).join('');
+      listEl.innerHTML = bdayHtml + selItems.map(function (t) { return calItemHtml(t, today); }).join('');
       listEl.querySelectorAll('[data-cal-done]').forEach(function (btn) {
         btn.addEventListener('click', function (ev) {
           ev.stopPropagation();
@@ -2534,16 +2869,216 @@ body::after {
   }
 
   /* ============================================================
-     TAB 3: 고객
+     TAB 3: 고객 (v2.0) — BuddyFC 스타일 카드 · 접촉·이슈 · 단체문자
      ============================================================ */
   var editingCustId = null;
   var visitCustId = null;
+  var crmFilter = 'all';
+  var crmSelectMode = false;
+  var crmSelected = {};
+
+  var LOG_TYPES = ['카톡', '전화', '만남', '메모'];
+  var CLAIM_STATUSES = ['청구 예정', '심사 중', '지급 완료'];
+
+  function normalizeCustArrays(c) {
+    if (!c) return c;
+    if (!Array.isArray(c.logs)) c.logs = [];
+    if (!Array.isArray(c.claims)) c.claims = [];
+    if (!Array.isArray(c.policies)) c.policies = [];
+    c.policies.forEach(function (p) { if (!Array.isArray(p.attachments)) p.attachments = []; });
+    return c;
+  }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function validMonthDay(mo, da) {
+    if (mo < 1 || mo > 12 || da < 1) return false;
+    var max = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][mo - 1];
+    return da <= max;
+  }
+
+  /** 생일 정규화: '1990-05-20'/'19900520' → YYYY-MM-DD, '05-20'/'5/20' → MM-DD. 잘못된 값은 null. */
+  function normBirthday(v) {
+    var s = String(v === null || v === undefined ? '' : v).trim();
+    if (!s) return '';
+    var full = s.match(/^((?:19|20)\d{2})[-.\/](\d{1,2})[-.\/](\d{1,2})$/);
+    if (!full) full = s.match(/^((?:19|20)\d{2})(\d{2})(\d{2})$/);
+    if (full) {
+      var y = Number(full[1]), mo = Number(full[2]), da = Number(full[3]);
+      if (!validMonthDay(mo, da)) return null;
+      return y + '-' + pad2(mo) + '-' + pad2(da);
+    }
+    var md = s.match(/^(\d{1,2})[-.\/](\d{1,2})$/);
+    if (md) {
+      var m2 = Number(md[1]), d2 = Number(md[2]);
+      if (!validMonthDay(m2, d2)) return null;
+      return pad2(m2) + '-' + pad2(d2);
+    }
+    return null;
+  }
+
+  function birthdayParts(b) {
+    var s = String(b || '');
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return { y: Number(s.slice(0, 4)), mm: s.slice(5, 7), dd: s.slice(8, 10), md: s.slice(5) };
+    if (/^\d{2}-\d{2}$/.test(s)) return { y: 0, mm: s.slice(0, 2), dd: s.slice(3, 5), md: s };
+    return null;
+  }
+
+  function birthdayLabel(b) {
+    var p = birthdayParts(b);
+    if (!p) return '';
+    var txt = Number(p.mm) + '월 ' + Number(p.dd) + '일';
+    if (p.y) {
+      var today = todayStr();
+      var age = Number(today.slice(0, 4)) - p.y;
+      if (today.slice(5) < p.md) age--;
+      if (age >= 0 && age < 130) txt += ' (만 ' + age + '세)';
+    }
+    return txt;
+  }
+
+  function fmtMonthlyWon(n) {
+    n = Number(n) || 0;
+    if (!n) return '';
+    if (n >= 10000) {
+      var man = Math.round(n / 1000) / 10;
+      var s = (man === Math.floor(man)) ? String(man) : man.toFixed(1);
+      return '월 ' + s + '만원';
+    }
+    return '월 ' + fmtNum(n) + '원';
+  }
 
   function stageCls(stage) {
     if (stage === '계약 완료') return 'ok';
     if (stage === '보완 필요') return 'bad';
     if (stage === '설계 진행') return 'warn';
     return 'info';
+  }
+
+  function claimTagCls(st) {
+    if (st === '지급 완료') return 'ok';
+    if (st === '심사 중') return 'warn';
+    return 'info';
+  }
+
+  function logTypeCls(t) {
+    if (t === '전화') return 'call';
+    if (t === '만남') return 'visit';
+    if (t === '카톡') return 'kakao';
+    return 'memo';
+  }
+
+  function sortedLogs(c) {
+    return (c.logs || []).slice().sort(function (a, b) {
+      var da = a.date || '', db = b.date || '';
+      if (da !== db) return da < db ? 1 : -1;
+      return String(b.id || '').localeCompare(String(a.id || ''));
+    });
+  }
+
+  function sortedClaims(c) {
+    return (c.claims || []).slice().sort(function (a, b) {
+      var da = a.date || '', db = b.date || '';
+      if (da !== db) return da < db ? 1 : -1;
+      return String(b.id || '').localeCompare(String(a.id || ''));
+    });
+  }
+
+  function custBadgeInfo(c) {
+    var lc = custLastContactDate(c);
+    var today = todayStr();
+    if (!lc) return { cls: 'stale', label: '연락 이력 없음 · 안부 추천', stale: true };
+    var diff = daysBetween(lc, today);
+    if (diff <= 0) return { cls: 'today', label: '오늘 접촉', stale: false };
+    if (diff >= 30) return { cls: 'stale', label: diff + '일 전 · 안부 추천', stale: true };
+    return { cls: 'plain', label: diff + '일 전', stale: false };
+  }
+
+  function custSearchHay(c) {
+    var parts = [c.name, c.phone, c.address, c.next, c.note, c.stage, c.birthday];
+    (c.policies || []).forEach(function (p) { parts.push(p.name, p.insurer, p.memo); });
+    (c.claims || []).forEach(function (cl) { parts.push(cl.text, cl.status); });
+    (c.logs || []).forEach(function (lg) { parts.push(lg.text, lg.type); });
+    return parts.join(' ').toLowerCase();
+  }
+
+  function custCardHtml(c) {
+    var badge = custBadgeInfo(c);
+    var selected = !!crmSelected[c.id];
+    var pols = c.policies || [];
+    var claims = sortedClaims(c);
+    var logs = sortedLogs(c);
+    var html = '';
+    html += '<div class="card cust-card' + (crmSelectMode ? ' selecting' : '') + (selected ? ' selected' : '') + '" data-ccard="' + esc(c.id) + '">';
+    html += '<div class="cust-top">';
+    if (crmSelectMode) html += '<span class="selbox" aria-hidden="true">' + iconSvg('i-check', 'sm') + '</span>';
+    html += '<div style="flex:1;min-width:0"><div class="cust-name-row">'
+      + '<h3 class="cust-name">' + esc(c.name || '이름 없음') + '</h3>'
+      + (c.sample ? '<span class="cust-tag sample">예시</span>' : '')
+      + '<button class="cust-tag stage ' + stageCls(c.stage) + '" type="button" data-cs="' + esc(c.id) + '" aria-label="진행 단계 바꾸기">' + esc(c.stage || '상담 예정') + '</button>'
+      + '</div></div>';
+    if (!crmSelectMode) html += '<span class="rec-badge ' + badge.cls + '">' + esc(badge.label) + '</span>';
+    html += '</div>';
+
+    html += '<div class="cust-info">';
+    html += '<div class="ci-row"><span class="k">전화</span><span class="v">' + (c.phone ? esc(c.phone) : '<span class="caption">연락처 없음</span>') + '</span></div>';
+    if (c.address) html += '<div class="ci-row"><span class="k">주소</span><span class="v">' + esc(c.address) + '</span></div>';
+    if (c.birthday) html += '<div class="ci-row"><span class="k">생일</span><span class="v">' + esc(birthdayLabel(c.birthday)) + '</span></div>';
+    if (c.next) html += '<div class="ci-row"><span class="k">다음 연락</span><span class="v">' + esc(c.next) + '</span></div>';
+    html += '</div>';
+    if (c.note) html += '<div class="cust-memo">' + esc(c.note) + '</div>';
+
+    html += '<div class="cust-groups">';
+    // 보험
+    html += '<div class="cg-row"><span class="cg-label ins">보험' + (pols.length > 1 ? '<span class="cnt-badge">' + pols.length + '</span>' : '') + '</span><div class="cg-items">';
+    if (!pols.length) html += '<div class="cg-line quiet">가입 보험 없음</div>';
+    else {
+      pols.slice(0, 2).forEach(function (p) {
+        var line = '<span class="b">' + esc(p.name || '보험') + '</span>';
+        if (p.joinDate) line += ' <span class="d">(' + esc(p.joinDate) + ')</span>';
+        var w = fmtMonthlyWon(p.premium);
+        if (w) line += ' <span class="d">· ' + esc(w) + '</span>';
+        if (p.attachments && p.attachments.length) line += ' <span class="d">· 증권 ' + p.attachments.length + '개</span>';
+        html += '<div class="cg-line">' + line + '</div>';
+      });
+      if (pols.length > 2) html += '<div class="cg-line quiet">외 ' + (pols.length - 2) + '건 더 있어요</div>';
+    }
+    html += '</div></div>';
+    // 청구
+    html += '<div class="cg-row"><span class="cg-label claim">청구</span><div class="cg-items">';
+    if (!claims.length) html += '<div class="cg-line quiet">청구 이력 없음</div>';
+    else {
+      var cl = claims[0];
+      html += '<div class="cg-line"><span class="b">' + esc(cl.text || '청구') + '</span>'
+        + (cl.date ? ' <span class="d">(' + esc(cl.date) + ')</span>' : '')
+        + (cl.status ? ' <span class="d">· ' + esc(cl.status) + '</span>' : '') + '</div>';
+      if (claims.length > 1) html += '<div class="cg-line quiet">외 ' + (claims.length - 1) + '건 더 있어요</div>';
+    }
+    html += '</div></div>';
+    // 이력
+    html += '<div class="cg-row"><span class="cg-label hist">이력</span><div class="cg-items">';
+    if (!logs.length) html += '<div class="cg-line quiet">아직 이력이 없어요</div>';
+    else {
+      logs.slice(0, 2).forEach(function (lg) {
+        html += '<div class="cg-line"><span class="b">[' + esc(lg.type || '메모') + ']</span> <span class="d">' + esc(lg.date || '') + '</span> · ' + esc(lg.text || '') + '</div>';
+      });
+      if (logs.length > 2) html += '<div class="cg-line quiet">외 ' + (logs.length - 2) + '건 (상세에서 모두 보기)</div>';
+    }
+    html += '</div></div>';
+    html += '</div>';
+
+    if (!crmSelectMode) {
+      html += '<div class="cust-cta">'
+        + '<button class="btn call-btn" type="button" data-dial="' + esc(c.id) + '">' + iconSvg('i-phone', 'sm') + '전화</button>'
+        + '<button class="btn sms-btn" type="button" data-sms="' + esc(c.id) + '">' + iconSvg('i-sms', 'sm') + '문자</button>'
+        + '</div>'
+        + '<div class="cust-actions">'
+        + '<button class="btn issue-btn" type="button" data-issue="' + esc(c.id) + '">＋ 접촉·이슈</button>'
+        + '<button class="btn" type="button" data-ce="' + esc(c.id) + '">상세·수정</button>'
+        + '</div>';
+    }
+    html += '</div>';
+    return html;
   }
 
   function renderCrm() {
@@ -2562,46 +3097,47 @@ body::after {
       return '<span class="stage-pill ' + stageCls(s) + '">' + esc(s) + ' ' + (counts[s] || 0) + '</span>';
     }).join('');
 
+    var tg = document.getElementById('crmSelectToggle');
+    if (tg) {
+      tg.textContent = crmSelectMode ? '선택 끝내기' : '단체문자 선택';
+      tg.classList.toggle('active', crmSelectMode);
+    }
+    var hint = document.getElementById('crmModeHint');
+    if (hint) hint.textContent = crmSelectMode ? '고객 카드를 눌러 선택하세요' : '여러 명에게 한 번에 문자 보내기';
+
+    document.querySelectorAll('#crmFilters [data-cfilter]').forEach(function (b) {
+      b.classList.toggle('active', (b.getAttribute('data-cfilter') || 'all') === crmFilter);
+    });
+
     var box = document.getElementById('crmList');
     if (!all.length) {
       box.innerHTML = '<div class="card empty">아직 등록된 고객이 없어요.<br>위의 「＋ 고객」 버튼으로 첫 고객을 추가해 보세요.</div>';
+      updateGroupBar();
       return;
     }
     var list = all.filter(function (c) {
+      if (crmFilter === 'insured' && !(c.policies && c.policies.length)) return false;
+      if (crmFilter === 'claims' && !(c.claims && c.claims.length)) return false;
+      if (crmFilter === 'stale' && !custBadgeInfo(c).stale) return false;
       if (!q) return true;
-      var hay = ((c.name || '') + ' ' + (c.next || '') + ' ' + (c.note || '') + ' ' + (c.stage || '')).toLowerCase();
-      return hay.indexOf(q) >= 0;
+      return custSearchHay(c).indexOf(q) >= 0;
     });
     if (!list.length) {
-      box.innerHTML = '<div class="card empty">「' + esc((searchEl ? searchEl.value : '').trim()) + '」 검색 결과가 없어요.</div>';
+      var msg;
+      if (q) msg = '「' + esc((searchEl ? searchEl.value : '').trim()) + '」 검색 결과가 없어요.';
+      else if (crmFilter === 'insured') msg = '가입 보험을 등록한 고객이 없어요.';
+      else if (crmFilter === 'claims') msg = '청구 이력이 있는 고객이 없어요.';
+      else if (crmFilter === 'stale') msg = '30일 넘게 연락이 없는 고객이 없어요. 모두 잘 챙기고 있어요!';
+      else msg = '조건에 맞는 고객이 없어요.';
+      box.innerHTML = '<div class="card empty">' + msg + '</div>';
+      updateGroupBar();
       return;
     }
-    box.innerHTML = list.map(function (c) {
-      var lc = custLastContactDate(c);
-      var lcTxt = lc ? fmtShortDate(lc) + ' (' + dateRelLabel(lc, todayStr()) + ')' : '아직 없음';
-      return '<div class="card cust-card">'
-        + '<div class="card-head">'
-        + '<h3 class="card-title">' + esc(c.name) + '</h3>'
-        + '<button class="tag tag-btn ' + stageCls(c.stage) + '" type="button" data-cs="' + esc(c.id) + '" aria-label="상태 변경">' + esc(c.stage) + '</button>'
-        + '</div>'
-        + '<div class="cust-meta">'
-        + '<div class="cust-row"><span class="k">다음 연락</span><span>' + (c.next ? esc(c.next) : '<span class="caption">없음</span>') + '</span></div>'
-        + '<div class="cust-row"><span class="k">마지막 연락</span><span>' + esc(lcTxt) + '</span></div>'
-        + (c.note ? '<div class="cust-row"><span class="k">메모</span><span>' + esc(c.note) + '</span></div>' : '')
-        + '</div>'
-        + '<div class="cust-quick">'
-        + '<button class="btn call-btn" type="button" data-call="' + esc(c.id) + '">' + iconSvg('i-phone') + '전화 할일 추가</button>'
-        + '<button class="btn visit-btn" type="button" data-visit="' + esc(c.id) + '">' + iconSvg('i-visit') + '약속 잡기</button>'
-        + '</div>'
-        + '<div class="cust-actions">'
-        + '<button class="btn" type="button" data-ce="' + esc(c.id) + '">수정</button>'
-        + '<button class="btn danger" type="button" data-cd="' + esc(c.id) + '">삭제</button>'
-        + '</div>'
-        + '</div>';
-    }).join('');
+    box.innerHTML = list.map(custCardHtml).join('');
 
     box.querySelectorAll('[data-cs]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
+      btn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
         var id = btn.getAttribute('data-cs');
         var obj = storeJson('cr_c_' + id, null);
         if (!obj) return;
@@ -2612,64 +3148,541 @@ body::after {
         showToast(obj.stage + ' 단계로 바꿨어요');
       });
     });
-    box.querySelectorAll('[data-call]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var id = btn.getAttribute('data-call');
-        var c = storeJson('cr_c_' + id, null);
+    box.querySelectorAll('[data-dial]').forEach(function (btn) {
+      btn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        var c = storeJson('cr_c_' + btn.getAttribute('data-dial'), null);
         if (!c) return;
-        var tid = newId('t_');
-        saveTodo({
-          id: tid,
-          text: c.name + '님께 전화하기',
-          cat: 'call',
-          date: todayStr(),
-          time: '',
-          due: '',
-          note: '',
-          customerId: c.id,
-          customerName: c.name,
-          source: '고객',
-          sample: !!c.sample,
-          done: false,
-          createdAt: Date.now()
-        });
-        refreshAll();
-        showToast(c.name + '님 전화 할일을 오늘에 추가했어요');
+        if (!c.phone || !c.phone.trim()) { showToast('연락처가 없어요. 「상세·수정」에서 적어 주세요'); return; }
+        if (androidStore && typeof androidStore.dial === 'function') {
+          try { androidStore.dial(c.phone); return; } catch (e) {}
+        }
+        showToast('전화 앱은 폰에서 열려요');
       });
     });
-    box.querySelectorAll('[data-visit]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var id = btn.getAttribute('data-visit');
-        var c = storeJson('cr_c_' + id, null);
+    box.querySelectorAll('[data-sms]').forEach(function (btn) {
+      btn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        var c = storeJson('cr_c_' + btn.getAttribute('data-sms'), null);
         if (!c) return;
-        openVisitSheet(c);
+        if (!c.phone || !c.phone.trim()) { showToast('연락처가 없어요. 「상세·수정」에서 적어 주세요'); return; }
+        openSmsSheet({ kind: 'one', cust: c });
+      });
+    });
+    box.querySelectorAll('[data-issue]').forEach(function (btn) {
+      btn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        var c = storeJson('cr_c_' + btn.getAttribute('data-issue'), null);
+        if (c) openContactSheet(c);
       });
     });
     box.querySelectorAll('[data-ce]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var id = btn.getAttribute('data-ce');
-        var obj = storeJson('cr_c_' + id, null);
-        if (obj) openCustSheet(obj);
+      btn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        openDetailSheet(btn.getAttribute('data-ce'));
       });
     });
-    box.querySelectorAll('[data-cd]').forEach(function (btn) {
+    box.querySelectorAll('[data-ccard]').forEach(function (card) {
+      card.addEventListener('click', function () {
+        if (!crmSelectMode) return;
+        var id = card.getAttribute('data-ccard');
+        if (crmSelected[id]) delete crmSelected[id];
+        else crmSelected[id] = true;
+        renderCrm();
+      });
+    });
+    updateGroupBar();
+  }
+
+  function updateGroupBar() {
+    var bar = document.getElementById('crmGroupBar');
+    if (!bar) return;
+    var all = loadCustomers();
+    var sel = all.filter(function (c) { return !!crmSelected[c.id]; });
+    var withPhone = sel.filter(function (c) { return !!(c.phone && c.phone.trim()); });
+    var info = sel.length + '명 선택';
+    if (sel.length && withPhone.length !== sel.length) info += ' (연락처 ' + withPhone.length + '명)';
+    document.getElementById('crmGroupInfo').textContent = info;
+    document.getElementById('crmGroupSendBtn').disabled = withPhone.length === 0;
+    bar.classList.toggle('hidden', !crmSelectMode);
+  }
+
+  // ---- 접촉·이슈 빠른 추가 ----
+  var contactCustId = null;
+  var contactType = '카톡';
+
+  function openContactSheet(cust) {
+    if (!cust) return;
+    contactCustId = cust.id;
+    contactType = '카톡';
+    document.getElementById('contactTitle').textContent = cust.name + '님 접촉·이슈 추가';
+    document.querySelectorAll('#contactTypeChips .tchip').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-ctype') === '카톡');
+    });
+    document.getElementById('contactDate').value = todayStr();
+    document.getElementById('contactText').value = '';
+    document.getElementById('contactClaimStatus').value = '심사 중';
+    document.getElementById('claimStatusField').classList.add('hidden');
+    document.getElementById('contactSheet').classList.add('open');
+  }
+
+  function saveContactIssue() {
+    var cust = storeJson('cr_c_' + contactCustId, null);
+    if (!cust) return;
+    normalizeCustArrays(cust);
+    var text = document.getElementById('contactText').value.trim();
+    if (!text) { showToast('내용을 적어 주세요'); return; }
+    var date = document.getElementById('contactDate').value || todayStr();
+    if (contactType === '청구') {
+      cust.claims.push({
+        id: newId('cl_'), date: date, text: text,
+        status: document.getElementById('contactClaimStatus').value || '심사 중'
+      });
+    } else {
+      cust.logs.push({ id: newId('lg_'), date: date, type: contactType, text: text });
+      if (contactType === '전화' || contactType === '만남' || contactType === '카톡') {
+        if (!cust.lastContact || date > cust.lastContact) cust.lastContact = date;
+      }
+    }
+    storeSet('cr_c_' + cust.id, JSON.stringify(cust));
+    document.getElementById('contactSheet').classList.remove('open');
+    refreshAll();
+    if (detailId === cust.id && document.getElementById('custDetailSheet').classList.contains('open')) {
+      detailCust = normalizeCustArrays(JSON.parse(JSON.stringify(cust)));
+      renderDetail();
+    }
+    showToast(contactType === '청구' ? '청구 이력을 추가했어요' : '접촉 기록을 추가했어요');
+  }
+
+  // ---- 문자 보내기 시트 (개별·단체) ----
+  var smsMode = null;
+
+  function openSmsSheet(mode) {
+    smsMode = mode;
+    document.getElementById('smsTitle').textContent = mode.kind === 'group' ? '단체문자 보내기' : '문자 보내기';
+    if (mode.kind === 'one') {
+      var c = mode.cust;
+      document.getElementById('smsToPreview').innerHTML = '<b>' + esc(c.name) + '</b> <span class="caption">' + esc(c.phone) + '</span>';
+      document.getElementById('smsBody').value = '안녕하세요, ' + c.name + '님! ';
+    } else {
+      var list = mode.custs;
+      document.getElementById('smsToPreview').innerHTML = '<b>' + list.length + '명에게 보내기</b>'
+        + '<div class="to-list">' + list.map(function (x) { return esc(x.name) + ' ' + esc(x.phone); }).join(' · ') + '</div>';
+      document.getElementById('smsBody').value = '안녕하세요, 고객님! ';
+    }
+    document.getElementById('smsSheet').classList.add('open');
+  }
+
+  function sendSmsFromSheet() {
+    if (!smsMode) return;
+    var body = document.getElementById('smsBody').value || '';
+    var ok = false;
+    if (androidStore) {
+      try {
+        if (smsMode.kind === 'group' && typeof androidStore.smsMany === 'function') {
+          ok = androidStore.smsMany(smsMode.custs.map(function (c) { return c.phone; }).join(';'), body) !== false;
+        } else if (smsMode.kind === 'one' && typeof androidStore.smsOne === 'function') {
+          ok = androidStore.smsOne(smsMode.cust.phone, body) !== false;
+        }
+      } catch (e) { ok = false; }
+    }
+    if (ok) {
+      document.getElementById('smsSheet').classList.remove('open');
+      showToast('메시지 앱으로 열었어요. 보내기를 눌러 주세요');
+      return;
+    }
+    if (!androidStore) {
+      try {
+        var p = smsMode.kind === 'one' ? smsMode.cust.phone : smsMode.custs[0].phone;
+        window.location.href = 'sms:' + encodeURIComponent(p) + '?body=' + encodeURIComponent(body);
+        document.getElementById('smsSheet').classList.remove('open');
+        return;
+      } catch (e2) {}
+    }
+    showToast('문자 앱을 열지 못했어요');
+  }
+
+  // ---- 고객 상세·수정 시트 ----
+  var detailId = null;
+  var detailCust = null;
+  var detailPolEditId = null;   // null | 'new' | 보험 id
+  var detailPolDraft = null;
+
+  function detailVal(id) {
+    var e = document.getElementById(id);
+    return e ? String(e.value || '').trim() : '';
+  }
+
+  function findDetailPol(id) {
+    if (!detailCust) return null;
+    for (var i = 0; i < detailCust.policies.length; i++) if (detailCust.policies[i].id === id) return detailCust.policies[i];
+    return null;
+  }
+
+  function detailPolByKey(key) {
+    if (key === 'new') return detailPolDraft;
+    return findDetailPol(key);
+  }
+
+  function openDetailSheet(id) {
+    var c = storeJson('cr_c_' + id, null);
+    if (!c) return;
+    detailId = id;
+    detailCust = normalizeCustArrays(JSON.parse(JSON.stringify(c)));
+    detailPolEditId = null;
+    detailPolDraft = null;
+    document.getElementById('detailTitle').textContent = (detailCust.name || '고객') + ' 상세·수정';
+    renderDetail();
+    document.getElementById('custDetailSheet').classList.add('open');
+  }
+
+  function syncDetailBasics(showWarn) {
+    if (!detailCust) return false;
+    var name = detailVal('dName');
+    if (!name) { if (showWarn) showToast('고객명을 입력해 주세요'); return false; }
+    var bRaw = detailVal('dBirthday');
+    var bNorm = normBirthday(bRaw);
+    if (bRaw && bNorm === null) { if (showWarn) showToast('생일은 1990-05-20 또는 05-20 형식으로 적어 주세요'); return false; }
+    detailCust.name = name;
+    detailCust.phone = detailVal('dPhone');
+    detailCust.address = detailVal('dAddress');
+    detailCust.birthday = bNorm || '';
+    detailCust.stage = detailVal('dStage') || detailCust.stage || '상담 예정';
+    detailCust.next = detailVal('dNext');
+    detailCust.note = detailVal('dNote');
+    return true;
+  }
+
+  function saveDetailCust() {
+    if (!detailCust) return;
+    storeSet('cr_c_' + detailCust.id, JSON.stringify(detailCust));
+    refreshAll();
+  }
+
+  function commitDetail(showWarn) {
+    if (!syncDetailBasics(showWarn)) return false;
+    saveDetailCust();
+    return true;
+  }
+
+  function readPolForm() {
+    return {
+      name: detailVal('dpName') || '보험',
+      insurer: detailVal('dpInsurer'),
+      joinDate: detailVal('dpJoin'),
+      premium: Number(detailVal('dpPremium')) || 0,
+      memo: detailVal('dpMemo')
+    };
+  }
+
+  function capturePolForm() {
+    if (!detailPolEditId) return;
+    var data = readPolForm();
+    var target = detailPolEditId === 'new' ? detailPolDraft : findDetailPol(detailPolEditId);
+    if (!target) return;
+    target.name = data.name;
+    target.insurer = data.insurer;
+    target.joinDate = data.joinDate;
+    target.premium = data.premium;
+    target.memo = data.memo;
+  }
+
+  function closeDetailSheet() {
+    if (detailCust) {
+      if (syncDetailBasics(false)) saveDetailCust();
+    }
+    document.getElementById('custDetailSheet').classList.remove('open');
+    detailId = null;
+    detailCust = null;
+    detailPolEditId = null;
+    detailPolDraft = null;
+  }
+
+  function renderDetail() {
+    if (!detailCust) return;
+    var c = detailCust;
+    var body = document.getElementById('detailBody');
+    var html = '';
+    if (c.sample) html += '<div class="detail-note" style="margin-bottom:8px">예시 고객이에요. 「저장」을 누르면 실제 고객으로 바뀌어요.</div>';
+
+    // 기본 정보
+    html += '<section class="detail-sec">'
+      + '<h3 class="detail-h">기본 정보</h3>'
+      + '<div class="field"><label for="dName">이름</label><input id="dName" type="text" value="' + esc(c.name || '') + '" placeholder="예: 예시 고객"></div>'
+      + '<div class="grid-2">'
+      + '<div class="field"><label for="dPhone">전화</label><input id="dPhone" type="tel" inputmode="tel" value="' + esc(c.phone || '') + '" placeholder="010-0000-0000"></div>'
+      + '<div class="field"><label for="dBirthday">생일</label><input id="dBirthday" type="text" value="' + esc(c.birthday || '') + '" placeholder="1990-05-20 또는 05-20"></div>'
+      + '</div>'
+      + '<div class="field"><label for="dAddress">주소</label><input id="dAddress" type="text" value="' + esc(c.address || '') + '" placeholder="예: 서울시 강남구"></div>'
+      + '<div class="grid-2">'
+      + '<div class="field"><label for="dStage">진행 단계</label><select id="dStage">' + STAGES.map(function (s) { return '<option value="' + esc(s) + '"' + ((c.stage || '상담 예정') === s ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('') + '</select></div>'
+      + '<div class="field"><label for="dNext">다음 연락</label><input id="dNext" type="text" value="' + esc(c.next || '') + '" placeholder="예: 내일 오전 카톡"></div>'
+      + '</div>'
+      + '<div class="field"><label for="dNote">메모 · 연락 선호</label><textarea id="dNote" placeholder="예: 오전 통화 선호">' + esc(c.note || '') + '</textarea></div>'
+      + '<p class="detail-note">생일을 적으면 캘린더에 매년 자동으로 표시돼요.</p>'
+      + '</section>';
+
+    // 보유 보험
+    html += '<section class="detail-sec"><h3 class="detail-h">보유 보험 <span class="cnt-badge">' + c.policies.length + '</span><button class="mini-btn" id="detailAddPolBtn" type="button">＋ 보험 추가</button></h3>';
+    if (!c.policies.length && detailPolEditId !== 'new') html += '<div class="detail-empty">아직 등록된 보험이 없어요.</div>';
+    c.policies.forEach(function (p) {
+      if (detailPolEditId === p.id) return;
+      html += '<div class="detail-row"><div class="dr-main">'
+        + '<div class="dr-top">' + esc(p.name || '보험') + (p.insurer ? ' <span class="caption">' + esc(p.insurer) + '</span>' : '') + '</div>'
+        + '<div class="dr-sub">' + (p.joinDate ? '가입 ' + esc(p.joinDate) + ' · ' : '') + esc(fmtMonthlyWon(p.premium) || '보험료 미입력') + (p.memo ? ' · ' + esc(p.memo) : '') + '</div>';
+      if (p.attachments && p.attachments.length) {
+        html += '<div class="att-list">' + p.attachments.map(function (a, ai) {
+          return '<button class="att-chip" type="button" data-open-att="' + esc(p.id) + '" data-att-i="' + ai + '">' + iconSvg('i-clip', 'sm') + '<span class="nm">' + esc(a.name || '증권 파일') + '</span></button>';
+        }).join('') + '</div>';
+      }
+      html += '</div>'
+        + '<button class="dr-mini" type="button" data-edit-pol="' + esc(p.id) + '">수정</button>'
+        + '<button class="dr-x" type="button" data-del-pol="' + esc(p.id) + '" aria-label="보험 삭제">' + iconSvg('i-x', 'sm') + '</button>'
+        + '</div>';
+    });
+    if (detailPolEditId) {
+      var src = detailPolEditId === 'new' ? detailPolDraft : findDetailPol(detailPolEditId);
+      var attKey = detailPolEditId;
+      if (src) {
+        html += '<div class="pol-form" id="polForm">'
+          + '<div class="grid-2">'
+          + '<div class="field"><label for="dpName">상품명</label><input id="dpName" type="text" value="' + esc(src.name || '') + '" placeholder="예: 종합건강보험"></div>'
+          + '<div class="field"><label for="dpJoin">가입일</label><input id="dpJoin" type="date" value="' + esc(src.joinDate || '') + '"></div>'
+          + '</div>'
+          + '<div class="grid-2">'
+          + '<div class="field"><label for="dpPremium">월 보험료 (원)</label><input id="dpPremium" type="number" inputmode="numeric" value="' + (Number(src.premium) || '') + '" placeholder="예: 120000"></div>'
+          + '<div class="field"><label for="dpInsurer">보험사 (선택)</label><input id="dpInsurer" type="text" value="' + esc(src.insurer || '') + '" placeholder="예: 예시 생명보험사"></div>'
+          + '</div>'
+          + '<div class="field"><label for="dpMemo">메모 (선택)</label><input id="dpMemo" type="text" value="' + esc(src.memo || '') + '" placeholder="예: 3대 질병 중심"></div>';
+        var srcAtts = src.attachments || [];
+        if (srcAtts.length) {
+          html += '<div class="att-list">' + srcAtts.map(function (a, ai) {
+            return '<button class="att-chip" type="button" data-open-att="' + esc(attKey) + '" data-att-i="' + ai + '">' + iconSvg('i-clip', 'sm') + '<span class="nm">' + esc(a.name || '증권 파일') + '</span></button>'
+              + '<button class="att-chip rem" type="button" data-rm-att="' + ai + '" aria-label="첨부 빼기">' + iconSvg('i-x', 'sm') + '빼기</button>';
+          }).join('') + '</div>';
+        }
+        html += '<div class="grid-2">'
+          + '<button class="btn" type="button" id="polAttachBtn">' + iconSvg('i-clip', 'sm') + '증권 파일 추가</button>'
+          + '<button class="btn primary" type="button" id="polSaveBtn">보험 저장</button>'
+          + '</div>'
+          + '<button class="btn" type="button" id="polCancelBtn" style="width:100%;margin-top:8px">닫기</button>'
+          + '<p class="detail-note">증권 PDF·사진은 폰 앱에서 파일 선택기로 고를 수 있어요. 파일은 이 폰에만 보관돼요.</p>'
+          + '</div>';
+      }
+    }
+    html += '</section>';
+
+    // 청구 이력
+    html += '<section class="detail-sec"><h3 class="detail-h">청구 이력 <span class="cnt-badge">' + c.claims.length + '</span></h3>';
+    if (!c.claims.length) html += '<div class="detail-empty">아직 청구 이력이 없어요.</div>';
+    sortedClaims(c).forEach(function (cl) {
+      html += '<div class="detail-row"><div class="dr-main">'
+        + '<div class="dr-top">' + esc(cl.text || '청구') + ' <span class="tag ' + claimTagCls(cl.status) + '">' + esc(cl.status || '심사 중') + '</span></div>'
+        + '<div class="dr-sub">' + esc(cl.date || '') + '</div></div>'
+        + '<button class="dr-x" type="button" data-del-claim="' + esc(cl.id) + '" aria-label="청구 삭제">' + iconSvg('i-x', 'sm') + '</button></div>';
+    });
+    html += '<div class="claim-form">'
+      + '<div class="field"><label for="dcText">청구 내용</label><input id="dcText" type="text" placeholder="예: 실손 통원 청구"></div>'
+      + '<div class="grid-2">'
+      + '<div class="field"><label for="dcDate">청구일</label><input id="dcDate" type="date" value="' + todayStr() + '"></div>'
+      + '<div class="field"><label for="dcStatus">상태</label><select id="dcStatus">' + CLAIM_STATUSES.map(function (s) { return '<option value="' + esc(s) + '"' + (s === '심사 중' ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('') + '</select></div>'
+      + '</div>'
+      + '<button class="btn primary full" id="detailAddClaimBtn" type="button">청구 이력 추가</button>'
+      + '</div>';
+    html += '</section>';
+
+    // 연락·접촉 이력
+    html += '<section class="detail-sec"><h3 class="detail-h">연락·접촉 이력 <span class="cnt-badge">' + c.logs.length + '</span><button class="mini-btn" id="detailAddLogBtn" type="button">＋ 접촉·이슈</button></h3>';
+    var logs = sortedLogs(c);
+    if (!logs.length) html += '<div class="detail-empty">아직 기록이 없어요. 「＋ 접촉·이슈」로 카톡·전화·만남을 남겨 보세요.</div>';
+    logs.forEach(function (lg) {
+      html += '<div class="detail-row"><div class="dr-main">'
+        + '<div class="dr-top"><span class="tag ' + logTypeCls(lg.type) + '">' + esc(lg.type || '메모') + '</span> <span class="caption">' + esc(lg.date || '') + '</span></div>'
+        + '<div class="dr-sub">' + esc(lg.text || '') + '</div></div>'
+        + '<button class="dr-x" type="button" data-del-log="' + esc(lg.id) + '" aria-label="이력 삭제">' + iconSvg('i-x', 'sm') + '</button></div>';
+    });
+    html += '</section>';
+
+    html += '<div class="detail-tools">'
+      + '<button class="btn" type="button" id="detailCallTodoBtn">' + iconSvg('i-phone', 'sm') + '전화 할일 추가</button>'
+      + '<button class="btn" type="button" id="detailVisitBtn">' + iconSvg('i-visit', 'sm') + '약속 잡기</button>'
+      + '</div>';
+
+    body.innerHTML = html;
+    bindDetailEvents();
+  }
+
+  function bindDetailEvents() {
+    var body = document.getElementById('detailBody');
+    if (!body) return;
+    var addPol = document.getElementById('detailAddPolBtn');
+    if (addPol) addPol.addEventListener('click', function () {
+      syncDetailBasics(false);
+      detailPolEditId = 'new';
+      detailPolDraft = { id: newId('cp_'), name: '', insurer: '', joinDate: todayStr(), premium: 0, memo: '', attachments: [] };
+      renderDetail();
+      var el = document.getElementById('dpName');
+      if (el && el.focus) el.focus();
+    });
+    body.querySelectorAll('[data-edit-pol]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var id = btn.getAttribute('data-cd');
-        var obj = storeJson('cr_c_' + id, null);
-        if (!obj) return;
-        openConfirm('고객 삭제', '「' + obj.name + '」 고객을 삭제할까요?', function () {
-          storeDel('cr_c_' + id);
-          refreshAll();
-          showToast('삭제했어요');
+        syncDetailBasics(false);
+        detailPolDraft = null;
+        detailPolEditId = btn.getAttribute('data-edit-pol');
+        renderDetail();
+      });
+    });
+    body.querySelectorAll('[data-del-pol]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var pid = btn.getAttribute('data-del-pol');
+        var p = findDetailPol(pid);
+        if (!p) return;
+        openConfirm('보험 삭제', '「' + (p.name || '보험') + '」을(를) 고객 보험에서 뺄까요?', function () {
+          if (!syncDetailBasics(false)) return;
+          detailCust.policies = detailCust.policies.filter(function (x) { return x.id !== pid; });
+          if (detailPolEditId === pid) { detailPolEditId = null; detailPolDraft = null; }
+          saveDetailCust();
+          renderDetail();
+          showToast('보험을 삭제했어요');
         });
       });
     });
+    var polSave = document.getElementById('polSaveBtn');
+    if (polSave) polSave.addEventListener('click', function () {
+      if (!syncDetailBasics(false)) return;
+      capturePolForm();
+      if (!detailPolEditId) return;
+      if (detailPolEditId === 'new' && detailPolDraft) {
+        detailCust.policies.push(detailPolDraft);
+      }
+      detailPolEditId = null;
+      detailPolDraft = null;
+      saveDetailCust();
+      renderDetail();
+      showToast('보험 정보를 저장했어요');
+    });
+    var polCancel = document.getElementById('polCancelBtn');
+    if (polCancel) polCancel.addEventListener('click', function () {
+      detailPolEditId = null;
+      detailPolDraft = null;
+      renderDetail();
+    });
+    var polAttach = document.getElementById('polAttachBtn');
+    if (polAttach) polAttach.addEventListener('click', function () {
+      capturePolForm();
+      if (androidStore && typeof androidStore.pickAttachment === 'function') {
+        try { androidStore.pickAttachment(); showToast('증권 파일을 골라 주세요'); return; } catch (e) {}
+      }
+      showToast('증권 파일 첨부는 폰 앱에서 할 수 있어요');
+    });
+    body.querySelectorAll('[data-open-att]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-open-att');
+        var idx = Number(btn.getAttribute('data-att-i')) || 0;
+        var p = detailPolByKey(key);
+        var att = p && p.attachments ? p.attachments[idx] : null;
+        if (!att) return;
+        if (androidStore && typeof androidStore.openAttachment === 'function') {
+          try { androidStore.openAttachment(att.uri, att.mime || ''); return; } catch (e) {}
+        }
+        showToast('첨부 파일은 폰 앱에서 열려요');
+      });
+    });
+    body.querySelectorAll('[data-rm-att]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        capturePolForm();
+        var idx = Number(btn.getAttribute('data-rm-att')) || 0;
+        var target = detailPolEditId === 'new' ? detailPolDraft : findDetailPol(detailPolEditId || '');
+        if (!target || !target.attachments) return;
+        target.attachments.splice(idx, 1);
+        renderDetail();
+        showToast('첨부를 뺐어요');
+      });
+    });
+    var addClaim = document.getElementById('detailAddClaimBtn');
+    if (addClaim) addClaim.addEventListener('click', function () {
+      var text = detailVal('dcText');
+      if (!text) { showToast('청구 내용을 적어 주세요'); return; }
+      if (!syncDetailBasics(false)) return;
+      detailCust.claims.push({
+        id: newId('cl_'),
+        date: detailVal('dcDate') || todayStr(),
+        text: text,
+        status: detailVal('dcStatus') || '심사 중'
+      });
+      saveDetailCust();
+      renderDetail();
+      showToast('청구 이력을 추가했어요');
+    });
+    body.querySelectorAll('[data-del-claim]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var cid = btn.getAttribute('data-del-claim');
+        openConfirm('청구 이력 삭제', '이 청구 이력을 삭제할까요?', function () {
+          if (!syncDetailBasics(false)) return;
+          detailCust.claims = detailCust.claims.filter(function (x) { return x.id !== cid; });
+          saveDetailCust();
+          renderDetail();
+          showToast('청구 이력을 삭제했어요');
+        });
+      });
+    });
+    var addLog = document.getElementById('detailAddLogBtn');
+    if (addLog) addLog.addEventListener('click', function () {
+      if (!commitDetail(true)) return;
+      var cust = storeJson('cr_c_' + detailId, null);
+      if (cust) openContactSheet(cust);
+    });
+    body.querySelectorAll('[data-del-log]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var lid = btn.getAttribute('data-del-log');
+        openConfirm('이력 삭제', '이 접촉 기록을 삭제할까요?', function () {
+          if (!syncDetailBasics(false)) return;
+          detailCust.logs = detailCust.logs.filter(function (x) { return x.id !== lid; });
+          saveDetailCust();
+          renderDetail();
+          showToast('이력을 삭제했어요');
+        });
+      });
+    });
+    var callTodo = document.getElementById('detailCallTodoBtn');
+    if (callTodo) callTodo.addEventListener('click', function () {
+      if (!commitDetail(true)) return;
+      addCallTodoFor(detailCust);
+    });
+    var visitBtn = document.getElementById('detailVisitBtn');
+    if (visitBtn) visitBtn.addEventListener('click', function () {
+      if (!commitDetail(true)) return;
+      openVisitSheet(detailCust);
+    });
+  }
+
+  function addCallTodoFor(c) {
+    saveTodo({
+      id: newId('t_'),
+      text: c.name + '님께 전화하기',
+      cat: 'call',
+      date: todayStr(),
+      time: '',
+      due: '',
+      note: '',
+      customerId: c.id,
+      customerName: c.name,
+      source: '고객',
+      sample: !!c.sample,
+      done: false,
+      createdAt: Date.now()
+    });
+    refreshAll();
+    showToast(c.name + '님 전화 할일을 오늘에 추가했어요');
   }
 
   function openCustSheet(cust) {
     editingCustId = cust ? cust.id : null;
     document.getElementById('custSheetTitle').textContent = cust ? '고객 수정' : '고객 추가';
     document.getElementById('cName').value = cust ? (cust.name || '') : '';
+    document.getElementById('cPhone').value = cust ? (cust.phone || '') : '';
+    document.getElementById('cAddress').value = cust ? (cust.address || '') : '';
+    document.getElementById('cBirthday').value = cust ? (cust.birthday || '') : '';
     var stageEl = document.getElementById('cStage');
     stageEl.value = cust ? (cust.stage || '상담 예정') : '상담 예정';
     if (!stageEl.value) stageEl.value = '상담 예정';
@@ -3361,7 +4374,13 @@ body::after {
       note: raw.note ? String(raw.note) : '',
       lastContact: raw.lastContact ? String(raw.lastContact) : '',
       ts: Number(raw.ts) || Date.now(),
-      sample: false
+      sample: false,
+      phone: raw.phone ? String(raw.phone) : '',
+      address: raw.address ? String(raw.address) : '',
+      birthday: raw.birthday ? String(raw.birthday) : '',
+      logs: Array.isArray(raw.logs) ? raw.logs : [],
+      claims: Array.isArray(raw.claims) ? raw.claims : [],
+      policies: Array.isArray(raw.policies) ? raw.policies : []
     };
   }
 
@@ -3453,9 +4472,81 @@ body::after {
     return true;
   }
 
-  function pickScheduleFile() {
-    if (androidStore && typeof androidStore.pickJsonFile === 'function') {
-      try { androidStore.pickJsonFile(); return; } catch (e) {}
+  /* ---- v2.0: 통화요약 자동 가져오기 (드라이브 JSON 연결) ---- */
+  var syncInfoCache = { connected: false, name: '', auto: true, lastAt: 0, lastMsg: '' };
+
+  function readSyncInfo() {
+    if (androidStore && typeof androidStore.getSyncInfo === 'function') {
+      try {
+        var o = tryJson(androidStore.getSyncInfo());
+        if (o && typeof o === 'object') {
+          syncInfoCache = {
+            connected: !!o.connected,
+            name: String(o.name || ''),
+            auto: o.auto !== false,
+            lastAt: Number(o.lastAt) || 0,
+            lastMsg: String(o.lastMsg || '')
+          };
+        }
+      } catch (e) {}
+    }
+    return syncInfoCache;
+  }
+
+  function syncConnected() {
+    return !!readSyncInfo().connected;
+  }
+
+  function fmtSyncStamp(ms) {
+    if (!ms) return '';
+    try {
+      var d = new Date(ms);
+      return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    } catch (e) { return ''; }
+  }
+
+  function renderSyncUi() {
+    var info = readSyncInfo();
+    var connected = !!info.connected;
+    var t = document.getElementById('todayImportTitle');
+    if (t) {
+      var sub = document.getElementById('todayImportSub');
+      var go = document.getElementById('todayImportGo');
+      if (connected) {
+        t.textContent = '통화요약 자동 가져오기';
+        if (sub) sub.textContent = (info.name || '보험영업일지-일정.json') + ' · ' + (info.auto ? '앱 열 때마다 자동' : '자동 꺼짐 · 눌러서 동기화');
+        if (go) go.textContent = '지금 동기화';
+      } else {
+        t.textContent = '통화요약 일정 가져오기';
+        if (sub) sub.textContent = '통화요약 약속을 한 번에 담아요 · 한 번 고르면 자동으로 가져와요';
+        if (go) go.textContent = '파일 고르기';
+      }
+    }
+    var box = document.getElementById('syncInfoBox');
+    if (box) {
+      if (connected) {
+        var last = fmtSyncStamp(info.lastAt);
+        box.innerHTML = '<b>' + esc(info.name || '보험영업일지-일정.json') + '</b>'
+          + '<br>앱 열 때마다 자동 가져오기: <span class="' + (info.auto ? 'ok' : '') + '">' + (info.auto ? '켜짐' : '꺼짐') + '</span>'
+          + (last ? '<br>마지막 동기화: ' + esc(last) : '')
+          + (info.lastMsg ? '<br>' + esc(info.lastMsg) : '');
+      } else {
+        box.innerHTML = '연결된 파일이 없어요.<br>「파일 고르기」로 드라이브의 <b>보험영업일지-일정.json</b>을 골라 주세요.';
+      }
+    }
+    var tg = document.getElementById('syncAutoToggle');
+    if (tg) { tg.checked = connected ? !!info.auto : false; tg.disabled = !connected; }
+    var note = document.getElementById('syncAutoNote');
+    if (note) note.textContent = connected ? '새 일정·고객만 자동으로 합쳐요 (중복 없음)' : '파일을 연결하면 자동으로 켜져요';
+    var nowBtn = document.getElementById('syncNowBtn');
+    if (nowBtn) nowBtn.disabled = !connected;
+    var clr = document.getElementById('syncClearBtn');
+    if (clr) clr.classList.toggle('hidden', !connected);
+  }
+
+  function connectSyncFile() {
+    if (androidStore && typeof androidStore.pickSyncFile === 'function') {
+      try { androidStore.pickSyncFile(); return; } catch (e) {}
     }
     var inp = document.getElementById('jsonFileInput');
     if (inp) {
@@ -3466,9 +4557,158 @@ body::after {
     }
   }
 
+  function doSyncNow() {
+    if (androidStore && typeof androidStore.syncNow === 'function') {
+      if (!syncConnected()) { showToast('먼저 가져올 파일을 골라 주세요'); return; }
+      try { androidStore.syncNow(); } catch (e) {}
+      return;
+    }
+    connectSyncFile();
+  }
+
+  function pickScheduleFile() {
+    connectSyncFile();
+  }
+
   window.__onPickedJson = function (text) {
     try { importScheduleJson(text); } catch (e) { showToast('일정을 읽지 못했어요'); }
   };
+
+  window.__onSyncRefresh = function () {
+    try { renderSyncUi(); } catch (e) {}
+  };
+
+  window.__onSyncJson = function (text, forced) {
+    var ok = false, added = 0, custs = 0, skipped = 0;
+    try {
+      var raw = String(text === null || text === undefined ? '' : text).replace(/^\uFEFF/, '').trim();
+      var obj = tryJson(raw);
+      if (obj && typeof obj === 'object' && !Array.isArray(obj)) {
+        var res = mergeScheduleData(obj);
+        if (res.ok) { ok = true; added = res.addedTodos; custs = res.addedCusts; skipped = res.skipped; }
+      }
+    } catch (e) {}
+    if (androidStore && typeof androidStore.recordSyncResult === 'function') {
+      try { androidStore.recordSyncResult(added, custs, skipped, ok); } catch (e2) {}
+    }
+    renderSyncUi();
+    if (forced) {
+      if (!ok) showToast('일정 JSON 형식이 아니거나 가져올 항목이 없어요');
+      else if (added || custs) showToast('새 일정 ' + added + '건 · 고객 ' + custs + '명을 추가했어요!');
+      else showToast('새로 추가할 일정이 없어요 (이미 모두 들어 있어요)');
+    } else if (ok && (added || custs)) {
+      showToast('통화요약에서 새 일정 ' + added + '건' + (custs ? ' · 고객 ' + custs + '명' : '') + '을 자동으로 가져왔어요');
+    }
+  };
+
+  /* ---- v2.0: 증권 첨부 파일 선택 결과 ---- */
+  window.__onPickedAttachment = function (uri, name, mime) {
+    try {
+      if (!detailId || !detailCust || !detailPolEditId) { showToast('첨부할 보험을 먼저 열어 주세요'); return; }
+      var att = { uri: String(uri || ''), name: String(name || '증권 파일'), mime: String(mime || '') };
+      if (!att.uri) return;
+      if (detailPolEditId === 'new') {
+        if (!detailPolDraft) detailPolDraft = { id: newId('cp_'), name: '', insurer: '', joinDate: todayStr(), premium: 0, memo: '', attachments: [] };
+        if (!Array.isArray(detailPolDraft.attachments)) detailPolDraft.attachments = [];
+        detailPolDraft.attachments.push(att);
+        renderDetail();
+      } else {
+        capturePolForm();
+        var p = findDetailPol(detailPolEditId);
+        if (!p) return;
+        if (!Array.isArray(p.attachments)) p.attachments = [];
+        p.attachments.push(att);
+        saveDetailCust();
+        renderDetail();
+      }
+      showToast('증권 파일을 첨부했어요: ' + att.name);
+    } catch (e) { showToast('첨부하지 못했어요'); }
+  };
+
+  /* ---- v2.0: 공유로 받은 내용 빠른 저장 시트 ---- */
+  var sharedState = { raw: '', mime: '', name: '', isJson: false };
+  var sharedType = 'memo';
+
+  function openSharedSheet(text, mime, name) {
+    sharedState.raw = text;
+    sharedState.mime = mime;
+    sharedState.name = name;
+    var obj = tryJson(text);
+    var lists = obj && typeof obj === 'object' ? extractImportLists(obj) : null;
+    sharedState.isJson = !!(lists && (lists.todos.length || lists.customers.length));
+    document.getElementById('sharedText').value = text;
+    var firstLine = '';
+    text.split('\n').forEach(function (ln) { if (!firstLine && ln.trim()) firstLine = ln.trim(); });
+    firstLine = firstLine.slice(0, 60);
+    document.getElementById('sharedTitleInput').value = (sharedState.isJson && name) ? name : (firstLine || name);
+    document.getElementById('sharedFrom').textContent = name ? ('「' + name + '」에서 공유받았어요') : '다른 앱에서 공유받은 내용이에요';
+    document.getElementById('sharedJsonImportBtn').classList.toggle('hidden', !sharedState.isJson);
+    document.getElementById('sharedDate').value = todayStr();
+    document.getElementById('sharedTime').value = '';
+    document.getElementById('sharedCustPick').classList.add('hidden');
+    var custs = loadCustomers();
+    document.getElementById('sharedCustSelect').innerHTML = custs.length
+      ? custs.map(function (c) { return '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>'; }).join('')
+      : '<option value="">등록된 고객 없음</option>';
+    sharedType = 'memo';
+    document.querySelectorAll('#sharedTypeChips .tchip').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-stype') === 'memo');
+    });
+    document.getElementById('sharedSheet').classList.add('open');
+  }
+
+  window.__onSharedContent = function (text, mime, name) {
+    try { openSharedSheet(String(text || ''), String(mime || ''), String(name || '')); } catch (e) {}
+  };
+
+  function sharedTodoSave() {
+    var body = document.getElementById('sharedText').value.trim();
+    var title = document.getElementById('sharedTitleInput').value.trim();
+    if (!body && !title) { showToast('저장할 내용이 없어요'); return; }
+    if (!title) title = body.split('\n')[0].slice(0, 60);
+    saveTodo({
+      id: newId('t_'),
+      text: title,
+      cat: sharedType,
+      date: document.getElementById('sharedDate').value || todayStr(),
+      time: document.getElementById('sharedTime').value || '',
+      due: '',
+      note: body === title ? '' : body.slice(0, 800),
+      customerId: '',
+      customerName: '',
+      source: '공유',
+      sample: false,
+      done: false,
+      createdAt: Date.now()
+    });
+    document.getElementById('sharedSheet').classList.remove('open');
+    refreshAll();
+    showToast('공유 내용을 저장했어요');
+  }
+
+  function sharedCustApply() {
+    var cid = document.getElementById('sharedCustSelect').value;
+    if (!cid) { showToast('고객이 없어요. 먼저 고객을 추가해 주세요'); return; }
+    var cust = storeJson('cr_c_' + cid, null);
+    if (!cust) return;
+    normalizeCustArrays(cust);
+    var body = document.getElementById('sharedText').value.trim();
+    var title = document.getElementById('sharedTitleInput').value.trim();
+    if (!title) title = (body.split('\n')[0] || '').slice(0, 60);
+    if (!title) { showToast('저장할 내용이 없어요'); return; }
+    var text2 = (body && body !== title) ? (title + ' — ' + body.slice(0, 500)) : title;
+    var typeMap = { memo: '메모', call: '전화', visit: '만남', kakao: '카톡' };
+    var type = typeMap[sharedType] || '메모';
+    var date = document.getElementById('sharedDate').value || todayStr();
+    cust.logs.push({ id: newId('lg_'), date: date, type: type, text: text2 });
+    if (type === '전화' || type === '만남' || type === '카톡') {
+      if (!cust.lastContact || date > cust.lastContact) cust.lastContact = date;
+    }
+    storeSet('cr_c_' + cust.id, JSON.stringify(cust));
+    document.getElementById('sharedSheet').classList.remove('open');
+    refreshAll();
+    showToast(cust.name + '님 이력에 저장했어요');
+  }
 
   function renderBackupInfo() {
     var el = document.getElementById('backupInfo');
@@ -3500,6 +4740,7 @@ body::after {
     renderLogs();
     renderBackupInfo();
     renderStorageInfo();
+    renderSyncUi();
     runCalc();
   }
 
@@ -3627,22 +4868,26 @@ body::after {
     document.getElementById('custSheet').classList.remove('open');
   });
   document.getElementById('saveCustBtn').addEventListener('click', function () {
-    var name = document.getElementById('cName').value.trim();
+    var name = detailVal('cName');
     if (!name) { showToast('고객명을 입력해 주세요'); return; }
-    var stageEl = document.getElementById('cStage');
-    var stage = stageEl.value || '상담 예정';
+    var bRaw = detailVal('cBirthday');
+    var bNorm = normBirthday(bRaw);
+    if (bRaw && bNorm === null) { showToast('생일은 1990-05-20 또는 05-20 형식으로 적어 주세요'); return; }
+    var stage = detailVal('cStage') || '상담 예정';
     var id = editingCustId || newId('c');
     var prev = editingCustId ? storeJson('cr_c_' + editingCustId, null) : null;
-    var obj = {
-      id: id,
-      name: name,
-      stage: stage,
-      next: document.getElementById('cNext').value.trim(),
-      note: document.getElementById('cNote').value.trim(),
-      lastContact: (prev && prev.lastContact) ? prev.lastContact : '',
-      ts: (prev && prev.ts) ? prev.ts : Date.now(),
-      sample: false
-    };
+    var obj = normalizeCustArrays(prev ? JSON.parse(JSON.stringify(prev)) : { logs: [], claims: [], policies: [] });
+    obj.id = id;
+    obj.name = name;
+    obj.stage = stage;
+    obj.phone = detailVal('cPhone');
+    obj.address = detailVal('cAddress');
+    obj.birthday = bNorm || '';
+    obj.next = detailVal('cNext');
+    obj.note = detailVal('cNote');
+    obj.lastContact = (prev && prev.lastContact) ? prev.lastContact : '';
+    obj.ts = (prev && prev.ts) ? prev.ts : Date.now();
+    obj.sample = false;
     storeSet('cr_c_' + id, JSON.stringify(obj));
     document.getElementById('custSheet').classList.remove('open');
     refreshAll();
@@ -3822,9 +5067,140 @@ body::after {
   document.getElementById('shareExportBtn').addEventListener('click', shareExportText);
   document.getElementById('copyExportBtn').addEventListener('click', copyExportText);
   document.getElementById('doRestoreBtn').addEventListener('click', doRestore);
+
+  // v2.0: 통화요약 자동 가져오기 카드
+  document.getElementById('syncPickBtn').addEventListener('click', connectSyncFile);
+  document.getElementById('syncNowBtn').addEventListener('click', doSyncNow);
+  document.getElementById('syncAutoToggle').addEventListener('change', function () {
+    var on = !!this.checked;
+    if (androidStore && typeof androidStore.setSyncAuto === 'function') {
+      try { androidStore.setSyncAuto(on); } catch (e) {}
+    }
+    readSyncInfo();
+    syncInfoCache.auto = on;
+    renderSyncUi();
+    showToast(on ? '앱 열 때마다 자동 가져오기를 켰어요' : '자동 가져오기를 껐어요');
+  });
+  document.getElementById('syncClearBtn').addEventListener('click', function () {
+    openConfirm('자동 가져오기 연결 해제', '저장된 파일 연결을 끊을까요? 이미 가져온 일정은 그대로 남아요.', function () {
+      if (androidStore && typeof androidStore.clearSyncFile === 'function') {
+        try { androidStore.clearSyncFile(); } catch (e) {}
+      }
+      syncInfoCache = { connected: false, name: '', auto: true, lastAt: 0, lastMsg: '' };
+      renderSyncUi();
+      showToast('연결을 해제했어요');
+    });
+  });
+
+  // v2.0: 고객 필터 · 단체문자 선택
+  document.querySelectorAll('#crmFilters [data-cfilter]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      crmFilter = btn.getAttribute('data-cfilter') || 'all';
+      renderCrm();
+    });
+  });
+  document.getElementById('crmSelectToggle').addEventListener('click', function () {
+    crmSelectMode = !crmSelectMode;
+    crmSelected = {};
+    renderCrm();
+    if (crmSelectMode) showToast('고객 카드를 눌러 단체문자 보낼 분을 골라 주세요');
+  });
+  document.getElementById('crmGroupCancel').addEventListener('click', function () {
+    crmSelectMode = false;
+    crmSelected = {};
+    renderCrm();
+  });
+  document.getElementById('crmGroupSendBtn').addEventListener('click', function () {
+    var sel = loadCustomers().filter(function (c) { return !!crmSelected[c.id] && c.phone && c.phone.trim(); });
+    if (!sel.length) { showToast('연락처가 있는 고객을 먼저 선택해 주세요'); return; }
+    openSmsSheet({ kind: 'group', custs: sel });
+  });
+
+  // v2.0: 접촉·이슈 시트
+  document.querySelectorAll('#contactTypeChips .tchip').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      contactType = btn.getAttribute('data-ctype') || '카톡';
+      document.querySelectorAll('#contactTypeChips .tchip').forEach(function (b) {
+        b.classList.toggle('active', b === btn);
+      });
+      document.getElementById('claimStatusField').classList.toggle('hidden', contactType !== '청구');
+    });
+  });
+  document.querySelectorAll('#contactSheet [data-cquick]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var n = Number(btn.getAttribute('data-cquick')) || 0;
+      document.getElementById('contactDate').value = addDays(todayStr(), n);
+    });
+  });
+  document.getElementById('closeContactSheet').addEventListener('click', function () {
+    document.getElementById('contactSheet').classList.remove('open');
+  });
+  document.getElementById('contactSaveBtn').addEventListener('click', saveContactIssue);
+  document.getElementById('contactText').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') saveContactIssue();
+  });
+
+  // v2.0: 문자 시트
+  document.getElementById('closeSmsSheet').addEventListener('click', function () {
+    document.getElementById('smsSheet').classList.remove('open');
+  });
+  document.getElementById('smsOpenBtn').addEventListener('click', sendSmsFromSheet);
+
+  // v2.0: 고객 상세·수정 시트
+  document.getElementById('closeDetailSheet').addEventListener('click', closeDetailSheet);
+  document.getElementById('detailSaveBtn').addEventListener('click', function () {
+    if (!detailCust) return;
+    if (!syncDetailBasics(true)) return;
+    detailCust.sample = false;
+    saveDetailCust();
+    document.getElementById('custDetailSheet').classList.remove('open');
+    detailId = null;
+    detailCust = null;
+    detailPolEditId = null;
+    detailPolDraft = null;
+    refreshAll();
+    showToast('고객 정보를 저장했어요');
+  });
+  document.getElementById('detailDelBtn').addEventListener('click', function () {
+    if (!detailId || !detailCust) return;
+    var id = detailId, nm = detailCust.name || '이';
+    openConfirm('고객 삭제', '「' + nm + '」 고객을 삭제할까요?', function () {
+      storeDel('cr_c_' + id);
+      document.getElementById('custDetailSheet').classList.remove('open');
+      detailId = null;
+      detailCust = null;
+      detailPolEditId = null;
+      detailPolDraft = null;
+      refreshAll();
+      showToast('삭제했어요');
+    });
+  });
+
+  // v2.0: 공유로 받은 내용 시트
+  document.getElementById('closeSharedSheet').addEventListener('click', function () {
+    document.getElementById('sharedSheet').classList.remove('open');
+  });
+  document.getElementById('sharedJsonImportBtn').addEventListener('click', function () {
+    if (importScheduleJson(sharedState.raw)) document.getElementById('sharedSheet').classList.remove('open');
+  });
+  document.querySelectorAll('#sharedTypeChips .tchip').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      sharedType = btn.getAttribute('data-stype') || 'memo';
+      document.querySelectorAll('#sharedTypeChips .tchip').forEach(function (b) {
+        b.classList.toggle('active', b === btn);
+      });
+    });
+  });
+  document.getElementById('sharedSaveToday').addEventListener('click', sharedTodoSave);
+  document.getElementById('sharedSaveCust').addEventListener('click', function () {
+    document.getElementById('sharedCustPick').classList.toggle('hidden');
+  });
+  document.getElementById('sharedCustApply').addEventListener('click', sharedCustApply);
   // v1.5: 통화요약 일정 가져오기 (오늘 탭 카드 + 백업 탭 버튼 + 숨은 파일 입력)
-  document.getElementById('todayImportBtn').addEventListener('click', pickScheduleFile);
-  document.getElementById('backupImportBtn').addEventListener('click', pickScheduleFile);
+  document.getElementById('todayImportBtn').addEventListener('click', function () {
+    if (syncConnected()) doSyncNow();
+    else connectSyncFile();
+  });
   var jsonFileInput = document.getElementById('jsonFileInput');
   if (jsonFileInput) {
     jsonFileInput.addEventListener('change', function () {
@@ -3846,7 +5222,9 @@ body::after {
   // 시트 바깥(어두운 배경) 탭하면 닫기
   document.querySelectorAll('.scrim').forEach(function (scrim) {
     scrim.addEventListener('click', function (ev) {
-      if (ev.target === scrim) scrim.classList.remove('open');
+      if (ev.target !== scrim) return;
+      if (scrim.id === 'custDetailSheet') { closeDetailSheet(); return; }
+      scrim.classList.remove('open');
     });
   });
 
@@ -3867,6 +5245,7 @@ body::after {
   refreshAll();
   switchTab('today', true);
   renderSettingsSheet();
+  try { if (androidStore && typeof androidStore.onWebReady === 'function') androidStore.onWebReady(); } catch (e) {}
 
 })();
 </script>

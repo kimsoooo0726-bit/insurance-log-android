@@ -9,14 +9,12 @@ import android.webkit.JavascriptInterface
  * (todos, customers, policies, logs, theme settings) and this class stores them in
  * SharedPreferences("ins_log_store", MODE_PRIVATE) so nothing depends on WebView cache.
  *
- * v1.1 changes:
- *  - keys()/getAllJson() build the JSON text by hand (no org.json dependency) and can
- *    never throw into the WebView bridge.
- *  - setItem()/removeItem() return whether the synchronous commit() succeeded, so the
- *    page can self-check storage at startup.
- *  - ping() lets the page verify the bridge is alive before trusting it.
- *
- * No network access is involved anywhere: the app has no INTERNET permission.
+ * v1.1: keys()/getAllJson() build JSON by hand and never throw into the WebView bridge.
+ * v1.5: pickJsonFile() opens the SAF picker for the schedule JSON.
+ * v2.0: dial / smsOne / smsMany / openAttachment / pickAttachment / pickSyncFile /
+ *       getSyncInfo / setSyncAuto / clearSyncFile / syncNow / onWebReady / recordSyncResult.
+ *       Everything uses ACTION_DIAL, ACTION_SENDTO, ACTION_OPEN_DOCUMENT or ACTION_VIEW —
+ *       no dangerous permissions at all, and no network access anywhere.
  */
 class AndroidStore(private val activity: MainActivity) {
 
@@ -108,13 +106,117 @@ class AndroidStore(private val activity: MainActivity) {
         }.getOrDefault("{}")
     }
 
-    /** v1.5: 통화요약 일정 JSON을 고를 수 있게 안드로이드 기본 파일 선택기를 연다.
-     *  결과는 MainActivity가 읽어 window.__onPickedJson(text)로 웹 페이지에 전달한다. */
+    /** v1.5: 통화요약 일정 JSON을 한 번만 골라 가져온다. */
     @JavascriptInterface
     fun pickJsonFile() {
         activity.runOnUiThread {
             runCatching { activity.openJsonPicker() }
         }
+    }
+
+    // ---------------------------------------------------------------
+    // v2.0: 전화 · 문자
+    // (JS 브리지 메서드는 JavaBridge 스레드에서 불리므로 UI 스레드로 넘겨 실행)
+    // ---------------------------------------------------------------
+
+    private fun onUi(block: () -> Boolean): Boolean {
+        var result = false
+        val latch = java.util.concurrent.CountDownLatch(1)
+        activity.runOnUiThread {
+            result = runCatching(block).getOrDefault(false)
+            latch.countDown()
+        }
+        runCatching { latch.await(3, java.util.concurrent.TimeUnit.SECONDS) }
+        return result
+    }
+
+    /** 원터치 전화 (ACTION_DIAL — 다이얼 화면만 연다. CALL_PHONE 권한 없음). */
+    @JavascriptInterface
+    fun dial(phone: String?): Boolean {
+        return onUi { activity.dial(phone) }
+    }
+
+    /** 개별 문자 (ACTION_SENDTO smsto: + sms_body). */
+    @JavascriptInterface
+    fun smsOne(phone: String?, body: String?): Boolean {
+        return onUi { activity.openSms(listOf(phone ?: ""), body) }
+    }
+
+    /** 단체 문자: numbers는 `;` `,` 줄바꿈으로 이어 보낸다. */
+    @JavascriptInterface
+    fun smsMany(numbers: String?, body: String?): Boolean {
+        val list = (numbers ?: "").split(';', ',', '\n').map { it.trim() }.filter { it.isNotEmpty() }
+        return onUi { activity.openSms(list, body) }
+    }
+
+    // ---------------------------------------------------------------
+    // v2.0: 증권 첨부 (SAF persistable URI)
+    // ---------------------------------------------------------------
+
+    /** 증권 PDF·사진을 고르는 파일 선택기 열기. 결과는 window.__onPickedAttachment로 전달. */
+    @JavascriptInterface
+    fun pickAttachment() {
+        activity.runOnUiThread {
+            runCatching { activity.pickAttachment() }
+        }
+    }
+
+    /** 저장해 둔 첨부 URI 열기 (PDF·사진 뷰어). */
+    @JavascriptInterface
+    fun openAttachment(uri: String?, mime: String?): Boolean {
+        return onUi { activity.openAttachment(uri, mime) }
+    }
+
+    // ---------------------------------------------------------------
+    // v2.0: 통화요약 JSON 자동 가져오기
+    // ---------------------------------------------------------------
+
+    /** 자동 가져오기 파일 연결: 파일 선택기로 고른 JSON을 persistable 권한으로 기억한다. */
+    @JavascriptInterface
+    fun pickSyncFile() {
+        activity.runOnUiThread {
+            runCatching { activity.pickSyncFile() }
+        }
+    }
+
+    /** { connected, name, auto, lastAt, lastMsg } JSON 문자열. */
+    @JavascriptInterface
+    fun getSyncInfo(): String {
+        return runCatching { activity.getSyncInfo() }.getOrDefault("{}")
+    }
+
+    @JavascriptInterface
+    fun setSyncAuto(on: Boolean) {
+        activity.runOnUiThread {
+            runCatching { activity.setSyncAuto(on) }
+        }
+    }
+
+    @JavascriptInterface
+    fun clearSyncFile() {
+        activity.runOnUiThread {
+            runCatching { activity.clearSyncFile() }
+        }
+    }
+
+    /** 저장된 파일을 지금 다시 읽어 병합한다. */
+    @JavascriptInterface
+    fun syncNow() {
+        activity.runOnUiThread {
+            runCatching { activity.triggerAutoSync(true) }
+        }
+    }
+
+    /** 웹 페이지 부팅 완료 알림 → 대기 중인 공유 내용 전달 + 자동 동기화 시작. */
+    @JavascriptInterface
+    fun onWebReady() {
+        runCatching { activity.onWebReady() }
+    }
+
+    /** 병합 결과를 저장해 백업 탭의 "마지막 동기화" 안내에 보여 준다. */
+    @JavascriptInterface
+    fun recordSyncResult(addedTodos: Int, addedCusts: Int, skipped: Int, ok: Boolean) {
+        runCatching { activity.recordSyncResult(addedTodos, addedCusts, ok) }
     }
 
     /** JSON 백업 등 긴 글을 공유 시트(카톡·노트·드라이브 등)로 내보낸다. */
